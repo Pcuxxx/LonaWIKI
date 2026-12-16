@@ -1330,7 +1330,7 @@ export const recipes: Recipe[] = [
     sur: "10",
   },
   {
-    product: [{ name: "Нойерский чай", qty: "x1" }],
+    product: [{ name: "Чай Ноэра", qty: "x1" }],
     ingredients: [{ name: "Бетелевый орех", qty: "x2" }, { name: "Белая драконья трава", qty: "x1" }],
     sur: "15",
   },
