@@ -49,7 +49,7 @@ export interface NavGroup {
 
 export const counts = {
   quests: 53,
-  mechanics: 17,
+  mechanics: 21,
   builds: 10,
   traits: 26,
   equipment: 90,
