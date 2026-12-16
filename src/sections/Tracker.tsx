@@ -391,7 +391,7 @@ export function TrackerView() {
         ) : (
           grouped.map(([label, list]) => (
             <section key={label}>
-              <div className="sticky top-0 z-10 flex items-center justify-between border-y border-line/60 bg-abyss/95 px-3.5 py-1.5 backdrop-blur-sm first:border-t-0">
+              <div className="sticky top-0 z-10 flex items-center justify-between border-y border-line/60 bg-abyss px-3.5 py-1.5 first:border-t-0">
                 <span className="text-[8.5px] uppercase tracking-[0.22em] text-ember/75">{label}</span>
                 <span className="text-[9px] tabular-nums text-muted/35">
                   {list.filter((i) => checked.has(i.id)).length}/{list.length}

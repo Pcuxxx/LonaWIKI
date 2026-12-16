@@ -68,7 +68,7 @@ export function Mechanics({ focusId }: { focusId?: string }) {
             <section
               key={section.id}
               id={`mech-${section.id}`}
-              className="card section-anchor scroll-mt-24 p-5 sm:p-6"
+              className="card cv-section section-anchor scroll-mt-24 p-5 sm:p-6"
             >
               <div className="mb-1 flex items-center gap-2 text-[9px] uppercase tracking-[0.24em] text-ember/60">
                 <BookOpen className="h-3.5 w-3.5" /> Раздел

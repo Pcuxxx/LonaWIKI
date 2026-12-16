@@ -95,7 +95,7 @@ export function Quests({ focusId }: { focusId?: string }) {
 
       <div className="grid gap-4 lg:grid-cols-[360px_1fr]">
         <div className="min-w-0">
-          <div className="sticky top-20 z-10 border border-line bg-abyss/95 p-3 backdrop-blur">
+          <div className="sticky top-20 z-10 border border-line bg-abyss p-3">
             <SearchField value={query} onChange={setQuery} placeholder="Название, регион, NPC…" />
             <div className="mt-2 flex flex-wrap gap-1">
               {(["all", "main", "side", "repeatable", "companion", "dlc", "secret"] as const).map((k) => (

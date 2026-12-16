@@ -286,7 +286,7 @@ export function ItemsView({ focusId }: { focusId?: string }) {
               <article
                 key={item.id}
                 id={`qi-${item.id}`}
-                className={`card scroll-mt-24 p-4 ${focusId === item.id ? "border-ember/60" : ""}`}
+                className={`card cv-card scroll-mt-24 p-4 ${focusId === item.id ? "border-ember/60" : ""}`}
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">

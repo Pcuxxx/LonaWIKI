@@ -134,7 +134,7 @@ export function SecretsView({ focusId }: { focusId?: string }) {
               <article
                 key={s.id}
                 id={`secret-${s.id}`}
-                className={`card scroll-mt-24 p-4 ${focusId === s.id ? "border-ember/60 ring-1 ring-ember/20" : ""}`}
+                className={`card cv-card scroll-mt-24 p-4 ${focusId === s.id ? "border-ember/60 ring-1 ring-ember/20" : ""}`}
               >
                 <div className="mb-1 flex flex-wrap items-center gap-1.5">
                   <Badge tone={categoryTones[s.category]}>{categoryLabels[s.category]}</Badge>
@@ -200,7 +200,7 @@ export function SecretsView({ focusId }: { focusId?: string }) {
         ) : (
           <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {filteredEggs.map((e) => (
-              <article key={e.id} id={`egg-${e.id}`} className="card scroll-mt-24 p-4">
+              <article key={e.id} id={`egg-${e.id}`} className="card cv-card scroll-mt-24 p-4">
                 <div className="mb-1 flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-frost/70">
                   <Eye className="h-3 w-3" /> {e.reference}
                 </div>
@@ -228,7 +228,7 @@ export function SecretsView({ focusId }: { focusId?: string }) {
             </div>
             <div className="grid gap-2 md:grid-cols-2">
               {filteredCut.map((c) => (
-                <article key={c.id} id={`cut-${c.id}`} className="card scroll-mt-24 border-dashed p-4">
+                <article key={c.id} id={`cut-${c.id}`} className="card cv-card scroll-mt-24 border-dashed p-4">
                   <div className="mb-1 flex flex-wrap items-center gap-1.5">
                     <Badge tone={c.status === "debug" ? "neutral" : "blood"}>{statusLabels[c.status]}</Badge>
                     <span className="text-[10px] uppercase tracking-wider text-muted/45">{c.type}</span>

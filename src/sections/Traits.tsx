@@ -115,7 +115,7 @@ export function TraitsView({ focusId }: { focusId?: string }) {
                       <article
                         key={t.id}
                         id={`trait-${t.id}`}
-                        className={`card scroll-mt-24 p-4 ${
+                        className={`card cv-card scroll-mt-24 p-4 ${
                           focusId === t.id ? "border-ember/60 ring-1 ring-ember/20" : ""
                         } ${t.removed ? "border-dashed opacity-80" : ""}`}
                       >

@@ -1406,7 +1406,7 @@ export function MapView({ focusId }: { focusId?: string }) {
                     top: cardReady ? cardBox!.top : 0,
                     visibility: cardReady ? "visible" : "hidden",
                   }}
-                  className="absolute z-30 w-[272px] max-w-[calc(100%-16px)] border border-gold/30 bg-[#160f09]/95 text-parchment shadow-[0_20px_46px_rgba(0,0,0,0.6)] backdrop-blur-[2px] transition-opacity duration-150"
+                  className="absolute z-30 w-[272px] max-w-[calc(100%-16px)] border border-gold/30 bg-[#160f09] text-parchment shadow-[0_20px_46px_rgba(0,0,0,0.6)] transition-opacity duration-150"
                   onPointerEnter={cancelHide}
                   onPointerLeave={scheduleHide}
                 >
@@ -1530,7 +1530,7 @@ export function MapView({ focusId }: { focusId?: string }) {
               </div>
 
               {/* масштаб */}
-              <div className="pointer-events-none absolute bottom-2.5 right-2.5 flex items-center gap-2 border border-line/60 bg-void/70 px-2 py-1 text-[9px] uppercase tracking-[0.16em] text-muted/60 backdrop-blur-sm">
+              <div className="pointer-events-none absolute bottom-2.5 right-2.5 flex items-center gap-2 border border-line/60 bg-void/90 px-2 py-1 text-[9px] uppercase tracking-[0.16em] text-muted/60">
                 <Crosshair className="h-3 w-3 text-gold/60" />
                 {view.k.toFixed(1)}×
               </div>
@@ -1639,7 +1639,7 @@ function MapButton({ label, onClick, children }: { label: string; onClick: () =>
       onClick={onClick}
       title={label}
       aria-label={label}
-      className="flex h-8 w-8 items-center justify-center border border-line/80 bg-void/80 text-muted/75 backdrop-blur-sm transition hover:border-gold/45 hover:text-gold"
+      className="flex h-8 w-8 items-center justify-center border border-line/80 bg-void/90 text-muted/75 transition hover:border-gold/45 hover:text-gold"
     >
       {children}
     </button>

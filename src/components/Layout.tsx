@@ -106,7 +106,7 @@ export function Layout({
         К содержимому
       </a>
 
-      <header className="fixed inset-x-0 top-0 z-50 h-16 border-b border-line/70 bg-void/85 shadow-[0_18px_44px_-32px_rgba(0,0,0,0.98)] backdrop-blur-xl">
+      <header className="fixed inset-x-0 top-0 z-50 h-16 border-b border-line/70 bg-void/95 shadow-[0_18px_44px_-32px_rgba(0,0,0,0.98)]">
         <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-ember/20 to-transparent" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-gold/25 to-transparent" />
         <div className="flex h-full items-center gap-3 px-3 sm:px-5">
@@ -169,14 +169,14 @@ export function Layout({
 
       {menuOpen && (
         <button
-          className="fixed inset-0 z-40 bg-void/70 backdrop-blur-sm lg:hidden"
+          className="fixed inset-0 z-40 bg-void/80 lg:hidden"
           onClick={closeMenu}
           aria-label="Закрыть меню"
         />
       )}
 
       <aside
-        className={`fixed bottom-0 left-0 top-16 z-[45] w-[278px] border-r border-line/60 bg-gradient-to-b from-abyss/97 via-abyss/95 to-void/95 backdrop-blur-xl transition-transform duration-200 lg:translate-x-0 ${
+        className={`fixed bottom-0 left-0 top-16 z-[45] w-[278px] border-r border-line/60 bg-gradient-to-b from-abyss via-abyss to-void transition-transform duration-200 lg:translate-x-0 ${
           menuOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -419,7 +419,7 @@ export function SearchPalette({ open, onClose }: { open: boolean; onClose: () =>
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-[90] flex items-start justify-center bg-void/85 px-3 pt-[10vh] backdrop-blur-md" onMouseDown={onClose}>
+    <div className="fixed inset-0 z-[90] flex items-start justify-center bg-void/90 px-3 pt-[10vh]" onMouseDown={onClose}>
       <div
         role="dialog"
         aria-modal="true"

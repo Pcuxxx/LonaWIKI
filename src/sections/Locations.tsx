@@ -154,7 +154,7 @@ function LocationCard({ loc, focused }: { loc: Location; focused: boolean }) {
   return (
     <article
       id={`loc-${loc.id}`}
-      className={`card scroll-mt-24 p-4 ${focused ? "border-ember/60 ring-1 ring-ember/20" : ""}`}
+      className={`card cv-card scroll-mt-24 p-4 ${focused ? "border-ember/60 ring-1 ring-ember/20" : ""}`}
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">

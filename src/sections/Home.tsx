@@ -156,7 +156,7 @@ export function Home() {
     <div>
       <section className="card-hero relative overflow-hidden">
         <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/60 to-transparent" />
-        <div className="pointer-events-none absolute inset-0 hero-ember bg-[radial-gradient(ellipse_60%_55%_at_86%_-8%,rgba(200,121,65,0.22),transparent_62%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_55%_at_86%_-8%,rgba(200,121,65,0.22),transparent_62%)]" />
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_50%_52%_at_-5%_112%,rgba(132,174,189,0.08),transparent_60%)]" />
 
         <div className="pointer-events-none absolute -right-24 -top-24 hidden h-[28rem] w-[28rem] text-gold opacity-[0.05] sm:block">

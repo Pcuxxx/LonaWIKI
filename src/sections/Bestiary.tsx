@@ -110,7 +110,7 @@ export function BestiaryView({ focusId }: { focusId?: string }) {
             <article
               key={e.id}
               id={`enemy-${e.id}`}
-              className={`card scroll-mt-24 p-4 ${focusId === e.id ? "border-ember/60 ring-1 ring-ember/20" : ""}`}
+              className={`card cv-card scroll-mt-24 p-4 ${focusId === e.id ? "border-ember/60 ring-1 ring-ember/20" : ""}`}
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">

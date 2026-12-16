@@ -75,7 +75,7 @@ export function EquipmentView({ focusId }: { focusId?: string }) {
         <StatPill label="Магия" value="Mana Knowledge" />
       </div>
 
-      <div className="sticky top-16 z-20 -mx-1 mb-4 border border-line bg-abyss/95 px-3 py-3 backdrop-blur">
+      <div className="sticky top-16 z-20 -mx-1 mb-4 border border-line bg-abyss px-3 py-3">
         <SearchField value={query} onChange={setQuery} placeholder="Название, стат, сет, где найти…" />
         <div className="mt-2 flex flex-wrap items-center gap-2">
           <Chips
@@ -130,7 +130,7 @@ export function EquipmentView({ focusId }: { focusId?: string }) {
               <article
                 key={item.id}
                 id={`eq-${item.id}`}
-                className={`card scroll-mt-24 p-4 transition ${
+                className={`card cv-card scroll-mt-24 p-4 transition ${
                   focusId === item.id ? "border-ember/60 ring-1 ring-ember/25" : ""
                 } ${item.removed ? "border-dashed opacity-80" : ""}`}
               >
