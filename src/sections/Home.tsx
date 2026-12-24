@@ -116,8 +116,6 @@ export function Home() {
             <span>Содержит материалы 18+</span>
           </div>
         </div>
-
-        </div>
       </section>
 
       <nav className="home-stats" aria-label="Содержимое архива">
