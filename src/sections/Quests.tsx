@@ -13,6 +13,7 @@ import {
 import { quests } from "../data/quests";
 import type { Quest, QuestKind } from "../data/types";
 import { href } from "../lib/router";
+import { WikiText } from "../components/WikiText";
 import { Badge, Callout, Chips, EmptyState, SearchField, SectionHeader } from "../components/ui";
 
 const kindLabels: Record<QuestKind, string> = {
@@ -137,7 +138,7 @@ export function Quests({ focusId }: { focusId?: string }) {
                       )}
                     </span>
                     <span className="mt-0.5 block truncate text-[11px] text-muted/55">
-                      {quest.region} · {quest.level}
+                      <WikiText text={quest.region} /> · {quest.level}
                     </span>
                   </span>
                   <ChevronRight className="mt-1 h-3.5 w-3.5 shrink-0 text-muted/25" />
@@ -189,15 +190,15 @@ function QuestDetail({ quest }: { quest: Quest }) {
 
       <div className="quest-facts mt-4 text-[12px]">
         <div className="flex items-center gap-2">
-          <MapPin className="h-3.5 w-3.5 text-ember/60" /> {quest.region}
+          <MapPin className="h-3.5 w-3.5 text-ember/60" /> <WikiText text={quest.region} />
         </div>
         <div className="flex items-center gap-2">
-          <User className="h-3.5 w-3.5 text-ember/60" /> {quest.giver}
+          <User className="h-3.5 w-3.5 text-ember/60" /> <WikiText text={quest.giver} />
         </div>
       </div>
 
       <p className="quest-summary">
-        {quest.summary}
+        <WikiText text={quest.summary} />
       </p>
 
       {quest.requirements.length > 0 && (
@@ -208,7 +209,7 @@ function QuestDetail({ quest }: { quest: Quest }) {
           <div className="flex flex-wrap gap-1.5">
             {quest.requirements.map((r) => (
               <span key={r} className="border border-line bg-white/[0.02] px-2 py-1 text-[11px] text-muted">
-                {r}
+                <WikiText text={r} />
               </span>
             ))}
           </div>
@@ -225,7 +226,7 @@ function QuestDetail({ quest }: { quest: Quest }) {
               <span className="quest-step-number mt-0.5 flex shrink-0 items-center justify-center">
                 {i + 1}
               </span>
-              <p className="text-sm leading-relaxed text-parchment/85">{step}</p>
+              <p className="text-sm leading-relaxed text-parchment/85"><WikiText text={step} /></p>
             </li>
           ))}
         </ol>
@@ -239,7 +240,7 @@ function QuestDetail({ quest }: { quest: Quest }) {
           <ul className="space-y-1.5">
             {quest.rewards.map((r) => (
               <li key={r} className="flex gap-2 text-[13px] text-parchment/80">
-                <span className="mt-[7px] h-1 w-1 shrink-0 bg-gold/70" /> {r}
+                <span className="mt-[7px] h-1 w-1 shrink-0 bg-gold/70" /> <WikiText text={r} />
               </li>
             ))}
           </ul>
@@ -251,7 +252,7 @@ function QuestDetail({ quest }: { quest: Quest }) {
           <ul className="space-y-1.5">
             {quest.tips.map((t) => (
               <li key={t} className="flex gap-2 text-[13px] text-parchment/80">
-                <span className="mt-[7px] h-1 w-1 shrink-0 bg-moss/70" /> {t}
+                <span className="mt-[7px] h-1 w-1 shrink-0 bg-moss/70" /> <WikiText text={t} />
               </li>
             ))}
           </ul>
@@ -260,7 +261,7 @@ function QuestDetail({ quest }: { quest: Quest }) {
 
       {quest.missable && (
         <Callout tone="danger" title="Можно пропустить">
-          {quest.missable}
+          <WikiText text={quest.missable} />
         </Callout>
       )}
 
@@ -282,7 +283,7 @@ function QuestDetail({ quest }: { quest: Quest }) {
                 </a>
               ) : (
                 <span key={r} className="border border-line px-2 py-1 text-[11px] text-muted">
-                  {r}
+                  <WikiText text={r} />
                 </span>
               );
             })}
