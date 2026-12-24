@@ -14,6 +14,7 @@
  *   • ключевые статические файлы на месте.
  */
 import { access, readFile } from "node:fs/promises";
+import { spawnSync } from "node:child_process";
 import path from "node:path";
 
 const ROOT = process.cwd();
@@ -163,6 +164,10 @@ if (await exists(path.join(DIST, "sitemap.xml"))) {
 const serviceWorkerPath = path.join(DIST, "sw.js");
 if (await exists(serviceWorkerPath)) {
   const serviceWorker = await readFile(serviceWorkerPath, "utf8");
+  const syntaxCheck = spawnSync(process.execPath, ["--check", serviceWorkerPath], { encoding: "utf8" });
+  if (syntaxCheck.error || syntaxCheck.status !== 0) {
+    errors.push(`sw.js: синтаксическая проверка не пройдена (${syntaxCheck.stderr || syntaxCheck.error})`);
+  }
   if (serviceWorker.includes("__BUILD__") || serviceWorker.includes("__PRECACHE_ASSETS__")) {
     errors.push("sw.js: postbuild не заменил маркеры версии или списка ресурсов");
   }
