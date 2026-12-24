@@ -2213,3 +2213,35 @@ main > div {
     padding: clamp(1rem, 3vw, 1.35rem);
   }
 }
+
+/* One global page gutter.
+   The fixed header is accounted for here; page sections must not add another
+   64px top offset or a second left gutter on top of the sidebar. */
+.site-content {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  padding: 64px 0 0 250px !important;
+  overflow-x: clip;
+}
+.site-main {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none !important;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 12px 32px 32px 10px !important;
+}
+@media (max-width: 1023px) {
+  .site-content {
+    padding: 64px 0 0 0 !important;
+  }
+  .site-main {
+    padding: 16px 16px 28px !important;
+  }
+}
+@media (max-width: 560px) {
+  .site-main {
+    padding: 12px 12px 24px !important;
+  }
+}
