@@ -544,6 +544,87 @@ export function ModsView() {
           </a>
         </div>
 
+        <section className="mt-5">
+          <SectionSubhead title="Крупные модификации и совместимость" aside="это не базовая игра" />
+          <div className="grid gap-3 lg:grid-cols-2">
+            <article className="border border-ember/25 bg-ember/[0.035] p-4">
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge tone="ember">Глобальная переработка</Badge>
+                <Badge tone="neutral">Неофициальная</Badge>
+              </div>
+              <h3 className="mt-2 font-display text-xl text-parchment">RolePlay-S</h3>
+              <p className="mt-2 text-[12px] leading-relaxed text-muted/65">
+                Большая модификация с новыми классами, чертами, оружием, бронёй, навыками и собственными
+                изменениями RPG-систем. Не путать её данные с ванильными предметами и балансом.
+              </p>
+              <div className="mt-3 space-y-2 border-t border-line/60 pt-3 text-[11px] leading-relaxed text-muted/65">
+                <p><strong className="text-parchment/85">Публичный пакет 0.7.8.4:</strong> карточка RaidGame указывает обязательную игру B.0.10.4.1. Это старый пакет, не подтверждённый для B.0.10.8.x.</p>
+                <p><strong className="text-parchment/85">Порт для 0.10.8+:</strong> сообщество LonaRPG RUS сообщало о патче к порту RolePlay-S и совместном запуске через HUB с Survival Mod. В публикации нет открытой ссылки на сам патч, он объявлен для закрытого чата; точный номер версии в доступном сообщении не указан.</p>
+                <p><strong className="text-parchment/85">Важно:</strong> LonaRPG REVAMPED использует собственную сильно изменённую ветку RolePlay-S. Автор REVAMPED прямо предупреждает, что оригинальный RolePlay-S с ней несовместим.</p>
+              </div>
+              <div className="mt-3 flex flex-wrap gap-3 text-[10px]">
+                <a className="wiki-crosslink" href="https://raidgame.ru/mods/565/" target="_blank" rel="noopener noreferrer">Публичный RolePlay-S 0.7.8.4 ↗</a>
+                <a className="wiki-crosslink" href="https://t.me/s/lonarpg" target="_blank" rel="noopener noreferrer">Сообщения о порте 0.10.8+ ↗</a>
+                <a className="wiki-crosslink" href="https://raidgame.ru/threads/4896/" target="_blank" rel="noopener noreferrer">Тема REVAMPED ↗</a>
+              </div>
+            </article>
+
+            <article className="border border-line/80 bg-white/[0.012] p-4">
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge tone="frost">Дополнительное оружие</Badge>
+                <Badge tone="neutral">Совместимость заявлена</Badge>
+              </div>
+              <h3 className="mt-2 font-display text-xl text-parchment">UnderGroundWeapons 0.6.9</h3>
+              <p className="mt-2 text-[12px] leading-relaxed text-muted/65">
+                Отдельный мод, расширяющий набор оружия. В карточке указано требование B.0.10.5.0+.
+                Автор отдельно сообщает о совместимости с RolePlay-S.
+              </p>
+              <p className="mt-2 text-[11px] leading-relaxed text-muted/55">
+                При совместной загрузке с RolePlay-S некоторые виды оружия расходуют MP. Проверяй состав
+                установленных модов и не считай это поведение правилом ванильной версии.
+              </p>
+              <a className="mt-3 inline-flex text-[10px] wiki-crosslink" href="https://raidgame.ru/mods/730/" target="_blank" rel="noopener noreferrer">
+                Скачать и посмотреть требования ↗
+              </a>
+            </article>
+
+            <article className="border border-line/80 bg-white/[0.012] p-4">
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge tone="moss">Готовка</Badge>
+                <Badge tone="neutral">Изменяет рецепты</Badge>
+              </div>
+              <h3 className="mt-2 font-display text-xl text-parchment">Cooking in DarkPot 0.5.0</h3>
+              <p className="mt-2 text-[12px] leading-relaxed text-muted/65">
+                Модификация условий приготовления в Dark Pot для некоторых предметов. Не смешивай её
+                рецепты с базовой таблицей котла: после установки набор комбинаций может отличаться.
+              </p>
+              <a className="mt-3 inline-flex text-[10px] wiki-crosslink" href="https://raidgame.ru/mods/categories/119/" target="_blank" rel="noopener noreferrer">
+                Найти Cooking in DarkPot в каталоге ↗
+              </a>
+            </article>
+
+            <article className="border border-line/80 bg-white/[0.012] p-4">
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge tone="blood">Сборка-форк</Badge>
+                <Badge tone="neutral">Отдельная ветка</Badge>
+              </div>
+              <h3 className="mt-2 font-display text-xl text-parchment">LONARPG REVAMPED</h3>
+              <p className="mt-2 text-[12px] leading-relaxed text-muted/65">
+                Крупный форк с изменёнными хуками и собственной встроенной версией RolePlay-S. Не ставь
+                поверх него оригинальный RolePlay-S: автор прямо указывает на несовместимость этих веток.
+              </p>
+              <a className="mt-3 inline-flex text-[10px] wiki-crosslink" href="https://raidgame.ru/threads/4896/" target="_blank" rel="noopener noreferrer">
+                Читать тему и требования REVAMPED ↗
+              </a>
+            </article>
+          </div>
+          <Callout tone="warn" title="Матрица совместимости — не гарантия запуска">
+            Требование версии на карточке мода не доказывает, что он проверен на любой более новой сборке.
+            Для RolePlay-S есть отдельный общественный порт под 0.10.8+, а публичный пакет 0.7.8.4 всё ещё
+            указывает B.0.10.4.1. Используй одну ветку RolePlay-S за раз и делай копию сохранения.
+          </Callout>
+        </section>
+
         <div className="mod-examples mt-4">
           <div className="mod-examples-heading">
             <span>ПРИМЕРЫ КАРТОЧЕК НА RAIDGAME</span>
