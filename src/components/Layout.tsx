@@ -196,8 +196,8 @@ export function Layout({
         </div>
       </aside>
 
-      <div className="site-content pt-16 lg:pl-[250px]">
-        <main id="main" className="site-main ml-0 mr-auto w-full min-h-[calc(100vh-4rem)] max-w-[1120px] px-4 py-8 sm:px-6 lg:py-11 lg:pl-4 lg:pr-10">
+      <div className="site-content">
+        <main id="main" className="site-main min-h-[calc(100vh-4rem)] w-full">
           {children}
         </main>
 
