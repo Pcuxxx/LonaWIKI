@@ -95,7 +95,7 @@ export function Quests({ focusId }: { focusId?: string }) {
 
       <div className="grid gap-4 lg:grid-cols-[360px_1fr]">
         <div className="min-w-0">
-          <div className="sticky top-20 z-10 border border-line bg-abyss p-3">
+          <div className="quest-filters">
             <SearchField value={query} onChange={setQuery} placeholder="Название, регион, NPC…" />
             <div className="mt-2 flex flex-wrap gap-1">
               {(["all", "main", "side", "repeatable", "companion", "dlc", "secret"] as const).map((k) => (
@@ -115,7 +115,7 @@ export function Quests({ focusId }: { focusId?: string }) {
             </div>
           </div>
 
-          <div className="mt-2 max-h-[70vh] overflow-y-auto border border-line bg-void/30">
+          <div className="quest-index mt-3 max-h-[70vh] overflow-y-auto">
             {filtered.length === 0 ? (
               <EmptyState text="Квесты не найдены. Попробуйте другой запрос." />
             ) : (
@@ -123,11 +123,8 @@ export function Quests({ focusId }: { focusId?: string }) {
                 <button
                   key={quest.id}
                   onClick={() => select(quest.id)}
-                  className={`flex w-full items-start gap-3 border-b border-line/60 px-3 py-3 text-left transition last:border-b-0 ${
-                    selected?.id === quest.id
-                      ? "border-l-2 border-l-ember bg-ember/[0.07]"
-                      : "border-l-2 border-l-transparent hover:bg-white/[0.025]"
-                  }`}
+                  data-active={selected?.id === quest.id ? "true" : "false"}
+                  className="quest-index-row flex w-full items-start gap-3 px-3 py-3 text-left transition"
                 >
                   <span className="mt-0.5 w-6 shrink-0 text-right font-display text-[11px] text-muted/35">
                     {String(i + 1).padStart(2, "0")}
@@ -170,7 +167,7 @@ function QuestDetail({ quest }: { quest: Quest }) {
   };
 
   return (
-    <article id="quest-detail" className="card min-w-0 scroll-mt-24 p-5 sm:p-6">
+    <article id="quest-detail" className="quest-sheet min-w-0 scroll-mt-24">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="mb-2 flex flex-wrap items-center gap-2">
@@ -190,7 +187,7 @@ function QuestDetail({ quest }: { quest: Quest }) {
         </button>
       </div>
 
-      <div className="mt-4 grid gap-1.5 text-[12px] text-muted sm:grid-cols-2">
+      <div className="quest-facts mt-4 text-[12px]">
         <div className="flex items-center gap-2">
           <MapPin className="h-3.5 w-3.5 text-ember/60" /> {quest.region}
         </div>
@@ -199,13 +196,13 @@ function QuestDetail({ quest }: { quest: Quest }) {
         </div>
       </div>
 
-      <p className="mt-4 border-l-2 border-ember/30 pl-3 text-sm leading-relaxed text-parchment/85">
+      <p className="quest-summary">
         {quest.summary}
       </p>
 
       {quest.requirements.length > 0 && (
         <div className="mt-5">
-          <h3 className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-muted/55">
+          <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">
             Требования
           </h3>
           <div className="flex flex-wrap gap-1.5">
@@ -222,10 +219,10 @@ function QuestDetail({ quest }: { quest: Quest }) {
         <h3 className="mb-3 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-muted/55">
           <ScrollText className="h-3.5 w-3.5 text-ember/60" /> Прохождение
         </h3>
-        <ol className="space-y-3">
+        <ol className="quest-steps">
           {quest.steps.map((step, i) => (
             <li key={i} className="flex gap-3">
-              <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center border border-ember/20 bg-ember/[0.06] font-display text-[11px] text-ember">
+              <span className="quest-step-number mt-0.5 flex shrink-0 items-center justify-center">
                 {i + 1}
               </span>
               <p className="text-sm leading-relaxed text-parchment/85">{step}</p>
