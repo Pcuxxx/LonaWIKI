@@ -10,6 +10,8 @@ import {
 } from "../data/debug-zones";
 import type { Location } from "../data/types";
 import { Badge, Chips, DangerDots, EmptyState, SectionHeader, SectionSubhead } from "../components/ui";
+import { href } from "../lib/router";
+import { WikiText } from "../components/WikiText";
 
 export function LocationsView({ focusId }: { focusId?: string }) {
   const [query, setQuery] = useState("");
@@ -168,10 +170,19 @@ function LocationCard({ loc, focused }: { loc: Location; focused: boolean }) {
         <div className="shrink-0 text-right">
           <Compass className="ml-auto h-4 w-4 text-ember/40" />
           {loc.coords && <div className="mt-1 font-mono text-[10px] text-frost/70">{loc.coords}</div>}
+          <a
+            href={href("map", loc.id)}
+            title={`Показать ${loc.ru} на карте`}
+            aria-label={`Показать ${loc.ru} на карте`}
+            className="location-map-link mt-2"
+          >
+            <MapPin className="h-3 w-3" />
+            <span>На карте</span>
+          </a>
         </div>
       </div>
 
-      <p className="mt-2 text-[13px] leading-relaxed text-parchment/85">{loc.summary}</p>
+      <p className="mt-2 text-[13px] leading-relaxed text-parchment/85"><WikiText text={loc.summary} /></p>
 
       <div className="mt-3">
         <div className="mb-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-muted/45">
@@ -200,11 +211,11 @@ function LocationCard({ loc, focused }: { loc: Location; focused: boolean }) {
       <div className="mt-3 grid gap-1.5 border-t border-line/60 pt-2 text-[11px]">
         <div className="flex gap-1.5">
           <Skull className="mt-0.5 h-3 w-3 shrink-0 text-gold/50" />
-          <span className="text-muted/75">{loc.loot}</span>
+          <span className="text-muted/75"><WikiText text={loc.loot} /></span>
         </div>
         <div className="flex gap-1.5">
           <MapPin className="mt-0.5 h-3 w-3 shrink-0 text-ember/50" />
-          <span className="text-muted/65">{loc.tips}</span>
+          <span className="text-muted/65"><WikiText text={loc.tips} /></span>
         </div>
       </div>
     </article>
