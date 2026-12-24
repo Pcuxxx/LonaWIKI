@@ -6,6 +6,7 @@ import type { Consumable } from "../data/types";
 import { Badge, Chips, EmptyState, SectionHeader } from "../components/ui";
 import { href } from "../lib/router";
 import { GameFigure } from "../components/GameFigure";
+import { WikiText } from "../components/WikiText";
 
 const categoryLabels: Record<Consumable["category"], string> = {
   food: "Еда",
@@ -201,10 +202,10 @@ export function ItemsView({ focusId }: { focusId?: string }) {
                         <td className="whitespace-nowrap text-gold/85">
                           {typeof item.price === "number" ? `${item.price.toLocaleString("ru-RU")} TP` : "—"}
                         </td>
-                        <td className="max-w-[340px] text-[12px]">{item.effect}</td>
+                        <td className="max-w-[340px] text-[12px]"><WikiText text={item.effect} /></td>
                         <td className="text-[12px] text-muted">
-                          {item.source}
-                          {item.note && <div className="mt-1 text-[11px] text-muted/55">{item.note}</div>}
+                          <WikiText text={item.source} />
+                          {item.note && <div className="mt-1 text-[11px] text-muted/55"><WikiText text={item.note} /></div>}
                         </td>
                       </tr>
                       {open && (
@@ -217,7 +218,7 @@ export function ItemsView({ focusId }: { focusId?: string }) {
                                 </div>
                                 {info?.desc ? (
                                   <p className="text-[13px] italic leading-relaxed text-parchment/85">
-                                    «{info.desc}»
+                                    «<WikiText text={info.desc} />»
                                   </p>
                                 ) : (
                                   <p className="text-[12px] leading-relaxed text-muted/60">
@@ -308,14 +309,14 @@ export function ItemsView({ focusId }: { focusId?: string }) {
                   </div>
                   {item.missable && <Badge tone="blood">Пропускаемое</Badge>}
                 </div>
-                <p className="mt-2 text-[12px] leading-relaxed text-parchment/80">{item.use}</p>
+                <p className="mt-2 text-[12px] leading-relaxed text-parchment/80"><WikiText text={item.use} /></p>
                 {info?.desc && (
                   <p className="mt-2 border-l-2 border-ember/30 pl-2 text-[12px] italic leading-relaxed text-muted">
                     «{info.desc}»
                   </p>
                 )}
                 <div className="mt-2 flex items-center gap-1.5 text-[11px] text-muted/60">
-                  <ScrollText className="h-3 w-3 text-ember/50" /> {item.quest}
+                  <ScrollText className="h-3 w-3 text-ember/50" /> <WikiText text={item.quest} />
                 </div>
               </article>
             );
