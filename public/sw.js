@@ -10,7 +10,8 @@
  */
 
 const BUILD = "__BUILD__";
-const VERSION = `lonawiki-${BUILD}`;
+const CACHE_PREFIX = "lonawiki-";
+const VERSION = `${CACHE_PREFIX}${BUILD}`;
 const SHELL = `${VERSION}-shell`;
 const ASSETS = `${VERSION}-assets`;
 
@@ -44,8 +45,12 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     (async () => {
       const keys = await caches.keys();
+      // Cache Storage общий для всего origin. Удаляем только старые кэши
+      // этого приложения, не затрагивая другие GitHub Pages-проекты.
       await Promise.all(
-        keys.filter((key) => !key.startsWith(VERSION)).map((key) => caches.delete(key)),
+        keys
+          .filter((key) => key.startsWith(CACHE_PREFIX) && !key.startsWith(VERSION))
+          .map((key) => caches.delete(key)),
       );
       if (self.registration.navigationPreload) {
         await self.registration.navigationPreload.disable();
