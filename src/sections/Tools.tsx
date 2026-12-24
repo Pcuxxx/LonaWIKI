@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import {
   AlertTriangle,
+  ArrowLeft,
   Backpack,
   Check,
   Coins,
@@ -175,22 +176,68 @@ function loadShopping(): ShoppingItem[] {
 
 type ToolTab = "craft" | "compare" | "shopping" | "loadout";
 
-const TABS: { id: ToolTab; label: string; icon: typeof FlaskConical }[] = [
-  { id: "craft", label: "Котёл", icon: FlaskConical },
-  { id: "compare", label: "Снаряжение", icon: Swords },
-  { id: "shopping", label: "Список покупок", icon: ShoppingBasket },
-  { id: "loadout", label: "Комплект", icon: Backpack },
+const TABS: {
+  id: ToolTab;
+  label: string;
+  eyebrow: string;
+  description: string;
+  action: string;
+  count: string;
+  icon: typeof FlaskConical;
+}[] = [
+  {
+    id: "craft",
+    label: "Котёл рецептов",
+    eyebrow: "Приготовление",
+    description: "Отметь ингредиенты, которые уже лежат в сумке. Архив покажет блюда, которые можно приготовить, и то, чего не хватает.",
+    action: "Подобрать рецепт",
+    count: recipes.length + " рецептов",
+    icon: FlaskConical,
+  },
+  {
+    id: "compare",
+    label: "Сравнение снаряжения",
+    eyebrow: "Экипировка",
+    description: "Выбери слот и два предмета. Сравнение покажет разницу в атаке, защите, весе и других характеристиках.",
+    action: "Сравнить предметы",
+    count: equipment.length + " предметов",
+    icon: Swords,
+  },
+  {
+    id: "shopping",
+    label: "Список покупок",
+    eyebrow: "Торговля",
+    description: "Добавляй оружие, броню и расходники, меняй количество и смотри общую стоимость в TP, CC и GC.",
+    action: "Собрать список",
+    count: CATALOG.length + " позиций с ценой",
+    icon: ShoppingBasket,
+  },
+  {
+    id: "loadout",
+    label: "Комплект",
+    eyebrow: "Подготовка",
+    description: "Собери набор перед вылазкой и проверь суммарный вес. Удобно оценить, сколько останется места под добычу.",
+    action: "Собрать комплект",
+    count: equipment.length + " предметов снаряжения",
+    icon: Backpack,
+  },
 ];
 
 export function ToolsView() {
-  const [tab, setTab] = useState<ToolTab>("craft");
+  const [tab, setTab] = useState<ToolTab | null>(null);
+  const active = TABS.find((entry) => entry.id === tab);
+
+  const selectTool = (id: ToolTab) => {
+    setTab(id);
+    trackEvent("tools-tab", id);
+  };
 
   return (
-    <div>
+    <div className="tools-page">
       <SectionHeader
         eyebrow="Помощь"
         title="Инструменты"
-        description="Четыре инструмента: калькулятор рецептов, сравнение снаряжения по характеристикам, подсчёт покупок в TP и сборка комплекта с общим весом."
+        description="Четыре отдельные мастерские вместо одной длинной панели. Выбери задачу — откроется только нужный инструмент."
         meta={
           <>
             <Badge tone="gold">{recipes.length} рецептов</Badge>
@@ -200,32 +247,63 @@ export function ToolsView() {
         }
       />
 
-      <div className="mb-5 flex overflow-x-auto border-b border-line/80">
-        {TABS.map((entry) => {
-          const Icon = entry.icon;
-          return (
-            <button
-              key={entry.id}
-              onClick={() => {
-                setTab(entry.id);
-                trackEvent("tools-tab", entry.id);
-              }}
-              className={`relative flex shrink-0 items-center gap-2 px-4 py-2.5 text-[12px] transition ${
-                tab === entry.id ? "text-parchment" : "text-muted/55 hover:text-parchment/85"
-              }`}
-            >
-              <Icon className={`h-3.5 w-3.5 ${tab === entry.id ? "text-gold/80" : "text-muted/35"}`} />
-              {entry.label}
-              {tab === entry.id && <span className="absolute inset-x-0 -bottom-px h-px bg-gradient-to-r from-transparent via-gold/70 to-transparent" />}
+      {tab === null ? (
+        <section className="tools-hub" aria-label="Выбор инструмента">
+          <div className="tools-hub-heading">
+            <span>АРХИВНЫЕ ИНСТРУМЕНТЫ</span>
+            <span>Выбери одну задачу</span>
+          </div>
+          <div className="tools-hub-grid">
+            {TABS.map((entry, index) => {
+              const Icon = entry.icon;
+              return (
+                <button
+                  key={entry.id}
+                  type="button"
+                  onClick={() => selectTool(entry.id)}
+                  className="tools-hub-card"
+                >
+                  <span className="tools-hub-card-top">
+                    <span className="tools-hub-index">0{index + 1}</span>
+                    <Icon className="tools-hub-icon" />
+                  </span>
+                  <span className="tools-hub-eyebrow">{entry.eyebrow}</span>
+                  <strong>{entry.label}</strong>
+                  <span className="tools-hub-description">{entry.description}</span>
+                  <span className="tools-hub-card-bottom">
+                    <span>{entry.count}</span>
+                    <span>{entry.action} ↗</span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          <p className="tools-hub-footnote">
+            Данные каталога основаны на таблицах архива. Цены и вес могут отличаться в отдельных версиях игры.
+          </p>
+        </section>
+      ) : (
+        <>
+          <div className="tools-active-bar">
+            <button type="button" className="tools-back-button" onClick={() => setTab(null)}>
+              <ArrowLeft className="h-3.5 w-3.5" />
+              Все инструменты
             </button>
-          );
-        })}
-      </div>
-
-      {tab === "craft" && <CraftTool />}
-      {tab === "compare" && <CompareTool />}
-      {tab === "shopping" && <ShoppingTool />}
-      {tab === "loadout" && <LoadoutTool />}
+            {active && (
+              <span className="tools-active-label">
+                <active.icon className="h-3.5 w-3.5" />
+                {active.label}
+              </span>
+            )}
+          </div>
+          <div key={tab} className="tools-active-panel">
+            {tab === "craft" && <CraftTool />}
+            {tab === "compare" && <CompareTool />}
+            {tab === "shopping" && <ShoppingTool />}
+            {tab === "loadout" && <LoadoutTool />}
+          </div>
+        </>
+      )}
     </div>
   );
 }
