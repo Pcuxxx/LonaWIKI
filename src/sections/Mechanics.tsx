@@ -87,6 +87,18 @@ export function Mechanics({ focusId }: { focusId?: string }) {
                   />
                 </div>
               )}
+
+              {section.id === "combat" && (
+                <div className="mt-4 max-w-xl">
+                  <GameFigure
+                    src="https://img.itch.zone/aW1nLzc4ODkxNjMucG5n/original/ATxg1c.png"
+                    alt="Реальный боевой экран LonaRPG с врагами, индикаторами здоровья и панелью действий"
+                    caption="Так выглядит бой в подземельях"
+                    sourceLabel="itch.io"
+                    sourceUrl="https://itch.io/t/1869182/how-to-cook-stuff"
+                  />
+                </div>
+              )}
               <div className="mt-5 space-y-5">
                 {section.blocks.map((block) => (
                   <div key={block.title}>
