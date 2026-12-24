@@ -159,6 +159,35 @@ if (await exists(path.join(DIST, "sitemap.xml"))) {
   }
 }
 
+// Service worker должен получить конкретную версию и полный список критичных чанков.
+const serviceWorkerPath = path.join(DIST, "sw.js");
+if (await exists(serviceWorkerPath)) {
+  const serviceWorker = await readFile(serviceWorkerPath, "utf8");
+  if (serviceWorker.includes("__BUILD__") || serviceWorker.includes("__PRECACHE_ASSETS__")) {
+    errors.push("sw.js: postbuild не заменил маркеры версии или списка ресурсов");
+  }
+  const precacheMatch = serviceWorker.match(/const PRECACHE_ASSETS = (\[[\s\S]*?\]);/);
+  if (!precacheMatch) {
+    errors.push("sw.js: не найден список PRECACHE_ASSETS");
+  } else {
+    try {
+      const criticalAssets = JSON.parse(precacheMatch[1]);
+      if (!Array.isArray(criticalAssets) || criticalAssets.length === 0) {
+        errors.push("sw.js: список критичных JS/CSS ресурсов пуст");
+      } else {
+        for (const asset of criticalAssets) {
+          const relative = String(asset).replace(/^\.\//, "");
+          if (!(await exists(path.join(DIST, relative)))) {
+            errors.push(`sw.js: отсутствует precache-ресурс dist/${relative}`);
+          }
+        }
+      }
+    } catch (error) {
+      errors.push(`sw.js: некорректный JSON PRECACHE_ASSETS (${error.message})`);
+    }
+  }
+}
+
 const summary = [
   `локаций: ${locations?.locations?.length ?? "—"}`,
   `квестов: ${quests?.quests?.length ?? "—"}`,
