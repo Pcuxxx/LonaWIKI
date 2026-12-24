@@ -5,6 +5,7 @@ import { originalFor } from "../data/original";
 import type { Equipment } from "../data/types";
 import { Badge, Chips, EmptyState, SearchField, SectionHeader, SectionSubhead, StatPill } from "../components/ui";
 import { href } from "../lib/router";
+import { GameFigure } from "../components/GameFigure";
 
 const kindLabels: Record<Equipment["kind"], string> = {
   weapon: "Оружие",
@@ -73,6 +74,16 @@ export function EquipmentView({ focusId }: { focusId?: string }) {
         <StatPill label="Слотов" value="10" />
         <StatPill label="HQ-оружие" value="Weapons Expert" />
         <StatPill label="Магия" value="Mana Knowledge" />
+      </div>
+
+      <div className="mb-5 max-w-xl">
+        <GameFigure
+          src="https://img.itch.zone/aW1nLzc4ODkxNjEucG5n/original/NnaX6H.png"
+          alt="Игровое окно торговли с перечнем сабель, щитов, луков, фонарей и расходников"
+          caption="Оружие, щиты и снаряжение в торговом окне"
+          sourceLabel="itch.io"
+          sourceUrl="https://itch.io/t/1869182/how-to-cook-stuff"
+        />
       </div>
 
       <div className="equipment-filters sticky top-16 z-20 -mx-1 mb-4 border border-line px-3 py-3">
