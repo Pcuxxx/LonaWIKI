@@ -40,7 +40,7 @@ export function Mechanics({ focusId }: { focusId?: string }) {
 
       <div className="grid gap-6 lg:grid-cols-[220px_1fr]">
         <nav className="hidden lg:block">
-          <div className="sticky top-20 border border-line bg-panel/70 p-3">
+          <div className="mechanics-index sticky top-20 p-3">
             <div className="mb-2 flex items-center gap-2 text-[9px] uppercase tracking-[0.2em] text-muted/45">
               <Compass className="h-3.5 w-3.5 text-ember/60" /> Содержание
             </div>
@@ -68,7 +68,7 @@ export function Mechanics({ focusId }: { focusId?: string }) {
             <section
               key={section.id}
               id={`mech-${section.id}`}
-              className="card cv-section section-anchor scroll-mt-24 p-5 sm:p-6"
+              className="mechanics-article cv-section section-anchor scroll-mt-24"
             >
               <div className="mb-1 flex items-center gap-2 text-[9px] uppercase tracking-[0.24em] text-ember/60">
                 <BookOpen className="h-3.5 w-3.5" /> Раздел
