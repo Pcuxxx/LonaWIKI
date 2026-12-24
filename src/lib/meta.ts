@@ -3,6 +3,10 @@ import {
   BookOpen,
   Calculator,
   Compass,
+  Cog,
+  Eye,
+  Scissors,
+  Ship,
   FlaskConical,
   Gem,
   Footprints,
@@ -77,8 +81,8 @@ export const navGroups: NavGroup[] = [
       { id: "quests", label: "Квесты", desc: "Список всех заданий", icon: ScrollText, count: counts.quests },
       { id: "map", label: "Карта", desc: "Карта острова", icon: Map, count: counts.locations },
       { id: "locations", label: "Локации", desc: "Список и координаты", icon: MapPin, count: counts.locations },
-      { id: "endings", label: "Концовки", desc: "Все финалы игры", icon: Sparkles, count: counts.endings },
-      { id: "secrets", label: "Секреты", desc: "Тайны и вырезанное", icon: Compass, count: counts.secrets },
+      { id: "endings", label: "Концовки", desc: "Все финалы игры", icon: Ship, count: counts.endings },
+      { id: "secrets", label: "Секреты", desc: "Тайны и вырезанное", icon: Eye, count: counts.secrets },
     ],
   },
   {
@@ -94,7 +98,7 @@ export const navGroups: NavGroup[] = [
     label: "18+ · Персонаж",
     items: [
       { id: "piercing", label: "Пирсинг", desc: "Украшения и отметки тела · 18+", icon: Gem },
-      { id: "body-modifications", label: "Модификации тела", desc: "Медицинские изменения · 18+", icon: FlaskConical },
+      { id: "body-modifications", label: "Модификации тела", desc: "Медицинские изменения · 18+", icon: Scissors },
     ],
   },
   {
@@ -102,7 +106,7 @@ export const navGroups: NavGroup[] = [
     items: [
       { id: "characters", label: "Персонажи", desc: "NPC и спутники", icon: Users, count: counts.characters },
       { id: "bestiary", label: "Бестиарий", desc: "Враги и боссы", icon: Skull, count: counts.bestiary },
-      { id: "mechanics", label: "Механики", desc: "Как устроена игра", icon: BookOpen, count: counts.mechanics },
+      { id: "mechanics", label: "Механики", desc: "Как устроена игра", icon: Cog, count: counts.mechanics },
     ],
   },
   {
