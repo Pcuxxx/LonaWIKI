@@ -1,11 +1,10 @@
 import { useMemo, useState } from "react";
-import { AlertTriangle, Filter, Hammer, Search, Shield, Sparkles } from "lucide-react";
+import { AlertTriangle, Hammer, Search, Shield, Sparkles } from "lucide-react";
 import { equipment, equipmentSets } from "../data/equipment";
 import { originalFor } from "../data/original";
 import type { Equipment } from "../data/types";
-import { Badge, Chips, EmptyState, SearchField, SectionHeader, SectionSubhead, StatPill } from "../components/ui";
+import { Badge, Chips, EmptyState, SearchField, SectionHeader, SectionSubhead } from "../components/ui";
 import { href } from "../lib/router";
-import { GameFigure } from "../components/GameFigure";
 import { WikiText } from "../components/WikiText";
 
 const kindLabels: Record<Equipment["kind"], string> = {
@@ -71,20 +70,16 @@ export function EquipmentView({ focusId }: { focusId?: string }) {
         }
       />
 
-      <div className="mb-4 grid gap-2 sm:grid-cols-3">
-        <StatPill label="Слотов" value="10" />
-        <StatPill label="HQ-оружие" value="Weapons Expert" />
-        <StatPill label="Магия" value="Mana Knowledge" />
-      </div>
-
-      <div className="mb-5 max-w-xl">
-        <GameFigure
-          src="https://img.itch.zone/aW1nLzc4ODkxNjEucG5n/original/NnaX6H.png"
-          alt="Игровое окно торговли с перечнем сабель, щитов, луков, фонарей и расходников"
-          caption="Оружие, щиты и снаряжение в торговом окне"
-          sourceLabel="itch.io"
-          sourceUrl="https://itch.io/t/1869182/how-to-cook-stuff"
-        />
+      <div className="equipment-quick-guide mb-4">
+        <div>
+          <span className="equipment-quick-label">Как читать каталог</span>
+          <p>Сначала выберите тип предмета, затем ищите по названию, характеристике или месту покупки. В карточке собраны цена, слот, требования и короткая практическая заметка.</p>
+        </div>
+        <div>
+          <span className="equipment-quick-label">Перед покупкой</span>
+          <p>Проверьте требования к чертам и тип руки. HQ-оружие и магические книги могут быть бесполезны без нужной специализации.</p>
+        </div>
+        <a href={href("builds")} className="equipment-quick-link">Подобрать подходящий билд <span>↗</span></a>
       </div>
 
       <div className="equipment-filters sticky top-16 z-20 -mx-1 mb-4 border border-line px-3 py-3">
