@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { Search, Skull } from "lucide-react";
 import { enemies } from "../data/bestiary";
 import type { Enemy } from "../data/types";
+import { WikiText } from "../components/WikiText";
 import { Badge, Chips, DangerDots, EmptyState, SectionHeader } from "../components/ui";
 
 const factionLabels: Record<Enemy["faction"], string> = {
@@ -131,25 +132,25 @@ export function BestiaryView({ focusId }: { focusId?: string }) {
               <dl className="mt-3 grid gap-x-3 gap-y-1.5 text-[12px]">
                 <div className="flex gap-2">
                   <dt className="w-20 shrink-0 text-muted/50">Локации</dt>
-                  <dd className="text-parchment/80">{e.locations}</dd>
+                  <dd className="text-parchment/80"><WikiText text={e.locations} /></dd>
                 </div>
                 <div className="flex gap-2">
                   <dt className="w-20 shrink-0 text-muted/50">Атаки</dt>
-                  <dd className="text-parchment/80">{e.attacks}</dd>
+                  <dd className="text-parchment/80"><WikiText text={e.attacks} /></dd>
                 </div>
                 <div className="flex gap-2">
                   <dt className="w-20 shrink-0 text-muted/50">Слабость</dt>
-                  <dd className="text-moss/90">{e.weakness}</dd>
+                  <dd className="text-moss/90"><WikiText text={e.weakness} /></dd>
                 </div>
                 <div className="flex gap-2">
                   <dt className="w-20 shrink-0 text-muted/50">Дроп</dt>
-                  <dd className="text-gold/80">{e.drops}</dd>
+                  <dd className="text-gold/80"><WikiText text={e.drops} /></dd>
                 </div>
               </dl>
 
               {e.note && (
                 <p className="mt-2 border-t border-line/60 pt-2 text-[11px] leading-relaxed text-muted/70">
-                  {e.note}
+                  <WikiText text={e.note} />
                 </p>
               )}
             </article>
