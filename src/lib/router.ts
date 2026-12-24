@@ -54,13 +54,22 @@ export const knownSections: SectionId[] = [
 
 const BASE = import.meta.env.BASE_URL || "/";
 
+/** Некорректный escape в URL не должен ломать запуск всего приложения. */
+function safeDecode(value: string): string {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+}
+
 /** Старые ссылки вида #/items/id — читаем и переводим на новые URL. */
 export function parseHash(hash: string): Route {
   const raw = hash.replace(/^#\/?/, "").replace(/\/+$/, "");
   if (!raw) return { section: "home" };
   const [first, second] = raw.split("/");
   const section = (knownSections.includes(first as SectionId) ? first : "home") as SectionId;
-  return { section, id: second ? decodeURIComponent(second) : undefined };
+  return { section, id: second ? safeDecode(second) : undefined };
 }
 
 function pathSections(pathname: string): string {
@@ -75,7 +84,7 @@ export function parseLocation(pathname = window.location.pathname, hash = window
   const raw = pathSections(pathname);
   const first = raw.split("/")[0];
   const section = (knownSections.includes(first as SectionId) ? first : "home") as SectionId;
-  const id = hash && hash.length > 1 ? decodeURIComponent(hash.slice(1)) : undefined;
+  const id = hash && hash.length > 1 ? safeDecode(hash.slice(1)) : undefined;
   return { section, id };
 }
 
