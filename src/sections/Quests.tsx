@@ -93,7 +93,7 @@ export function Quests({ focusId }: { focusId?: string }) {
         отдельно — сохраняйтесь до ключевых диалогов.
       </Callout>
 
-      <div className="grid gap-4 lg:grid-cols-[360px_1fr]">
+      <div className="quest-browser grid gap-6 lg:grid-cols-[minmax(260px,0.78fr)_minmax(0,1.8fr)]">
         <div className="min-w-0">
           <div className="quest-filters">
             <SearchField value={query} onChange={setQuery} placeholder="Название, регион, NPC…" />
