@@ -1,9 +1,10 @@
-import { lazy, Suspense, useEffect, useState, type ComponentType, type LazyExoticComponent } from "react";
+import { Component, lazy, Suspense, useEffect, useState, type ComponentType, type ErrorInfo, type LazyExoticComponent, type ReactNode } from "react";
 import { Layout, SearchPalette } from "./components/Layout";
 import { knownSections, parseLocation, useRoute, type SectionId } from "./lib/router";
 import { usePageMeta } from "./lib/seo";
 import { trackPage } from "./lib/analytics";
 import { PAGE_BY_ID } from "./lib/pages";
+import { clearChunkRecoveryAttempt } from "./lib/chunk-recovery";
 
 const FOCUS_PREFIXES = [
   "eq-",
@@ -96,6 +97,69 @@ function SectionFallback() {
   );
 }
 
+type SectionErrorBoundaryProps = {
+  children: ReactNode;
+  resetKey: string;
+};
+
+type SectionErrorBoundaryState = {
+  hasError: boolean;
+};
+
+class SectionErrorBoundary extends Component<SectionErrorBoundaryProps, SectionErrorBoundaryState> {
+  state: SectionErrorBoundaryState = { hasError: false };
+
+  static getDerivedStateFromError(): SectionErrorBoundaryState {
+    return { hasError: true };
+  }
+
+  componentDidUpdate(previousProps: SectionErrorBoundaryProps) {
+    if (previousProps.resetKey !== this.props.resetKey && this.state.hasError) {
+      this.setState({ hasError: false });
+    }
+  }
+
+  componentDidCatch(error: Error, info: ErrorInfo) {
+    console.error("LonaWIKI: failed to render a section", error, info);
+  }
+
+  render() {
+    if (!this.state.hasError) return this.props.children;
+
+    return (
+      <section
+        className="my-8 border border-[#bd6c54] bg-[#f7efe3] p-6 text-[#292c25]"
+        role="alert"
+        aria-live="polite"
+      >
+        <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#945637]">
+          Не удалось открыть раздел
+        </p>
+        <h2 className="mb-2 font-serif text-2xl">Страница загрузилась не полностью</h2>
+        <p className="mb-5 max-w-2xl text-sm leading-6">
+          Возможно, браузер получил неполный файл во время обновления сайта или соединение прервалось.
+          Остальная навигация продолжает работать. Перезагрузите страницу, чтобы повторить загрузку раздела.
+        </p>
+        <button
+          type="button"
+          className="border border-[#292c25] bg-[#292c25] px-4 py-2 text-sm font-medium text-[#f3eddf] transition hover:bg-[#414438]"
+          onClick={() => window.location.reload()}
+        >
+          Перезагрузить страницу
+        </button>
+      </section>
+    );
+  }
+}
+
+function SectionReady({ routeKey, children }: { routeKey: string; children: ReactNode }) {
+  useEffect(() => {
+    clearChunkRecoveryAttempt();
+  }, [routeKey]);
+
+  return <>{children}</>;
+}
+
 export default function App() {
   const route = useRoute();
   const [searchOpen, setSearchOpen] = useState(false);
@@ -156,13 +220,19 @@ export default function App() {
 
   return (
     <Layout route={route} onSearch={() => setSearchOpen(true)}>
-      <Suspense fallback={<SectionFallback />}>
-        <View focusId={route.id} />
-      </Suspense>
-      {showDiscussion && (
-        <Suspense fallback={null}>
-          <PageDiscussion pageId={route.section} pageTitle={pageMeta.label} />
+      <SectionErrorBoundary resetKey={route.section}>
+        <Suspense fallback={<SectionFallback />}>
+          <SectionReady routeKey={route.section}>
+            <View focusId={route.id} />
+          </SectionReady>
         </Suspense>
+      </SectionErrorBoundary>
+      {showDiscussion && (
+        <SectionErrorBoundary resetKey={`${route.section}:discussion`}>
+          <Suspense fallback={null}>
+            <PageDiscussion pageId={route.section} pageTitle={pageMeta.label} />
+          </Suspense>
+        </SectionErrorBoundary>
       )}
       <SearchPalette open={searchOpen} onClose={() => setSearchOpen(false)} />
     </Layout>
