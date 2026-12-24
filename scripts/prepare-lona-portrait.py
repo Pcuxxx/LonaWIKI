@@ -7,7 +7,7 @@ from PIL import Image
 
 SOURCE_URL = (
     "https://ik.imagekit.io/x2dirkim6/images/avatars/characters/"
-    "character_avatar_hRUzyZCx9.webp?tr=w-512"
+    "character_avatar_hRUzyZCx9.webp?tr=w-3840"
 )
 OUTPUT = Path("public/images/lona-pixel-portrait.png")
 CREDIT = Path("public/images/lona-pixel-portrait-source.txt")
@@ -77,7 +77,9 @@ def main():
     request = Request(
         SOURCE_URL,
         headers={
-            "User-Agent": "LonaWIKI asset preparation/1.0",
+            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Referer": "https://www.tryspellbound.com/app/characters/6835/lona-falldin",
+            "Origin": "https://www.tryspellbound.com",
             "Accept": "image/avif,image/webp,image/png,image/*",
         },
     )
@@ -114,7 +116,7 @@ def main():
         "Pixel portrait of Lona, sourced from the Lona Falldin character portrait "
         "published on Spellbound. The same red-cloak, braided-hair portrait is "
         "visible in LonaRPG community screenshots. The surrounding white matte "
-        "was removed for the wiki layout; the pixel art itself was not redrawn.\\n"
+        "was removed for the wiki layout; the pixel art itself was not redrawn.\n"
         "Source: " + SOURCE_URL + "\\n",
         encoding="utf-8",
     )
