@@ -2,6 +2,7 @@ import { ArrowRight, BookOpen, MapPin, Users } from "lucide-react";
 import { counts, SITE } from "../lib/meta";
 import { href } from "../lib/router";
 import { SectionSubhead } from "../components/ui";
+import { GameFigure } from "../components/GameFigure";
 
 const mapPreview = `${import.meta.env.BASE_URL}map/world-1600.webp`;
 
@@ -136,6 +137,33 @@ export function Home() {
           </a>
         ))}
       </nav>
+
+      <section className="mt-8">
+        <SectionSubhead title="Кадры из игры" aside="реальные сцены LonaRPG" className="mb-4" />
+        <div className="game-gallery">
+          <GameFigure
+            src="https://images.steamusercontent.com/ugc/10986264743026203684/BCB9778FD53FAD20340BBD7E0371237BBEB9F0A7/"
+            alt="Лона разговаривает с торговцем на городской площади"
+            caption="Торговля и разговоры в городе"
+            sourceLabel="Steam Community"
+            sourceUrl="https://steamcommunity.com/sharedfiles/filedetails/?id=3647346470"
+          />
+          <GameFigure
+            src="https://img.itch.zone/aW1nLzIwMTgyNTMzLnBuZw%3D%3D/original/G7rwvO.png"
+            alt="Зал гильдии и стойка регистратора"
+            caption="Зал гильдии и сдача заданий"
+            sourceLabel="itch.io"
+            sourceUrl="https://itch.io/t/4645977/saving-hostages-is-to-well-payed"
+          />
+          <GameFigure
+            src="https://images.steamusercontent.com/ugc/15742963098393308746/F874B7C5F4B472899D855D04561A916F170E4520/"
+            alt="Разговор с жрецом в освещённой свечами часовне"
+            caption="Диалоги, торговля и выборы"
+            sourceLabel="Steam Community"
+            sourceUrl="https://steamcommunity.com/sharedfiles/filedetails/?id=3647346470"
+          />
+        </div>
+      </section>
 
       <div className="home-lower">
         <section>
