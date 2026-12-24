@@ -3,6 +3,26 @@ import { ArrowRight, Check, Sparkles, Swords, X } from "lucide-react";
 import { builds } from "../data/builds";
 import { Badge, EmptyState, SectionHeader } from "../components/ui";
 import { href } from "../lib/router";
+import { WikiText } from "../components/WikiText";
+
+
+const buildNotes: Record<string, { summary: string; plan: string[]; caution: string }> = {
+  "hq-bruiser": { summary: "Физический фронтлайнер: двуручное оружие закрывает группы, высокий CON прощает ошибки, а ловушки помогают управлять узкими проходами.", plan: ["Начните с доступного копья или палицы и не покупайте HQ-оружие до открытия Weapons Expert.", "Поднимайте COM и CON как основные приоритеты, затем добавляйте SUR для ловушек и устойчивости.", "Переходите на Halberd или Shattered Katana, когда сможете оплатить не только оружие, но и запас зелий."], caution: "Не гонитесь за лучниками по открытому полю. Этот билд выигрывает в коридорах и на подготовленной позиции." },
+  "sword-shield": { summary: "Самая простая физическая сборка: щит сглаживает ошибки, а одноручное оружие позволяет держать запасной инструмент в другой руке.", plan: ["Начните с Short Sword и доступного щита; не откладывайте покупку защиты ради урона.", "Поднимайте COM и CON, затем SUR и ловушки для сложных карт.", "Переход на Saber или Flail имеет смысл после Weapons Expert и накопления TP."], caution: "Блок не бесконечен: следите за STA и выходите из защиты до того, как персонаж потеряет возможность двигаться." },
+  "shadow-assassin": { summary: "Стелс-сборка для одиночных целей и обхода столкновений. Сила не в обмене ударами, а в выборе момента и разделении группы.", plan: ["Откройте From the Shadows и Into the Darkness прежде, чем вкладываться в прямой урон.", "Используйте камни и кунай для отвлечения, а кинжал держите как основной инструмент завершения атаки.", "Поднимайте CON только настолько, чтобы пережить ошибку: в затяжном фронтальном бою билд проигрывает."], caution: "Плотная толпа и узкие коридоры ломают план. Не начинайте бой, пока не видите путь отхода." },
+  sniper: { summary: "Дальний бой через Longbow и Snipe. Сборка особенно сильна, когда можно открыть бой из скрытности и не дать врагу сократить дистанцию.", plan: ["Сначала получите Longbow и Weapons Expert, затем отрабатывайте безопасную дистанцию.", "Сохраняйте запасной кинжал и ловушки для противников, которые всё же подошли.", "Распределяйте COM и SCU как главные приоритеты, но не превращайте персонажа в полностью хрупкую пушку."], caution: "Не стойте на линии атаки и не начинайте в тесной комнате: у снайпера мало времени на исправление ошибки." },
+  "fire-mage": { summary: "Маг огня рассчитан на групповые столкновения: WIS усиливает магический урон, а огненные навыки помогают быстро зачистить скопление врагов.", plan: ["Откройте Mana Knowledge и проверьте требования к посоху и книге до покупки.", "Держите Blue Potion и свободный путь отступления: запас маны важнее лишнего предмета в сумке.", "Используйте AoE только когда компаньоны не попадают в область поражения."], caution: "Огонь опасен для компаньонов. На тесной карте не начинайте с массового заклинания." },
+  "storm-mage": { summary: "Маг контроля, который использует связку воды и электричества. Важна не только характеристика WIS, но и сама карта боя.", plan: ["Соберите Water Staff и книгу электричества после Mana Knowledge.", "Сначала создавайте безопасное состояние для боя водой, затем используйте цепную молнию по подходящим целям.", "Оставляйте Blue Potion для длинных схваток, а не тратьте ману на каждую одиночную цель."], caution: "Электричество рядом с союзниками и на неподходящей поверхности может испортить бой. Проверяйте позицию." },
+  succubus: { summary: "Нишевая взрослая сборка для дуэлей и социальных систем. Она не заменяет физический или магический билд против групп.", plan: ["Выберите её заранее: часть нужных черт и личности конфликтует с обычными боевыми путями.", "Следите за CON, STA, Arousal и зависимостями; не рассчитывайте только на один способ контроля.", "Подбирайте расходники под конкретную цель и держите вариант отхода."], caution: "На Hell/Doom риск окружения особенно высок. Эта сборка не является универсальной рекомендацией для первого прохождения." },
+  trapper: { summary: "Контроль карты через подготовленные ловушки, приманки и безопасный отход. Хороша, когда игрок знает карту и может выбирать место боя.", plan: ["Откройте Hunter Training и Improved Traps до сложных маршрутов.", "Носите материалы и расходники для нескольких ловушек, но не перегружайте инвентарь.", "Поднимайте SUR и SCU; прямой COM нужен как запасной, а не основной инструмент."], caution: "Не начинайте бой, пока не готовы ловушки. Внезапное столкновение без свободной площади лишает сборку преимущества." },
+  acolyte: { summary: "Поддержка и специализированный урон по нежити и аберрациям. Важны реликвии, вера и выживаемость отряда.", plan: ["Соберите обязательные черты Acolyte и Sacred Aegis до покупки божественного комплекта.", "Поддерживайте запас Holy Water и не тратьте ману на обычных противников без необходимости.", "Держитесь рядом с компаньонами: сборка ценнее как поддержка, чем как одиночный танк."], caution: "Не смешивайте её с Bloodlust и силовыми HQ-путями: часть сочетаний конфликтует." },
+  merchant: { summary: "Экономическая сборка для маршрута к отплытию: обход боёв, выгодная торговля и точный контроль расходов.", plan: ["Сначала соберите базовые черты для социальных проверок и выживания.", "Продавайте ненужный лут, проверяйте курс обмена и не покупайте боевое снаряжение без причины.", "Сохраняйте резерв на билет, документы и обязательные квестовые расходы."], caution: "Персонаж хрупкий. Маршрут и запас еды важнее попыток победить каждого встречного." },
+  "spear-kiter": { summary: "Копьё держит противника на двухклеточной дистанции. Это не танк: безопасность строится на отступлении и свободной линии движения.", plan: ["Начните с Wooden Spear, затем замените его на Metal Spear у кузнеца.", "Сначала улучшайте COM, затем SUR и CON для выживания и подготовки ловушек.", "Не занимайте вторую руку щитом: копьё двуручное, а главная защита — дистанция."], caution: "Если вас загнали в угол или окружили, длинное оружие перестаёт быть преимуществом." },
+  duelist: { summary: "Пара Saber + Enhanced Dagger даёт разные варианты атаки без тяжёлого щита. Это активный ближний стиль, а не сборка для стояния на месте.", plan: ["Получите Weapons Expert до покупки пары HQ-оружия.", "Поднимайте COM и SCU, затем CON: быстрый урон бесполезен, если персонаж падает от первого размена.", "Держите Throwing Kunai как отдельный инструмент, не смешивайте его с основным запасом лечения."], caution: "Дорогая сборка с невысокой пассивной защитой. Не заходите в группу без плана разделения врагов." },
+  musketeer: { summary: "Мушкетёр наказывает бронированные цели, но его темп зависит от безопасной перезарядки. Главная задача — не дать врагу прервать цикл.", plan: ["Получите Musket как награду за соответствующее задание; не покупайте комплект вокруг него вслепую.", "Прокачивайте COM и SCU, оставляя достаточно CON для переживания ошибки.", "Подготовьте дымовую бомбу и резервный кинжал на случай сближения."], caution: "Мушкет не подходит для тесных комнат и непрерывной стрельбы. После выстрела у вас должно быть место для перезарядки." },
+  "field-scout": { summary: "Разведчик рассчитан на долгие вылазки: свет, еда, скрытность и информация о маршруте важнее максимального DPS.", plan: ["Сначала обеспечьте фонарь и устойчивый запас еды, затем собирайте Longbow и Weapons Expert.", "Повышайте SCU и SUR, не забывая CON: исследование заканчивается плохо, когда некому выдержать внезапный бой.", "Планируйте точки привала, безопасные выходы и места для пополнения запасов."], caution: "Не пытайтесь превращать этот билд в тяжёлого фронтовика. Его преимущество — выбрать, где и когда драться." }
+};
+
 
 const statLabels: Record<string, string> = {
   COM: "COM",
@@ -28,13 +48,14 @@ export function BuildsView({ focusId }: { focusId?: string }) {
   }, [query]);
 
   const active = builds.find((b) => b.id === (focusId ?? selected)) ?? list[0] ?? builds[0];
+  const notes = active ? buildNotes[active.id] : undefined;
 
   return (
     <div>
       <SectionHeader
         eyebrow="Персонаж"
         title="Билды"
-        description="10 готовых сборок: распределение характеристик, черты, снаряжение и порядок боя. Цифры рассчитаны на 20–30 уровень, а не обязательны. У каждой сборки есть минусы."
+        description="14 готовых сборок: распределение характеристик, черты, снаряжение и порядок боя. Цифры рассчитаны на 20–30 уровень, а не обязательны. У каждой сборки есть минусы."
         meta={
           <>
             <Badge tone="gold">{builds.length} сборок</Badge>
@@ -103,31 +124,53 @@ export function BuildsView({ focusId }: { focusId?: string }) {
               </div>
             </div>
 
-            <p className="mt-3 border-l-2 border-ember/30 pl-3 text-sm text-muted">{active.role}</p>
+            <p className="mt-3 border-l-2 border-ember/30 pl-3 text-sm text-muted"><WikiText text={active.role} /></p>
+
+            {notes && (
+              <section className="build-notes mt-4">
+                <div className="build-note">
+                  <div className="build-note-label">Как работает</div>
+                  <p><WikiText text={notes.summary} /></p>
+                </div>
+                <div className="build-note">
+                  <div className="build-note-label">Порядок развития</div>
+                  <ol>
+                    {notes.plan.map((step, index) => (
+                      <li key={index}><span>{index + 1}</span><WikiText text={step} /></li>
+                    ))}
+                  </ol>
+                </div>
+                <div className="build-note build-note-warning">
+                  <div className="build-note-label">Где сборка уязвима</div>
+                  <p><WikiText text={notes.caution} /></p>
+                </div>
+              </section>
+            )}
 
             <div className="mt-5">
-              <h3 className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-muted/55">
-                Приоритет статов
-              </h3>
+              <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
+                <h3 className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted/55">
+                  Очерёдность характеристик
+                </h3>
+                <span className="text-[9px] text-muted/35">внутренний вес, не очки статов</span>
+              </div>
               <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-5">
-                {Object.entries(active.stats).map(([key, value]) => (
+                {Object.entries(active.stats).sort((a, b) => b[1] - a[1]).map(([key, value], index) => (
                   <div key={key} className="border border-line bg-white/[0.02] p-2">
-                    <div className="text-[9px] uppercase tracking-wider text-muted/45">
-                      {statLabels[key] ?? key}
+                    <div className="flex items-center justify-between">
+                      <span className="text-[9px] uppercase tracking-wider text-muted/45">{statLabels[key] ?? key}</span>
+                      <span className="font-mono text-[8px] text-ember/65">0{index + 1}</span>
                     </div>
-                    <div className="font-display text-lg text-parchment">{value}</div>
+                    <div className="mt-1 font-display text-lg text-parchment">
+                      {index === 0 ? "Главный" : index === 1 ? "Высокий" : index === 2 ? "Средний" : "Поддержка"}
+                    </div>
                     <div className="mt-1 h-0.5 w-full bg-line">
-                      <div
-                        className="h-0.5 bg-ember/70"
-                        style={{ width: `${Math.min(100, (value / 100) * 100)}%` }}
-                      />
+                      <div className="h-0.5 bg-ember/70" style={{ width: String(Math.max(4, (value / Math.max(...Object.values(active.stats))) * 100)) + "%" }} />
                     </div>
                   </div>
                 ))}
               </div>
-            </div>
-
-            <div className="mt-5 grid gap-4 sm:grid-cols-2">
+            </div>            <div className="mt-5 grid gap-4 sm:grid-cols-2">
               <div>
                 <h3 className="mb-2 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-muted/55">
                   <Sparkles className="h-3 w-3 text-gold/60" /> Черты
@@ -135,7 +178,7 @@ export function BuildsView({ focusId }: { focusId?: string }) {
                 <ul className="space-y-1">
                   {active.traits.map((t) => (
                     <li key={t} className="flex gap-2 text-[13px] text-parchment/85">
-                      <span className="mt-[7px] h-1 w-1 shrink-0 bg-gold/70" /> {t}
+                      <span className="mt-[7px] h-1 w-1 shrink-0 bg-gold/70" /> <WikiText text={t} />
                     </li>
                   ))}
                 </ul>
@@ -147,7 +190,7 @@ export function BuildsView({ focusId }: { focusId?: string }) {
                 <ul className="space-y-1">
                   {active.gear.map((g) => (
                     <li key={g} className="flex gap-2 text-[13px] text-parchment/85">
-                      <span className="mt-[7px] h-1 w-1 shrink-0 bg-ember/70" /> {g}
+                      <span className="mt-[7px] h-1 w-1 shrink-0 bg-ember/70" /> <WikiText text={g} />
                     </li>
                   ))}
                 </ul>
@@ -161,7 +204,7 @@ export function BuildsView({ focusId }: { focusId?: string }) {
               <div className="flex flex-wrap gap-1.5">
                 {active.skills.map((s) => (
                   <span key={s} className="border border-line bg-white/[0.02] px-2 py-1 text-[11px] text-parchment/80">
-                    {s}
+                    <WikiText text={s} />
                   </span>
                 ))}
               </div>
@@ -177,7 +220,7 @@ export function BuildsView({ focusId }: { focusId?: string }) {
                     <span className="flex h-5 w-5 shrink-0 items-center justify-center border border-ember/20 bg-ember/[0.06] font-display text-[10px] text-ember">
                       {i + 1}
                     </span>
-                    <span className="text-[13px] leading-relaxed text-parchment/85">{r}</span>
+                    <span className="text-[13px] leading-relaxed text-parchment/85"><WikiText text={r} /></span>
                   </li>
                 ))}
               </ol>
@@ -191,7 +234,7 @@ export function BuildsView({ focusId }: { focusId?: string }) {
                 <ul className="space-y-1">
                   {active.pros.map((p) => (
                     <li key={p} className="text-[12px] leading-relaxed text-parchment/80">
-                      {p}
+                      <WikiText text={p} />
                     </li>
                   ))}
                 </ul>
@@ -203,7 +246,7 @@ export function BuildsView({ focusId }: { focusId?: string }) {
                 <ul className="space-y-1">
                   {active.cons.map((c) => (
                     <li key={c} className="text-[12px] leading-relaxed text-parchment/80">
-                      {c}
+                      <WikiText text={c} />
                     </li>
                   ))}
                 </ul>
