@@ -279,7 +279,7 @@ if (existsSync(swPath)) {
     .map((name) => `./assets/${name}`);
   const versionedSw = sw
     .replaceAll("__BUILD__", buildHash)
-    .replace("__PRECACHE_ASSETS__", JSON.stringify(criticalAssets));
+    .replaceAll("__PRECACHE_ASSETS__", JSON.stringify(criticalAssets));
   await writeFile(swPath, versionedSw, "utf8");
 }
 
