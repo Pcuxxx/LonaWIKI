@@ -75,7 +75,7 @@ export function EquipmentView({ focusId }: { focusId?: string }) {
         <StatPill label="Магия" value="Mana Knowledge" />
       </div>
 
-      <div className="sticky top-16 z-20 -mx-1 mb-4 border border-line bg-abyss px-3 py-3">
+      <div className="equipment-filters sticky top-16 z-20 -mx-1 mb-4 border border-line px-3 py-3">
         <SearchField value={query} onChange={setQuery} placeholder="Название, стат, сет, где найти…" />
         <div className="mt-2 flex flex-wrap items-center gap-2">
           <Chips
@@ -123,14 +123,14 @@ export function EquipmentView({ focusId }: { focusId?: string }) {
       {filtered.length === 0 ? (
         <EmptyState text="Ничего не найдено. Сбросьте фильтры или измените запрос." />
       ) : (
-        <div className="grid gap-2 md:grid-cols-2">
+        <div className="equipment-list">
           {filtered.map((item) => {
             const info = originalFor(item.name);
             return (
               <article
                 key={item.id}
                 id={`eq-${item.id}`}
-                className={`card cv-card scroll-mt-24 p-4 transition ${
+                className={`equipment-entry cv-card scroll-mt-24 transition ${
                   focusId === item.id ? "border-ember/60 ring-1 ring-ember/25" : ""
                 } ${item.removed ? "border-dashed opacity-80" : ""}`}
               >
