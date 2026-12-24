@@ -284,9 +284,7 @@ export function ModsView() {
           </div>
 
           <aside className="space-y-3">
-            <a
-              href={MOD_DOWNLOAD}
-              download
+            <button type="button" onClick={() => void downloadBeaconZip()}
               className="group block border border-gold/35 bg-gradient-to-br from-gold/[0.1] via-ember/[0.04] to-transparent p-4 transition hover:border-gold/60"
             >
               <div className="flex items-center justify-between">
@@ -306,7 +304,7 @@ export function ModsView() {
                 <span className="border border-line/70 px-1.5 py-0.5 text-muted/60">zip</span>
                 <span className="border border-moss/35 bg-moss/[0.07] px-1.5 py-0.5 text-moss/90">F9</span>
               </div>
-            </a>
+            </button>
 
             <div className="border border-line/80 bg-white/[0.012] p-4">
               <div className="mb-2 flex items-center gap-2 text-[8.5px] uppercase tracking-[0.2em] text-muted/45">
