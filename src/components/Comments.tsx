@@ -297,7 +297,7 @@ function GiscusThread({ pageId }: { pageId: string }) {
         <div className="mt-2 border border-gold/25 bg-gold/[0.04] px-3 py-2 text-[10px] leading-relaxed text-muted/65">
           Виджет обсуждений не ответил. Откройте обсуждение напрямую на{" "}
           <a
-            href={\`\${GITHUB}/discussions\`}
+            href={`${GITHUB}/discussions`}
             target="_blank"
             rel="noreferrer noopener"
             className="text-gold/80 hover:text-gold"
