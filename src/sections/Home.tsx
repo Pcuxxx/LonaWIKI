@@ -5,6 +5,7 @@ import { SectionSubhead } from "../components/ui";
 import { GameFigure } from "../components/GameFigure";
 
 const mapPreview = `${import.meta.env.BASE_URL}map/world-1600.webp`;
+const heroPortrait = `${import.meta.env.BASE_URL}images/lona-hero.webp`;
 
 const stats = [
   { label: "квестов", value: counts.quests, to: href("quests") },
@@ -89,8 +90,9 @@ const index = [
 export function Home() {
   return (
     <div className="home-page">
-      <section className="home-intro">
-        <div className="min-w-0">
+      <section className="home-intro home-hero">
+        <img className="home-hero-art" src={heroPortrait} alt="" aria-hidden="true" loading="eager" decoding="async" />
+        <div className="home-hero-copy min-w-0">
           <p className="home-kicker">LonaRPG / русский путеводитель</p>
           <h1 className="home-title">
             <span>Архив</span>
@@ -115,18 +117,7 @@ export function Home() {
           </div>
         </div>
 
-        <a href={href("map")} className="home-map-link" aria-label="Открыть интерактивную карту острова Ноэр">
-          <img
-            src={mapPreview}
-            alt="Карта острова Ноэр"
-            loading="lazy"
-            decoding="async"
-          />
-          <div className="home-map-caption">
-            <span>Атлас острова Ноэр</span>
-            <small>45 локаций · открыть карту ↗</small>
-          </div>
-        </a>
+        </div>
       </section>
 
       <nav className="home-stats" aria-label="Содержимое архива">
@@ -137,6 +128,17 @@ export function Home() {
           </a>
         ))}
       </nav>
+      <div className="home-map-feature">
+        <a href={href("map")} className="home-map-link" aria-label="Открыть интерактивную карту острова Ноэр">
+          <img src={mapPreview} alt="Карта острова Ноэр" loading="lazy" decoding="async" />
+          <div className="home-map-caption">
+            <span>Атлас острова Ноэр</span>
+            <small>45 локаций · открыть карту ↗</small>
+          </div>
+        </a>
+      </div>
+
+
 
       <section className="mt-8">
         <SectionSubhead title="Кадры из игры" aside="реальные сцены LonaRPG" className="mb-4" />
