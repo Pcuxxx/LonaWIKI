@@ -20,6 +20,15 @@ export interface ProgressState {
 
 const STORAGE_KEY = "lonawiki:progress:v1";
 
+const TRACK_KINDS: TrackKind[] = ["quests", "achievements", "secrets", "locations", "endings"];
+const VALID_IDS: Record<TrackKind, Set<string>> = {
+  quests: new Set(quests.map((q) => q.id)),
+  achievements: new Set(achievements.map((a) => String(a.id))),
+  secrets: new Set(secrets.map((s) => s.id)),
+  locations: new Set(locations.map((l) => l.id)),
+  endings: new Set(endings.map((e) => e.id)),
+};
+
 const emptyChecked = (): Record<TrackKind, string[]> => ({
   quests: [],
   achievements: [],
@@ -40,7 +49,7 @@ function sanitize(raw: unknown): ProgressState {
     for (const kind of Object.keys(checked) as TrackKind[]) {
       const list = source.checked[kind];
       if (Array.isArray(list)) {
-        checked[kind] = [...new Set(list.filter((v): v is string => typeof v === "string"))];
+        checked[kind] = [...new Set(list.filter((v): v is string => typeof v === "string" && VALID_IDS[kind].has(v)))];
       }
     }
   }
@@ -155,11 +164,26 @@ export function importProgress(text: string): { ok: boolean; error?: string; cou
   } catch {
     return { ok: false, error: "Файл не похож на JSON. Проверьте, что это экспорт трекера." };
   }
-  const next = sanitize(parsed);
-  const total = (Object.keys(next.checked) as TrackKind[]).reduce((sum, kind) => sum + next.checked[kind].length, 0);
-  if (total === 0 && !(parsed as { checked?: unknown })?.checked) {
-    return { ok: false, error: "В файле нет отметок трекера." };
+
+  const source =
+    parsed && typeof parsed === "object" && !Array.isArray(parsed)
+      ? (parsed as { checked?: unknown })
+      : null;
+  const rawChecked = source?.checked;
+  if (!rawChecked || typeof rawChecked !== "object" || Array.isArray(rawChecked)) {
+    return { ok: false, error: "Файл не содержит данных трекера. Текущий прогресс не изменён." };
   }
+
+  const imported = rawChecked as Record<string, unknown>;
+  const validShape = TRACK_KINDS.every(
+    (kind) => Array.isArray(imported[kind]) && (imported[kind] as unknown[]).every((id) => typeof id === "string"),
+  );
+  if (!validShape) {
+    return { ok: false, error: "Структура файла повреждена или устарела. Текущий прогресс не изменён." };
+  }
+
+  const next = sanitize(parsed);
+  const total = TRACK_KINDS.reduce((sum, kind) => sum + next.checked[kind].length, 0);
   commit({ ...next, updated: new Date().toISOString() });
   return { ok: true, count: total };
 }
