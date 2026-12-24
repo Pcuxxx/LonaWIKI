@@ -39,7 +39,7 @@ function SidebarLink({
       onClick={onClick}
       aria-current={active ? "page" : undefined}
       data-active={active ? "true" : "false"}
-      className="site-nav-link group relative flex items-center gap-2.5 px-4 py-2"
+      data-section={id} className="site-nav-link group relative flex items-center gap-2.5 px-4 py-2"
     >
       <Icon className="site-nav-icon h-4 w-4 shrink-0 transition" />
       <span className="min-w-0 flex-1 truncate text-[13px] font-medium">{label}<span className="sr-only">. {desc}</span></span>
