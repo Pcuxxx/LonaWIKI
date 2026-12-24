@@ -55,11 +55,11 @@ export function CharactersView({ focusId }: { focusId?: string }) {
 
       <div className="mb-5 max-w-xl">
         <GameFigure
-          src="https://images.steamusercontent.com/ugc/11210497745212502718/80C03AC2E2FCDF33C6D6C11DDB4FC019D0D5E15B/"
-          alt="Опасная встреча с вооружённым незнакомцем на ночной городской площади"
-          caption="Случайные встречи с жителями и бандитами Ноэра"
-          sourceLabel="Steam Community"
-          sourceUrl="https://steamcommunity.com/sharedfiles/filedetails/?id=3647346470"
+          src="https://img.itch.zone/aW1nLzc4ODkwMDYucG5n/original/OunRhV.png"
+          alt="Экран персонажа Лоны с портретом, ролью, уровнем и основными характеристиками"
+          caption="Портрет, роль и характеристики персонажа"
+          sourceLabel="itch.io"
+          sourceUrl="https://itch.io/t/1869182/how-to-cook-stuff"
         />
       </div>
 
