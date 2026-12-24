@@ -221,6 +221,16 @@ export function Layout({
                   Неофициальный русский архив по игре. LonaRPG создан Eccma417. Материалы сообщества
                   используются со ссылками на источники; тексты переписаны своими словами.
                 </p>
+                <div className="wiki-author-signature mt-4 inline-flex max-w-full items-center gap-3 border border-gold/20 bg-gold/[0.035] px-3 py-2.5">
+                  <BookMarked className="h-4 w-4 shrink-0 text-gold/65" />
+                  <span className="min-w-0">
+                    <span className="block text-[8px] uppercase tracking-[0.2em] text-muted/40">Составитель архива</span>
+                    <a href="https://github.com/Pcuxxx" target="_blank" rel="noopener noreferrer" className="mt-0.5 inline-flex items-center gap-1.5 font-display text-sm text-parchment/90 transition hover:text-gold">
+                      Pcuxx <Github className="h-3 w-3 text-gold/65" />
+                    </a>
+                    <span className="mt-0.5 block text-[9px] text-muted/40">Собирает знания Ноэра, чтобы их не пришлось искать по болотам.</span>
+                  </span>
+                </div>
               </div>
               <div className="flex flex-col items-start gap-3 md:items-end">
                 <Badge tone="blood">
