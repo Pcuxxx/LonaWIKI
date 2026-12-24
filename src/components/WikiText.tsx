@@ -40,7 +40,12 @@ for (const item of builds) register("builds", item.id, item.ru, [item.ru, item.n
 for (const item of mechanics) register("mechanics", item.id, item.title, [item.title]);
 
 const aliases = [...targets.keys()].sort((a, b) => b.length - a.length);
-const escaped = aliases.map((value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+function escapeRegex(value: string): string {
+  return value.split("").map((character) =>
+    "\\^$.*+?()[]{}|".includes(character) ? `\\${character}` : character,
+  ).join("");
+}
+const escaped = aliases.map(escapeRegex);
 const WIKI_PATTERN = new RegExp(
   `(^|[^A-Za-zА-Яа-яЁё0-9])(${escaped.join("|")})(?=$|[^A-Za-zА-Яа-яЁё0-9])`,
   "giu",
