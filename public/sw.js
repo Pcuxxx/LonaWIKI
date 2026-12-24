@@ -141,7 +141,8 @@ async function immutableAsset(request) {
 
 async function staleWhileRevalidate(request) {
   const cache = await caches.open(ASSETS);
-  const cached = await cache.match(request);
+  const current = await cache.match(request);
+  const cached = current || await matchPreviousAsset(request);
   const network = fetch(request)
     .then((response) => {
       if (response && response.ok && response.type === "basic") {
