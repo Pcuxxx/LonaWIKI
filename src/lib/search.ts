@@ -163,10 +163,15 @@ export const searchIndex: SearchEntry[] = [
     ]),
   ),
   ...mechanics.map((m) =>
-    make(`mech-${m.id}`, "mechanics", m.id, "Механика", m.title, "Системы игры", [
-      m.lead,
-      ...m.blocks.flatMap((b) => [b.title, ...b.body]),
-    ]),
+    make(
+      `mech-${m.id}`,
+      m.id === "piercing" ? "piercing" : m.id === "body-modifications" ? "body-modifications" : "mechanics",
+      m.id,
+      "Механика",
+      m.title,
+      "Системы игры",
+      [m.lead, ...m.blocks.flatMap((b) => [b.title, ...b.body])],
+    ),
   ),
   ...secrets.map((s) =>
     make(`secret-${s.id}`, "secrets", s.id, "Секрет", s.title, s.place, [
