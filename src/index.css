@@ -227,6 +227,33 @@
 
 .site-header > .pointer-events-none { display: none; }
 
+.site-menu-backdrop { background: rgba(36, 36, 29, 0.42); }
+
+.mechanics-index {
+  border-left: 2px solid #8e6e49;
+  background: rgba(226, 218, 202, 0.62);
+}
+
+.mechanics-article {
+  border-top: 2px solid #87623d;
+  border-bottom: 1px solid rgba(104, 87, 60, 0.24);
+  background: rgba(249, 244, 232, 0.55);
+  padding: clamp(1.1rem, 2.5vw, 2rem);
+}
+
+.mechanics-article + .mechanics-article { margin-top: 1.4rem; }
+
+.mechanics-article h2 {
+  color: #2e2a21;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+}
+
+.mechanics-article h3 {
+  color: #694d32;
+  border-color: #9a7650;
+  font-size: 1.1rem;
+}
+
 .site-sidebar {
   background: #292c25;
   border-color: rgba(220, 207, 177, 0.15);
