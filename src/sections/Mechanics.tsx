@@ -72,7 +72,7 @@ export function Mechanics({ focusId }: { focusId?: string }) {
         <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3647346470" target="_blank" rel="noreferrer noopener" className="wiki-crosslink">старое руководство сообщества ↗</a>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[220px_1fr]">
+      <div className="mechanics-layout grid min-w-0 items-start lg:grid-cols-[200px_minmax(0,1fr)]">
         <nav className="hidden lg:block">
           <div className="mechanics-index sticky top-20 p-3">
             <div className="mb-2 flex items-center gap-2 text-[9px] uppercase tracking-[0.2em] text-muted/45">
