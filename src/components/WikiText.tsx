@@ -37,7 +37,13 @@ for (const item of consumables) register("items", item.id, item.ru, [item.ru, it
 for (const item of questItems) register("items", item.id, item.ru, [item.ru, item.name]);
 for (const item of quests) register("quests", item.id, item.title, [item.title, item.original]);
 for (const item of builds) register("builds", item.id, item.ru, [item.ru, item.name]);
-for (const item of mechanics) register("mechanics", item.id, item.title, [item.title]);
+for (const item of mechanics) {
+  const section: SectionId =
+    item.id === "piercing" ? "piercing" :
+    item.id === "body-modifications" ? "body-modifications" :
+    "mechanics";
+  register(section, item.id, item.title, [item.title]);
+}
 
 const aliases = [...targets.keys()].sort((a, b) => b.length - a.length);
 function escapeRegex(value: string): string {
