@@ -85,7 +85,6 @@ function Step({ n, title, children }: { n: number; title: string; children: Reac
 
 const MODS_DIR = "LonaRPG/ModScripts/_Mods";
 const MOD_ID = "lonawiki_beacon";
-const MOD_DOWNLOAD = `${import.meta.env.BASE_URL}mods/lonawiki-beacon.zip`;
 
 const INI_SNIPPET = `[${MOD_ID}]
 Banned=0
@@ -118,6 +117,131 @@ const TREE = `LonaRPG/
 └─ UserData/
    ├─ GameMods.ini      ← Banned и LoadOrder
    └─ Save/             ← сюда не лезем`;
+
+
+
+async function downloadBeaconZip(): Promise<void> {
+  const base = import.meta.env.BASE_URL.endsWith("/")
+    ? import.meta.env.BASE_URL
+    : import.meta.env.BASE_URL + "/";
+  const definitions = [
+    { path: "lonawiki_beacon/_ModInfo.json", url: base + "mods/lonawiki-beacon/_ModInfo.json" },
+    { path: "lonawiki_beacon/001_lonawiki_beacon.rb", url: base + "mods/lonawiki-beacon/001_lonawiki_beacon.rb" },
+    { path: "lonawiki_beacon/README.txt", url: base + "mods/lonawiki-beacon/README.txt" },
+  ];
+  const encoder = new TextEncoder();
+  const crcTable = new Uint32Array(256);
+
+  for (let index = 0; index < 256; index++) {
+    let value = index;
+    for (let bit = 0; bit < 8; bit++) {
+      value = (value & 1) ? (0xedb88320 ^ (value >>> 1)) : (value >>> 1);
+    }
+    crcTable[index] = value >>> 0;
+  }
+
+  const crc32 = (data: Uint8Array): number => {
+    let crc = 0xffffffff;
+    for (const byte of data) crc = (crc >>> 8) ^ crcTable[(crc ^ byte) & 0xff];
+    return (crc ^ 0xffffffff) >>> 0;
+  };
+
+  try {
+    const files: Array<{ name: Uint8Array; data: Uint8Array; crc: number }> = [];
+    for (const definition of definitions) {
+      const response = await fetch(definition.url, { cache: "no-cache" });
+      if (!response.ok) throw new Error("Не удалось получить " + definition.path + ": HTTP " + response.status);
+      const data = new Uint8Array(await response.arrayBuffer());
+      files.push({ name: encoder.encode(definition.path), data, crc: crc32(data) });
+    }
+
+    const localParts: Uint8Array[] = [];
+    const centralParts: Uint8Array[] = [];
+    let localOffset = 0;
+    let centralSize = 0;
+    const dosDate = 0x5c21;
+
+    for (const file of files) {
+      const local = new Uint8Array(30 + file.name.length + file.data.length);
+      const localView = new DataView(local.buffer);
+      localView.setUint32(0, 0x04034b50, true);
+      localView.setUint16(4, 20, true);
+      localView.setUint16(6, 0x0800, true);
+      localView.setUint16(8, 0, true);
+      localView.setUint16(10, 0, true);
+      localView.setUint16(12, dosDate, true);
+      localView.setUint32(14, file.crc, true);
+      localView.setUint32(18, file.data.length, true);
+      localView.setUint32(22, file.data.length, true);
+      localView.setUint16(26, file.name.length, true);
+      localView.setUint16(28, 0, true);
+      local.set(file.name, 30);
+      local.set(file.data, 30 + file.name.length);
+      localParts.push(local);
+
+      const central = new Uint8Array(46 + file.name.length);
+      const centralView = new DataView(central.buffer);
+      centralView.setUint32(0, 0x02014b50, true);
+      centralView.setUint16(4, 20, true);
+      centralView.setUint16(6, 20, true);
+      centralView.setUint16(8, 0x0800, true);
+      centralView.setUint16(10, 0, true);
+      centralView.setUint16(12, 0, true);
+      centralView.setUint16(14, dosDate, true);
+      centralView.setUint32(16, file.crc, true);
+      centralView.setUint32(20, file.data.length, true);
+      centralView.setUint32(24, file.data.length, true);
+      centralView.setUint16(28, file.name.length, true);
+      centralView.setUint16(30, 0, true);
+      centralView.setUint16(32, 0, true);
+      centralView.setUint16(34, 0, true);
+      centralView.setUint16(36, 0, true);
+      centralView.setUint32(38, 0, true);
+      centralView.setUint32(42, localOffset, true);
+      central.set(file.name, 46);
+      centralParts.push(central);
+
+      localOffset += local.length;
+      centralSize += central.length;
+    }
+
+    const end = new Uint8Array(22);
+    const endView = new DataView(end.buffer);
+    endView.setUint32(0, 0x06054b50, true);
+    endView.setUint16(4, 0, true);
+    endView.setUint16(6, 0, true);
+    endView.setUint16(8, files.length, true);
+    endView.setUint16(10, files.length, true);
+    endView.setUint32(12, centralSize, true);
+    endView.setUint32(16, localOffset, true);
+    endView.setUint16(20, 0, true);
+
+    const archive = new Uint8Array(localOffset + centralSize + end.length);
+    let cursor = 0;
+    for (const part of localParts) {
+      archive.set(part, cursor);
+      cursor += part.length;
+    }
+    for (const part of centralParts) {
+      archive.set(part, cursor);
+      cursor += part.length;
+    }
+    archive.set(end, cursor);
+
+    const blob = new Blob([archive.buffer as ArrayBuffer], { type: "application/zip" });
+    const objectUrl = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = objectUrl;
+    link.download = "lonawiki-beacon-2.0.0.zip";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(objectUrl), 2000);
+  } catch (error) {
+    console.error("[LonaWIKI] Beacon ZIP build failed", error);
+    window.alert("Не удалось собрать ZIP мода. Обновите страницу и попробуйте ещё раз.");
+  }
+}
 
 interface Faq {
   q: string;
