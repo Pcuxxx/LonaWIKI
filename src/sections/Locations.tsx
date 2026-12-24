@@ -191,7 +191,7 @@ function LocationCard({ loc, focused }: { loc: Location; focused: boolean }) {
         <div className="flex flex-wrap gap-1">
           {loc.points.map((p) => (
             <span key={p} className="border border-line/70 px-1.5 py-0.5 text-[10px] text-muted/75">
-              {p}
+              <WikiText text={p} />
             </span>
           ))}
         </div>
@@ -202,7 +202,7 @@ function LocationCard({ loc, focused }: { loc: Location; focused: boolean }) {
           <Sparkles className="h-3 w-3 text-violet-300/60" />
           {loc.quests.map((q) => (
             <span key={q} className="text-violet-200/65">
-              {q}
+              <WikiText text={q} />
             </span>
           ))}
         </div>
