@@ -66,10 +66,11 @@ export function Mechanics({ focusId }: { focusId?: string }) {
         }
       />
       <div className="mechanics-source-note flex flex-wrap items-center gap-x-3 gap-y-1 text-[9px] text-muted/40">
-        <span>Источники для новых 18+ записей:</span>
-        <a href="https://t.me/s/lonarpg/806" target="_blank" rel="noreferrer noopener" className="wiki-crosslink">журнал обновлений LonaRPG RUS ↗</a>
-        <a href="https://www.youtube.com/watch?v=7QoJmACAGsQ" target="_blank" rel="noreferrer noopener" className="wiki-crosslink">расположение торговца ↗</a>
-        <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3647346470" target="_blank" rel="noreferrer noopener" className="wiki-crosslink">старое руководство сообщества ↗</a>
+        <span>Источники и версия данных:</span>
+        <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3647346470" target="_blank" rel="noreferrer noopener" className="wiki-crosslink">Pimez · старые механики и тактика ↗</a>
+        <a href="https://docs.google.com/spreadsheets/d/1QZY5F3jOEPXI_Wsaz3NfGvQXgpZS3MNWwupucf9K_WU/edit" target="_blank" rel="noreferrer noopener" className="wiki-crosslink">таблицы характеристик ↗</a>
+        <a href="https://t.me/s/lonarpg" target="_blank" rel="noreferrer noopener" className="wiki-crosslink">сообщество LonaRPG RUS ↗</a>
+        <span>У старого Steam-гайда предел актуальности примерно B.0.10.4.1; спорные цифры помечены.</span>
       </div>
 
       <div className="mechanics-layout grid min-w-0 items-start">
