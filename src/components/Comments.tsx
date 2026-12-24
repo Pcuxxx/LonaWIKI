@@ -271,7 +271,7 @@ function GiscusThread({ pageId }: { pageId: string }) {
       "data-category": GISCUS_CATEGORY,
       "data-category-id": GISCUS_CATEGORY_ID,
       "data-mapping": "specific",
-      "data-term": \`lonawiki:\${pageId}\`,
+      "data-term": `lonawiki:${pageId}`,
       "data-strict": "0",
       "data-reactions-enabled": "1",
       "data-emit-metadata": "0",
