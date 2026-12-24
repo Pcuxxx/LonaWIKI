@@ -3,7 +3,8 @@ import { MapPin, Search, Shield, Sparkles, User, Users } from "lucide-react";
 import { characters } from "../data/characters";
 import { Badge, EmptyState, SectionHeader, Spoiler, StatPill } from "../components/ui";
 import { href } from "../lib/router";
-import { GameFigure } from "../components/GameFigure";
+import { CharacterPortrait } from "../components/CharacterPortrait";
+import { characterPortraits } from "../data/character-portraits";
 
 const factionTones: Record<string, "gold" | "frost" | "moss" | "violet" | "blood" | "neutral"> = {
   "Дружелюбные по умолчанию": "moss",
@@ -53,16 +54,6 @@ export function CharactersView({ focusId }: { focusId?: string }) {
         <StatPill label="Смерть спутника" value="навсегда" />
       </div>
 
-      <div className="mb-5 max-w-xl">
-        <GameFigure
-          src="https://img.itch.zone/aW1nLzc4ODkwMDYucG5n/original/OunRhV.png"
-          alt="Экран персонажа Лоны с портретом, ролью, уровнем и основными характеристиками"
-          caption="Портрет, роль и характеристики персонажа"
-          sourceLabel="itch.io"
-          sourceUrl="https://itch.io/t/1869182/how-to-cook-stuff"
-        />
-      </div>
-
       <div className="character-filters mb-4 flex flex-wrap items-center gap-2 border-y border-line py-3">
         <div className="relative min-w-[220px] flex-1">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted/50" />
@@ -95,7 +86,8 @@ export function CharactersView({ focusId }: { focusId?: string }) {
               id={`char-${c.id}`}
               className={`character-entry scroll-mt-24 ${focusId === c.id ? "border-ember/60" : ""}`}
             >
-              <div className="flex items-start justify-between gap-3">
+              <CharacterPortrait name={c.ru} portrait={characterPortraits[c.id]} />
+              <div className="character-identity flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <div className="mb-1 flex flex-wrap items-center gap-1.5">
                     <Badge tone={factionTones[c.faction] ?? "neutral"}>{c.faction}</Badge>
@@ -111,7 +103,7 @@ export function CharactersView({ focusId }: { focusId?: string }) {
                 <User className="h-5 w-5 shrink-0 text-ember/40" />
               </div>
 
-              <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-muted/70">
+              <div className="character-role-meta mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-muted/70">
                 <span className="inline-flex items-center gap-1">
                   <Sparkles className="h-3 w-3 text-gold/60" /> {c.role}
                 </span>
@@ -120,10 +112,11 @@ export function CharactersView({ focusId }: { focusId?: string }) {
                 </span>
               </div>
 
-              <p className="mt-3 text-[13px] leading-relaxed text-parchment/85">{c.summary}</p>
+              <div className="character-main">
+                <p className="character-summary text-[13px] leading-relaxed text-parchment/85">{c.summary}</p>
 
-              {c.quests.length > 0 && (
-                <div className="mt-3 flex flex-wrap gap-1">
+                {c.quests.length > 0 && (
+                  <div className="character-quests mt-3 flex flex-wrap gap-1">
                   {c.quests.map((q) => (
                     <span key={q} className="border border-line px-1.5 py-0.5 text-[10px] text-muted/70">
                       {q}
@@ -131,6 +124,8 @@ export function CharactersView({ focusId }: { focusId?: string }) {
                   ))}
                 </div>
               )}
+
+              </div>
 
               {c.companion && (
                 <div className="companion-panel mt-4">
@@ -171,7 +166,7 @@ export function CharactersView({ focusId }: { focusId?: string }) {
               )}
 
               {c.spoiler && (
-                <Spoiler className="mt-3" label="Спойлер: судьба персонажа">
+                <Spoiler className="character-spoiler mt-3" label="Спойлер: судьба персонажа">
                   <p className="border-l-2 border-blood/40 bg-blood/[0.04] p-3 text-[13px] leading-relaxed text-parchment/80">
                     {c.spoiler}
                   </p>
