@@ -4,6 +4,7 @@ import { traits, traitGroups } from "../data/traits";
 import type { Trait } from "../data/types";
 import { Badge, Chips, EmptyState, SectionHeader, StatPill } from "../components/ui";
 import { GameFigure } from "../components/GameFigure";
+import { WikiText } from "../components/WikiText";
 
 const groupTones: Record<Trait["group"], "gold" | "ember" | "moss" | "frost" | "violet" | "blood"> = {
   personality: "gold",
@@ -147,22 +148,22 @@ export function TraitsView({ focusId }: { focusId?: string }) {
                           <Heart className="h-4 w-4 shrink-0 text-ember/35" />
                         </div>
 
-                        <p className="mt-2 text-[13px] leading-relaxed text-parchment/85">{t.effect}</p>
+                        <p className="mt-2 text-[13px] leading-relaxed text-parchment/85"><WikiText text={t.effect} /></p>
 
                         <div className="mt-2 flex items-start gap-1.5 text-[11px] text-muted/60">
                           <Sparkles className="mt-0.5 h-3 w-3 shrink-0 text-gold/60" />
-                          <span>Требование: {t.requirement}</span>
+                          <span>Требование: <WikiText text={t.requirement} /></span>
                         </div>
 
                         {t.exclusive && (
                           <div className="mt-1.5 flex items-start gap-1.5 text-[11px] text-blood/70">
                             <AlertTriangle className="mt-0.5 h-3 w-3 shrink-0" />
-                            <span>Несовместимо: {t.exclusive}</span>
+                            <span>Несовместимо: <WikiText text={t.exclusive} /></span>
                           </div>
                         )}
 
                         <p className="mt-2 border-t border-line/60 pt-2 text-[11px] leading-relaxed text-muted/65">
-                          {t.note}
+                          <WikiText text={t.note} />
                         </p>
                       </article>
                     ))}
