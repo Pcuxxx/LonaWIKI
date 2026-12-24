@@ -34,6 +34,8 @@ const VIEWS: Record<SectionId, SectionComponent> = {
   beginners: lazy(() => import("./sections/Beginners").then((m) => ({ default: m.Beginners }))),
   quests: lazy(() => import("./sections/Quests").then((m) => ({ default: m.Quests }))),
   mechanics: lazy(() => import("./sections/Mechanics").then((m) => ({ default: m.Mechanics }))),
+  piercing: lazy(() => import("./sections/Piercing").then((m) => ({ default: m.PiercingView }))),
+  "body-modifications": lazy(() => import("./sections/BodyModifications").then((m) => ({ default: m.BodyModificationsView }))),
   equipment: lazy(() => import("./sections/Equipment").then((m) => ({ default: m.EquipmentView }))),
   items: lazy(() => import("./sections/Items").then((m) => ({ default: m.ItemsView }))),
   characters: lazy(() => import("./sections/Characters").then((m) => ({ default: m.CharactersView }))),
