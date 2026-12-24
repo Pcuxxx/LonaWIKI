@@ -62,7 +62,7 @@ export function BestiaryView({ focusId }: { focusId?: string }) {
         }
       />
 
-      <div className="mb-4 border border-line bg-white/[0.015] p-3">
+      <div className="bestiary-filters mb-4 border-y border-line py-3">
         <div className="relative">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted/50" />
           <input
@@ -105,12 +105,12 @@ export function BestiaryView({ focusId }: { focusId?: string }) {
       {list.length === 0 ? (
         <EmptyState text="Враги не найдены." />
       ) : (
-        <div className="grid gap-2 lg:grid-cols-2">
+        <div className="bestiary-list">
           {list.map((e) => (
             <article
               key={e.id}
               id={`enemy-${e.id}`}
-              className={`card cv-card scroll-mt-24 p-4 ${focusId === e.id ? "border-ember/60 ring-1 ring-ember/20" : ""}`}
+              className={`bestiary-entry cv-card scroll-mt-24 ${focusId === e.id ? "border-ember/60" : ""}`}
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
