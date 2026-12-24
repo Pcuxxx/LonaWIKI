@@ -3,6 +3,7 @@ import { MapPin, Search, Shield, Sparkles, User, Users } from "lucide-react";
 import { characters } from "../data/characters";
 import { Badge, EmptyState, SectionHeader, Spoiler, StatPill } from "../components/ui";
 import { href } from "../lib/router";
+import { GameFigure } from "../components/GameFigure";
 
 const factionTones: Record<string, "gold" | "frost" | "moss" | "violet" | "blood" | "neutral"> = {
   "Дружелюбные по умолчанию": "moss",
@@ -50,6 +51,16 @@ export function CharactersView({ focusId }: { focusId?: string }) {
         <StatPill label="Спутников на корабль" value="4" />
         <StatPill label="Наёмников" value="2" />
         <StatPill label="Смерть спутника" value="навсегда" />
+      </div>
+
+      <div className="mb-5 max-w-xl">
+        <GameFigure
+          src="https://images.steamusercontent.com/ugc/11210497745212502718/80C03AC2E2FCDF33C6D6C11DDB4FC019D0D5E15B/"
+          alt="Опасная встреча с вооружённым незнакомцем на ночной городской площади"
+          caption="Случайные встречи с жителями и бандитами Ноэра"
+          sourceLabel="Steam Community"
+          sourceUrl="https://steamcommunity.com/sharedfiles/filedetails/?id=3647346470"
+        />
       </div>
 
       <div className="character-filters mb-4 flex flex-wrap items-center gap-2 border-y border-line py-3">
