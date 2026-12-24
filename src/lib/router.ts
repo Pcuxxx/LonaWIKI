@@ -5,6 +5,8 @@ export type SectionId =
   | "beginners"
   | "quests"
   | "mechanics"
+  | "piercing"
+  | "body-modifications"
   | "builds"
   | "traits"
   | "equipment"
@@ -33,6 +35,8 @@ export const knownSections: SectionId[] = [
   "beginners",
   "quests",
   "mechanics",
+  "piercing",
+  "body-modifications",
   "builds",
   "traits",
   "equipment",
