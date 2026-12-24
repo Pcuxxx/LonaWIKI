@@ -11,6 +11,7 @@ import {
   Keyboard,
   Layers,
   MousePointerClick,
+  MessagesSquare,
   Package,
   Puzzle,
   RotateCcw,
