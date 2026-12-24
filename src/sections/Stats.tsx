@@ -2,10 +2,8 @@ import { useMemo, useState } from "react";
 import {
   Activity,
   BarChart3,
-  CalendarDays,
   Download,
   Eye,
-  ExternalLink,
   FileJson,
   Lock,
   MousePointerClick,
@@ -15,7 +13,6 @@ import {
   Trash2,
 } from "lucide-react";
 import { Badge, EmptyState, SectionHeader, SectionSubhead, StatPill } from "../components/ui";
-import { SITE } from "../lib/meta";
 import { PAGES, SITE_BASE } from "../lib/pages";
 import {
   clearAnalytics,
@@ -222,7 +219,7 @@ export function StatsView() {
     const uniquePages = new Set(events.filter((event) => event.kind === "page").map((event) => event.name))
       .size;
 
-    const recent = [...store.events].reverse().slice(0, 12);
+    const recent = [...store.events].reverse().slice(0, 6);
 
     const rangeDays = new Set(daily.map((bucket) => bucket.key)).size;
     const avg = rangeDays > 0 ? pageViews / rangeDays : 0;
@@ -307,7 +304,7 @@ export function StatsView() {
       <SectionHeader
         eyebrow="Аналитика"
         title="Статистика архива"
-        description="Журнал этого браузера: какие разделы вы открываете, какими инструментами пользуетесь и что ищете. Данные не отправляются на сервер и не требуют регистрации."
+        description="Локальная сводка использования в этом браузере: посещения, активные дни и действия с картой, поиском и инструментами."
         meta={
           <>
             <Badge tone="moss">
@@ -322,10 +319,10 @@ export function StatsView() {
       />
 
       <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
-        <StatPill label="Просмотры страниц" value={stats.pageViews} />
+        <StatPill label="Просмотры" value={stats.pageViews} />
         <StatPill label="Действия" value={stats.actions} />
-        <StatPill label="Активных дней" value={stats.activeDays} />
-        <StatPill label="Уникальных страниц" value={stats.uniquePages} />
+        <StatPill label="Дни активности" value={stats.activeDays} />
+        <StatPill label="Разделов открыто" value={stats.uniquePages} />
       </div>
 
       <section className="card mt-4 p-4">
@@ -421,30 +418,21 @@ export function StatsView() {
         )}
       </section>
 
-      <div className="mt-4 grid gap-3 lg:grid-cols-2">
+      <div className="mt-4 grid gap-3 lg:grid-cols-[minmax(0,1.35fr)_minmax(260px,0.65fr)]">
         <section className="card p-4">
-          <SectionSubhead title="Топ страниц" aside={`${range} дней`} className="mb-3" />
+          <SectionSubhead title="Самые посещаемые разделы" aside={range + " дней"} className="mb-3" />
           {stats.topPages.length === 0 ? (
             <EmptyState text="Просмотров пока нет." />
           ) : (
             <div className="space-y-2.5">
               {stats.topPages.map((row, index) => (
                 <div key={row.path} className="flex items-center gap-2.5">
-                  <span className="w-4 shrink-0 text-right text-[10px] tabular-nums text-muted/35">
-                    {index + 1}
-                  </span>
-                  <span className="min-w-0 flex-1 truncate text-[12px] text-parchment/85" title={row.path}>
-                    {row.label}
-                  </span>
+                  <span className="w-4 shrink-0 text-right text-[10px] tabular-nums text-muted/35">{index + 1}</span>
+                  <span className="min-w-0 flex-1 truncate text-[12px] text-parchment/85" title={row.path}>{row.label}</span>
                   <span className="hidden h-1 w-20 shrink-0 bg-void/80 sm:block">
-                    <span
-                      className="block h-full bg-gradient-to-r from-ember/70 to-gold/70"
-                      style={{ width: `${Math.max(4, (row.value / stats.topPages[0].value) * 100)}%` }}
-                    />
+                    <span className="block h-full bg-gradient-to-r from-ember/70 to-gold/70" style={{ width: String(Math.max(4, (row.value / stats.topPages[0].value) * 100)) + "%" }} />
                   </span>
-                  <span className="w-7 shrink-0 text-right text-[11px] tabular-nums text-gold/75">
-                    {row.value}
-                  </span>
+                  <span className="w-7 shrink-0 text-right text-[11px] tabular-nums text-gold/75">{row.value}</span>
                 </div>
               ))}
             </div>
@@ -452,37 +440,13 @@ export function StatsView() {
         </section>
 
         <section className="card p-4">
-          <SectionSubhead title="Топ событий" aside={`${range} дней`} className="mb-3" />
-          {stats.topEvents.length === 0 ? (
-            <EmptyState text="Событий пока нет." />
-          ) : (
-            <div className="space-y-3">
-              {stats.topEvents.map((row, index) => (
-                <div key={row.name}>
-                  <div className="flex items-center gap-2.5">
-                    <span className="w-4 shrink-0 text-right text-[10px] tabular-nums text-muted/35">
-                      {index + 1}
-                    </span>
-                    <span className="min-w-0 flex-1 truncate text-[12px] text-parchment/85">
-                      {row.label}
-                    </span>
-                    <span className="w-7 shrink-0 text-right text-[11px] tabular-nums text-gold/75">
-                      {row.value}
-                    </span>
-                  </div>
-                  {row.details.length > 0 && (
-                    <div className="ml-[26px] mt-0.5 flex flex-wrap gap-x-2 gap-y-0.5 text-[9px] text-muted/35">
-                      {row.details.map(([detail, count]) => (
-                        <span key={detail}>
-                          {DETAIL_LABELS[detail] ?? detail} · {count}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-          )}
+          <SectionSubhead title="Что означают цифры" className="mb-3" />
+          <div className="space-y-3 text-[11.5px] leading-relaxed text-muted/65">
+            <p><strong className="text-parchment/85">Просмотры</strong> — сколько раз открывали страницы и разделы.</p>
+            <p><strong className="text-parchment/85">Действия</strong> — работа с поиском, картой, трекером и другими инструментами.</p>
+            <p><strong className="text-parchment/85">Дни активности</strong> — дни, когда в журнал попало хотя бы одно событие.</p>
+            <p className="border-t border-line/60 pt-3 text-[10px] text-muted/45">Эти числа относятся только к текущему браузеру. Это не рейтинг посетителей сайта и не общая посещаемость.</p>
+          </div>
         </section>
       </div>
 
@@ -576,44 +540,6 @@ export function StatsView() {
           </p>
         </section>
       </div>
-
-      <section className="mt-4 border border-line/70 bg-white/[0.012] p-4">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-          <div className="flex items-start gap-2.5">
-            {goatCode ? (
-              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-moss/70" />
-            ) : (
-              <Lock className="mt-0.5 h-4 w-4 shrink-0 text-muted/45" />
-            )}
-            <div>
-              <h3 className="font-display text-[15px] text-parchment">
-                {goatCode ? "Агрегированный счётчик подключён" : "Агрегированный счётчик не подключён"}
-              </h3>
-              <p className="mt-1 max-w-2xl text-[10.5px] leading-relaxed text-muted/50">
-                {goatCode
-                  ? "GoatCounter получает только обезличенные просмотры и события. Панель владельца открывается на отдельном домене; этот журнал остаётся локальным."
-                  : "Локальная статистика уже работает. Для общих цифр по всем посетителям владелец сайта может задать код GoatCounter при сборке (VITE_GOATCOUNTER) — регистрация и внешний сервис не нужны для этой страницы."}
-              </p>
-            </div>
-          </div>
-          <div className="flex shrink-0 flex-wrap items-center gap-2">
-            {goatCode && (
-              <a
-                href={`https://${goatCode}.goatcounter.com`}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="flex items-center gap-1.5 border border-gold/35 px-2.5 py-1.5 text-[10px] text-gold transition hover:bg-gold/[0.08]"
-              >
-                Панель GoatCounter <ExternalLink className="h-3 w-3" />
-              </a>
-            )}
-            <span className="flex items-center gap-1.5 border border-line/70 px-2.5 py-1.5 text-[9.5px] uppercase tracking-[0.12em] text-muted/45">
-              <CalendarDays className="h-3 w-3" />
-              с {SITE.version}
-            </span>
-          </div>
-        </div>
-      </section>
 
       <p className="mt-4 flex items-center gap-1.5 text-[9.5px] text-muted/30">
         <RefreshCw className="h-3 w-3" />
