@@ -220,7 +220,7 @@ export default function App() {
 
   return (
     <Layout route={route} onSearch={() => setSearchOpen(true)}>
-      <SectionErrorBoundary resetKey={route.section}>
+      <SectionErrorBoundary resetKey={`${route.section}:${route.id ?? ""}`}>
         <Suspense fallback={<SectionFallback />}>
           <SectionReady routeKey={route.section}>
             <View focusId={route.id} />
