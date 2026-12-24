@@ -4,9 +4,28 @@ import { mechanics } from "../data/mechanics";
 import { href } from "../lib/router";
 import { SectionHeader } from "../components/ui";
 import { GameFigure } from "../components/GameFigure";
+import { WikiText } from "../components/WikiText";
 
 export function Mechanics({ focusId }: { focusId?: string }) {
   const [active, setActive] = useState(focusId ?? mechanics[0]?.id ?? "");
+
+  useEffect(() => {
+    const nodes = mechanics
+      .map((item) => document.getElementById(`mech-${item.id}`))
+      .filter((node): node is HTMLElement => Boolean(node));
+    if (!("IntersectionObserver" in window) || nodes.length === 0) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const current = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => Math.abs(a.boundingClientRect.top - 104) - Math.abs(b.boundingClientRect.top - 104))[0];
+        if (current) setActive(current.target.id.replace("mech-", ""));
+      },
+      { rootMargin: "-104px 0px -68% 0px", threshold: [0, 0.1, 0.4] },
+    );
+    nodes.forEach((node) => observer.observe(node));
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (!focusId) return;
@@ -75,7 +94,7 @@ export function Mechanics({ focusId }: { focusId?: string }) {
                 <BookOpen className="h-3.5 w-3.5" /> Раздел
               </div>
               <h2 className="font-display text-2xl text-parchment">{section.title}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{section.lead}</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted"><WikiText text={section.lead} /></p>
               {section.id === "controls" && (
                 <div className="mt-4 max-w-xl">
                   <GameFigure
@@ -107,7 +126,7 @@ export function Mechanics({ focusId }: { focusId?: string }) {
                     </h3>
                     <div className="prose-wiki">
                       {block.body.map((p, i) => (
-                        <p key={i}>{p}</p>
+                        <p key={i}><WikiText text={p} /></p>
                       ))}
                     </div>
                     {block.table && (
@@ -125,7 +144,7 @@ export function Mechanics({ focusId }: { focusId?: string }) {
                               <tr key={ri}>
                                 {row.map((cell, ci) => (
                                   <td key={ci} className={ci === 0 ? "font-medium text-parchment" : ""}>
-                                    {cell}
+                                    <WikiText text={cell} />
                                   </td>
                                 ))}
                               </tr>
@@ -137,6 +156,11 @@ export function Mechanics({ focusId }: { focusId?: string }) {
                   </div>
                 ))}
               </div>
+              {(section.id === "piercing" || section.id === "body-modifications") && (
+                <p className="mt-4 border-l-2 border-gold/25 pl-3 text-[10px] leading-relaxed text-muted/45">
+                  Сверка: <a className="wiki-crosslink" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3647346470" target="_blank" rel="noopener noreferrer">руководство сообщества Steam</a> и журнал обновлений LonaRPG RUS. Формулировки без подтверждённых числовых значений намеренно оставлены качественными.
+                </p>
+              )}
               <div className="mt-5 flex justify-end border-t border-line/60 pt-3">
                 <a
                   href={href("mechanics", section.id)}
