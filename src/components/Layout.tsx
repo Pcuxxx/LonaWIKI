@@ -37,38 +37,14 @@ function SidebarLink({
     <a
       href={href(id)}
       onClick={onClick}
-      className={`group relative flex items-center gap-3 border-l-2 px-4 py-2.5 transition ${
-        active
-          ? "border-gold/80 bg-gradient-to-r from-ember/[0.18] via-ember/[0.06] to-transparent text-parchment shadow-[inset_0_1px_0_rgba(216,181,107,0.07)]"
-          : "border-transparent text-muted/90 hover:border-line hover:bg-white/[0.025] hover:text-parchment"
-      }`}
+      aria-current={active ? "page" : undefined}
+      data-active={active ? "true" : "false"}
+      className="site-nav-link group relative flex items-center gap-2.5 px-4 py-2"
     >
-      {active && (
-        <span className="pointer-events-none absolute left-0 top-1/2 h-5 w-px -translate-y-1/2 bg-gold/70 shadow-[0_0_10px_rgba(216,181,107,0.6)]" />
-      )}
-      <Icon
-        className={`h-4 w-4 shrink-0 transition ${
-          active ? "text-gold/90" : "text-muted/55 group-hover:text-ember/80"
-        }`}
-      />
-      <span className="min-w-0 flex-1">
-        <span className="block truncate text-[13px] font-medium">{label}</span>
-        <span
-          className={`block truncate text-[10px] tracking-wide transition ${
-            active ? "text-muted/65" : "text-muted/50"
-          }`}
-        >
-          {desc}
-        </span>
-      </span>
+      <Icon className="site-nav-icon h-4 w-4 shrink-0 transition" />
+      <span className="min-w-0 flex-1 truncate text-[13px] font-medium">{label}<span className="sr-only">. {desc}</span></span>
       {typeof count === "number" && (
-        <span
-          className={`min-w-[20px] text-right text-[9.5px] tabular-nums transition ${
-            active ? "text-gold/80" : "text-muted/30 group-hover:text-muted/60"
-          }`}
-        >
-          {count}
-        </span>
+        <span className="site-nav-count min-w-[20px] text-right text-[11px] tabular-nums">{count}</span>
       )}
     </a>
   );
@@ -106,9 +82,9 @@ export function Layout({
         К содержимому
       </a>
 
-      <header className="fixed inset-x-0 top-0 z-50 h-16 border-b border-line/70 bg-void/95 shadow-[0_18px_44px_-32px_rgba(0,0,0,0.98)]">
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-ember/20 to-transparent" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-gold/25 to-transparent" />
+      <header className="site-header fixed inset-x-0 top-0 z-50 h-16 border-b">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-px" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px" />
         <div className="flex h-full items-center gap-3 px-3 sm:px-5">
           <button
             onClick={() => setMenuOpen(true)}
@@ -119,8 +95,8 @@ export function Layout({
           </button>
 
           <a href={href("home")} className="group flex min-w-0 items-center gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-ember/25 bg-ember/[0.06] text-ember/90 transition group-hover:border-gold/45 group-hover:bg-gold/[0.07] group-hover:text-gold">
-              <Sigil className="h-8 w-8" />
+            <span className="site-brand-mark flex h-10 w-10 shrink-0 items-center justify-center transition">
+              <span className="font-display text-[2rem] font-semibold leading-none">N</span>
             </span>
             <span className="min-w-0">
               <span className="block truncate font-display text-[18px] leading-none tracking-[0.1em] text-parchment">
@@ -135,14 +111,14 @@ export function Layout({
           <div className="mx-2 hidden h-7 w-px bg-gradient-to-b from-transparent via-line to-transparent md:block" />
           <div className="hidden items-center gap-2 text-[10.5px] uppercase tracking-[0.18em] text-muted/80 md:flex">
             <span className="text-gold/50">/</span>
-            <span className="h-1 w-1 rotate-45 bg-ember/45" />
+            <span className="h-px w-5 bg-line" />
             <span>{sectionLabel(route.section)}</span>
           </div>
 
           <div className="ml-auto flex items-center gap-2">
             <button
               onClick={onSearch}
-              className="group flex items-center gap-2 rounded-[2px] border border-line/85 bg-white/[0.02] px-2.5 py-2 text-xs text-muted transition hover:border-ember/45 hover:bg-ember/[0.05] hover:text-parchment sm:px-3"
+              className="site-search-button group flex items-center gap-2 px-2.5 py-2 text-xs transition sm:px-3"
               aria-label="Поиск по архиву"
             >
               <Search className="h-4 w-4 text-muted/70 transition group-hover:text-gold" />
@@ -176,7 +152,7 @@ export function Layout({
       )}
 
       <aside
-        className={`fixed bottom-0 left-0 top-16 z-[45] w-[278px] border-r border-line/60 bg-gradient-to-b from-abyss via-abyss to-void transition-transform duration-200 lg:translate-x-0 ${
+        className={`site-sidebar fixed bottom-0 left-0 top-16 z-[45] w-[250px] border-r transition-transform duration-200 lg:translate-x-0 ${
           menuOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -188,13 +164,13 @@ export function Layout({
             </button>
           </div>
 
-          <nav className="min-h-0 flex-1 overflow-y-auto py-5">
+          <nav className="site-sidebar-nav min-h-0 flex-1 overflow-y-auto py-5">
             {navGroups.map((group) => (
               <div key={group.label} className="mb-5">
-                <div className="mb-1.5 flex items-center gap-2 px-4 text-[8.5px] font-semibold uppercase tracking-[0.26em] text-muted/40">
+                <div className="site-nav-group-title mb-1.5 flex items-center gap-2 px-4">
                   <span className="h-1 w-1 rotate-45 bg-ember/50" />
                   {group.label}
-                  <span className="ml-auto h-px w-7 bg-gradient-to-r from-line/80 to-transparent" />
+                  <span className="ml-auto h-px w-7 bg-line/80" />
                 </div>
                 {group.items.map((item) => (
                   <SidebarLink
@@ -208,9 +184,9 @@ export function Layout({
             ))}
           </nav>
 
-          <div className="border-t border-line/60 bg-void/25 p-4">
+          <div className="site-sidebar-foot border-t p-4">
             <div className="mb-2 flex items-center gap-2 text-[9.5px] uppercase tracking-[0.18em] text-muted/55">
-              <span className="h-1.5 w-1.5 rounded-full bg-moss shadow-[0_0_8px_rgba(124,154,114,0.6)]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-moss" />
               Актуальная сборка
             </div>
             <div className="font-display text-lg leading-none text-parchment">{SITE.version}</div>
@@ -225,12 +201,12 @@ export function Layout({
         </div>
       </aside>
 
-      <div className="pt-16 lg:pl-[278px]">
-        <main id="main" className="mx-auto min-h-[calc(100vh-4rem)] max-w-[1180px] px-4 py-9 sm:px-6 lg:px-10 lg:py-12">
+      <div className="site-content pt-16 lg:pl-[250px]">
+        <main id="main" className="site-main mx-auto min-h-[calc(100vh-4rem)] max-w-[1120px] px-4 py-8 sm:px-6 lg:px-10 lg:py-11">
           {children}
         </main>
 
-        <footer className="relative mt-14 overflow-hidden border-t border-line/60 bg-void/35">
+        <footer className="site-footer relative mt-14 overflow-hidden border-t">
           <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/20 to-transparent" />
           <div className="pointer-events-none absolute -bottom-16 -right-10 hidden h-56 w-56 text-gold opacity-[0.035] md:block">
             <Sigil />
@@ -419,12 +395,12 @@ export function SearchPalette({ open, onClose }: { open: boolean; onClose: () =>
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-[90] flex items-start justify-center bg-void/90 px-3 pt-[10vh]" onMouseDown={onClose}>
+    <div className="search-overlay fixed inset-0 z-[90] flex items-start justify-center px-3 pt-[10vh]" onMouseDown={onClose}>
       <div
         role="dialog"
         aria-modal="true"
         aria-label="Поиск по архиву"
-        className="relative w-full max-w-2xl overflow-hidden border border-gold/15 bg-panel/95 shadow-[0_50px_140px_-30px_rgba(0,0,0,0.95)]"
+        className="search-dialog relative w-full max-w-2xl overflow-hidden"
         onMouseDown={(e) => e.stopPropagation()}
       >
         <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/45 to-transparent" />
@@ -435,7 +411,7 @@ export function SearchPalette({ open, onClose }: { open: boolean; onClose: () =>
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Квест, предмет, NPC, механика…"
-            className="min-w-0 flex-1 bg-transparent text-[15px] text-parchment placeholder:text-muted/40 focus:outline-none"
+            className="search-dialog-input min-w-0 flex-1 bg-transparent text-[15px] text-parchment placeholder:text-muted/65 focus:outline-none"
           />
           <button
             onClick={onClose}
@@ -454,7 +430,7 @@ export function SearchPalette({ open, onClose }: { open: boolean; onClose: () =>
             </div>
           ) : (
             <>
-              <div className="flex items-center gap-2 px-5 pb-1 pt-4 text-[8.5px] uppercase tracking-[0.24em] text-muted/40">
+              <div className="flex items-center gap-2 px-5 pb-1 pt-4 text-xs font-semibold tracking-wide text-muted">
                 <span className="h-1 w-1 rotate-45 bg-ember/50" />
                 {query.trim() ? `Найдено: ${results.length}` : "Быстрый переход"}
               </div>
@@ -469,18 +445,11 @@ export function SearchPalette({ open, onClose }: { open: boolean; onClose: () =>
                       navigate(entry.section, entry.targetId);
                       onClose();
                     }}
-                    className={`flex w-full items-center gap-3 border-l-2 px-4 py-3 text-left transition ${
-                      i === active
-                        ? "border-gold/70 bg-gradient-to-r from-ember/[0.12] via-ember/[0.03] to-transparent"
-                        : "border-transparent hover:bg-white/[0.025]"
-                    }`}
+                    data-active={i === active ? "true" : "false"}
+                    className="search-result flex w-full items-center gap-3 px-4 py-3 text-left"
                   >
                     <span
-                      className={`flex h-7 w-7 shrink-0 items-center justify-center border transition ${
-                        i === active
-                          ? "border-gold/30 bg-gold/[0.08] text-gold"
-                          : "border-line/70 text-muted/45"
-                      }`}
+                      className="search-result-icon flex h-7 w-7 shrink-0 items-center justify-center text-muted"
                     >
                       <Icon className="h-3.5 w-3.5" />
                     </span>
