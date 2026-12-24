@@ -140,7 +140,7 @@ export function Layout({
 
       {menuOpen && (
         <button
-          className="fixed inset-0 z-40 bg-void/80 lg:hidden"
+          className="site-menu-backdrop fixed inset-0 z-40 lg:hidden"
           onClick={closeMenu}
           aria-label="Закрыть меню"
         />
