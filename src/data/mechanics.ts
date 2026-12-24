@@ -919,7 +919,6 @@ export const mechanics: MechanicSection[] = [
       },
     ],
   },
-,
   {
     id: "piercing",
     title: "Пирсинг",
