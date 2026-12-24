@@ -46,23 +46,15 @@ export function SectionHeader({
   meta?: ReactNode;
 }) {
   return (
-    <header className="relative mb-9 overflow-hidden border-b border-line/70 pb-7">
-      <div className="pointer-events-none absolute -left-4 -top-6 h-28 w-28 bg-[radial-gradient(circle,rgba(200,121,65,0.14),transparent_70%)]" />
-      <div className="pointer-events-none absolute -right-5 -top-12 hidden h-44 w-44 text-gold opacity-[0.055] sm:block">
-        <SigilWatermark />
+    <header className="section-heading">
+      <p className="section-heading-kicker">{eyebrow}</p>
+      <div className="mt-2 flex flex-wrap items-end justify-between gap-5">
+        <div className="min-w-0 flex-1">
+          <h1 className="section-heading-title">{title}</h1>
+          {description && <p className="section-heading-description mt-3">{description}</p>}
+        </div>
+        {meta && <div className="flex flex-wrap items-center gap-2 pb-1">{meta}</div>}
       </div>
-      <div className="mb-3 flex flex-wrap items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-[0.3em] text-ember/90">
-        <span className="tick-diamond" />
-        {eyebrow}
-        <span className="h-px w-10 bg-gradient-to-r from-ember/50 to-transparent" />
-      </div>
-      <h1 className="title-glow relative font-display text-[2.55rem] leading-[1.03] sm:text-[3.15rem]">
-        {title}
-      </h1>
-      {description && (
-        <p className="relative mt-3.5 max-w-3xl text-[15px] leading-[1.75] text-muted/95">{description}</p>
-      )}
-      {meta && <div className="relative mt-5 flex flex-wrap items-center gap-2">{meta}</div>}
     </header>
   );
 }
@@ -78,33 +70,23 @@ export function SectionSubhead({
 }) {
   return (
     <div className={className}>
-      <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="tick-diamond" />
-          <h2 className="font-display text-[1.6rem] leading-none text-parchment">{title}</h2>
-        </div>
-        {aside && (
-          <span className="ml-auto min-w-0 shrink pb-0.5 text-right text-[9.5px] uppercase tracking-[0.2em] text-muted/45 [overflow-wrap:anywhere]">
-            {aside}
-          </span>
-        )}
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
+        <h2 className="section-subhead-title">{title}</h2>
+        {aside && <span className="text-sm text-muted">{aside}</span>}
       </div>
-      <div className="mt-2.5 flex items-center gap-2">
-        <span className="h-px flex-1 bg-gradient-to-r from-gold/30 via-line/60 to-transparent" />
-        <span className="h-1 w-1 rotate-45 border border-gold/40 bg-gold/15" />
-      </div>
+      <div className="section-subhead-rule mt-3" />
     </div>
   );
 }
 
 const badgeTones = {
-  ember: "border-ember/35 bg-ember/[0.12] text-[#e2a877]",
-  blood: "border-blood/45 bg-blood/15 text-[#e09a9a]",
-  gold: "border-gold/35 bg-gold/[0.11] text-[#e2c489]",
-  frost: "border-frost/30 bg-frost/[0.09] text-[#9cc3d0]",
-  moss: "border-moss/35 bg-moss/[0.1] text-[#9ab98f]",
-  neutral: "border-line bg-white/[0.025] text-muted/90",
-  violet: "border-[#7f6aa8]/45 bg-[#7f6aa8]/[0.12] text-[#c2b2e0]",
+  ember: "border-[#bc754e]/35 text-[#d9a27c]",
+  blood: "border-[#a85b52]/40 text-[#d48e84]",
+  gold: "border-[#c9a66f]/38 text-[#dbc08f]",
+  frost: "border-[#91a9a7]/35 text-[#a9c1bd]",
+  moss: "border-[#929b78]/35 text-[#b3bd96]",
+  neutral: "border-[#b7ab96]/25 text-[#c8bda9]",
+  violet: "border-[#9a87b7]/35 text-[#c1b2dc]",
 } as const;
 
 export function Badge({
@@ -118,7 +100,7 @@ export function Badge({
 }) {
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-[2px] border px-2 py-[3px] text-[9.5px] font-semibold uppercase tracking-[0.14em] ${badgeTones[tone]} ${className}`}
+      className={`badge ${badgeTones[tone]} ${className}`}
     >
       {children}
     </span>
@@ -165,12 +147,12 @@ export function Callout({
   const c = calloutTones[tone];
   const Icon = c.Icon;
   return (
-    <div className={`my-5 border-l-2 border-y border-r ${c.box} px-4 py-3`}>
+    <div className={`wiki-callout my-5 border-l-2 border-y border-r ${c.box} px-4 py-3`}>
       <div className="flex gap-3">
         <Icon className={`mt-0.5 h-4 w-4 shrink-0 ${c.icon}`} />
         <div className="min-w-0 text-sm leading-relaxed text-parchment/85">
           {title && (
-            <div className="mb-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-parchment">
+            <div className="mb-1 text-sm font-semibold text-parchment">
               {title}
             </div>
           )}
@@ -196,18 +178,18 @@ export function Spoiler({
       {!open ? (
         <button
           onClick={() => setOpen(true)}
-          className="group flex w-full items-center gap-2.5 border border-line/80 bg-gradient-to-r from-white/[0.03] to-transparent px-3.5 py-2.5 text-left text-[12px] text-muted transition hover:border-ember/40 hover:bg-ember/[0.045] hover:text-parchment"
+          className="wiki-spoiler-trigger group flex w-full items-center gap-2.5 border border-line/80 px-3.5 py-2.5 text-left text-sm text-muted transition hover:text-parchment"
         >
-          <span className="flex h-6 w-6 shrink-0 items-center justify-center border border-ember/25 bg-ember/[0.07] text-ember/80">
+          <span className="flex h-6 w-6 shrink-0 items-center justify-center text-ember">
             <Eye className="h-3.5 w-3.5" />
           </span>
           {label}
         </button>
       ) : (
-        <div className="relative border border-line/70 bg-void/35 p-3.5">
+        <div className="wiki-spoiler-content relative border border-line/70 p-3.5">
           <button
             onClick={() => setOpen(false)}
-            className="absolute right-2 top-2 z-10 inline-flex items-center gap-1 border border-line bg-void/90 px-2 py-1 text-[9.5px] uppercase tracking-[0.12em] text-muted transition hover:border-ember/40 hover:text-parchment"
+            className="absolute right-2 top-2 z-10 inline-flex items-center gap-1 border border-line px-2 py-1 text-xs text-muted transition hover:text-parchment"
           >
             <EyeOff className="h-3 w-3" /> скрыть
           </button>
@@ -230,26 +212,17 @@ export function Chips<T extends string>({
   label?: string;
 }) {
   return (
-    <div className="flex flex-wrap items-center gap-1.5" aria-label={label}>
+    <div className="flex flex-wrap items-center gap-2" aria-label={label}>
       {options.map((o) => (
         <button
           key={o.id}
           onClick={() => onChange(o.id)}
-          className={`rounded-[2px] border px-2.5 py-1.5 text-[11px] font-medium tracking-wide transition ${
-            value === o.id
-              ? "border-gold/50 bg-gradient-to-b from-ember/25 to-ember/[0.08] text-gold shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
-              : "border-line bg-white/[0.015] text-muted hover:border-ember/30 hover:bg-white/[0.03] hover:text-parchment"
-          }`}
+          data-selected={value === o.id ? "true" : "false"}
+          className="wiki-chip border px-3 py-1.5 text-sm transition"
         >
           {o.label}
           {typeof o.count === "number" && (
-            <span
-              className={`ml-1.5 text-[10px] tabular-nums ${
-                value === o.id ? "text-gold/70" : "text-muted/45"
-              }`}
-            >
-              {o.count}
-            </span>
+            <span className="ml-1.5 text-xs tabular-nums opacity-70">{o.count}</span>
           )}
         </button>
       ))}
@@ -275,7 +248,7 @@ export function SearchField({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full rounded-[2px] border border-line/90 bg-void/55 py-2.5 pl-10 pr-9 text-sm text-parchment placeholder:text-muted/40 transition focus:border-ember/55 focus:bg-void/80 focus:outline-none focus:ring-1 focus:ring-ember/15"
+        className="wiki-search-input w-full border border-line/90 bg-void/55 py-2.5 pl-10 pr-9 text-sm text-parchment placeholder:text-muted/65 transition focus:border-ember/65 focus:bg-void/80 focus:outline-none focus:ring-1 focus:ring-ember/20"
       />
       {value && (
         <button
@@ -313,8 +286,7 @@ export function DangerDots({ value }: { value: number }) {
 
 export function EmptyState({ text }: { text: string }) {
   return (
-    <div className="border border-dashed border-line/80 bg-white/[0.012] px-6 py-14 text-center text-sm text-muted/80">
-      <span className="mx-auto mb-3 block h-1.5 w-1.5 rotate-45 border border-ember/50 bg-ember/20" />
+    <div className="wiki-empty-state border-y border-line/70 px-6 py-12 text-center text-sm text-muted">
       {text}
     </div>
   );
@@ -345,24 +317,24 @@ export function Disclosure({
   defaultOpen?: boolean;
 }) {
   return (
-    <details open={defaultOpen} className="group border border-line/80 bg-white/[0.015]">
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3.5 text-sm text-parchment transition hover:bg-ember/[0.04]">
+    <details open={defaultOpen} className="wiki-disclosure group border-y border-line/70">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-3.5 text-sm text-parchment transition hover:text-gold">
         <span className="min-w-0">{title}</span>
         <span className="flex shrink-0 items-center gap-2 text-muted">
           {hint}
           <ChevronDown className="h-4 w-4 transition group-open:rotate-180" />
         </span>
       </summary>
-      <div className="border-t border-line/70 px-4 py-4">{children}</div>
+      <div className="border-t border-line/70 py-4">{children}</div>
     </details>
   );
 }
 
 export function StatPill({ label, value }: { label: string; value: ReactNode }) {
   return (
-    <div className="border border-line/80 bg-white/[0.02] px-3.5 py-2.5 transition hover:border-ember/25 hover:bg-ember/[0.03]">
-      <div className="text-[9.5px] uppercase tracking-[0.18em] text-muted/65">{label}</div>
-      <div className="mt-0.5 font-display text-xl text-parchment">{value}</div>
+    <div className="wiki-stat-pill border-b border-line/70 py-2">
+      <div className="text-xs text-muted">{label}</div>
+      <div className="mt-0.5 font-display text-2xl leading-tight text-parchment">{value}</div>
     </div>
   );
 }
