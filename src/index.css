@@ -278,11 +278,24 @@
 .site-sidebar-foot .text-muted,
 .site-sidebar-foot [class*="text-muted/"] { color: #bdb29b; }
 
-.site-brand-mark {
-  border: 1px solid rgba(123, 94, 55, 0.48);
-  background: #e8ddc8;
-  color: #72512f;
+.site-wordmark-title {
+  color: #302b22;
+  font-weight: 650;
 }
+
+.site-wordmark-title span { color: #8d5b3a; }
+
+.site-wordmark-divider { background: rgba(91, 77, 55, 0.32); }
+
+.site-wordmark-caption {
+  color: #6a604e;
+  font-size: 0.61rem;
+  font-weight: 650;
+  letter-spacing: 0.16em;
+  line-height: 1.3;
+}
+
+.site-wordmark-caption span { display: block; }
 
 .site-search-button {
   border: 1px solid rgba(91, 77, 55, 0.28);
