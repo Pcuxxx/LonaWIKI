@@ -14,7 +14,7 @@ if (window.location.hash.startsWith("#/")) {
 }
 
 // A lazy chunk can briefly be missing while GitHub Pages/CDN is updating.
- // Retry once per route, then let the page-level error boundary show recovery UI.
+// Retry once per route, then let the page-level error boundary show recovery UI.
 window.addEventListener("vite:preloadError", (event: Event) => {
   let canRetry = false;
   try {
