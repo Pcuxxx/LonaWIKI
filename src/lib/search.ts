@@ -166,7 +166,7 @@ export const searchIndex: SearchEntry[] = [
     make(
       `mech-${m.id}`,
       m.id === "piercing" ? "piercing" : m.id === "body-modifications" ? "body-modifications" : "mechanics",
-      m.id,
+      m.id === "piercing" || m.id === "body-modifications" ? undefined : m.id,
       "Механика",
       m.title,
       "Системы игры",
