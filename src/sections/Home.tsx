@@ -5,7 +5,7 @@ import { SectionSubhead } from "../components/ui";
 import { GameFigure } from "../components/GameFigure";
 
 const mapPreview = `${import.meta.env.BASE_URL}map/world-1600.webp`;
-const heroPortrait = `${import.meta.env.BASE_URL}images/lona-hero.svg`;
+const heroPortrait = `${import.meta.env.BASE_URL}images/lona-pixel-portrait.png`;
 
 const stats = [
   { label: "квестов", value: counts.quests, to: href("quests") },
