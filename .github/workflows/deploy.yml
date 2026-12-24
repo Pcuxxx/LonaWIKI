@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -32,8 +32,12 @@ jobs:
 
       - name: Prepare pixel-art Lona portrait
         run: |
-          python -m pip install --disable-pip-version-check --quiet Pillow
-          python scripts/prepare-lona-portrait.py
+          if [ -s public/images/lona-pixel-portrait.png ] && [ -s public/images/lona-pixel-portrait-source.txt ]; then
+            echo "Using the checked-in Lona pixel portrait."
+          else
+            python -m pip install --disable-pip-version-check --quiet Pillow
+            python scripts/prepare-lona-portrait.py
+          fi
 
       - name: Typecheck
         run: npm run typecheck
@@ -68,6 +72,18 @@ jobs:
 
       - name: Validate data and pages
         run: npm run validate
+
+      - name: Commit prepared Lona portrait
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/images/lona-pixel-portrait.png public/images/lona-pixel-portrait-source.txt
+          if ! git diff --cached --quiet; then
+            git commit -m "assets: add isolated Lona pixel portrait"
+            git push origin HEAD:main
+          else
+            echo "Lona portrait is already versioned."
+          fi
 
       - name: Setup Pages
         uses: actions/configure-pages@v6
