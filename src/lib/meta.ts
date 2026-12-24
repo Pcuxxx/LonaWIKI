@@ -4,6 +4,7 @@ import {
   Calculator,
   Compass,
   FlaskConical,
+  Gem,
   Footprints,
   Heart,
   Home,
@@ -49,7 +50,7 @@ export interface NavGroup {
 
 export const counts = {
   quests: 53,
-  mechanics: 23,
+  mechanics: 21,
   builds: 14,
   traits: 26,
   equipment: 90,
@@ -87,6 +88,13 @@ export const navGroups: NavGroup[] = [
       { id: "traits", label: "Черты", desc: "Способности и развитие", icon: Heart, count: counts.traits },
       { id: "equipment", label: "Снаряжение", desc: "Оружие и броня", icon: Shield, count: counts.equipment },
       { id: "items", label: "Предметы", desc: "Еда, лут и материалы", icon: FlaskConical, count: counts.items },
+    ],
+  },
+  {
+    label: "18+ · Персонаж",
+    items: [
+      { id: "piercing", label: "Пирсинг", desc: "Украшения и отметки тела · 18+", icon: Gem },
+      { id: "body-modifications", label: "Модификации тела", desc: "Медицинские изменения · 18+", icon: FlaskConical },
     ],
   },
   {
