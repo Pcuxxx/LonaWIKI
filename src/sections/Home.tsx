@@ -142,25 +142,32 @@ export function Home() {
         <SectionSubhead title="Кадры из игры" aside="реальные сцены LonaRPG" className="mb-4" />
         <div className="game-gallery">
           <GameFigure
-            src="https://images.steamusercontent.com/ugc/10986264743026203684/BCB9778FD53FAD20340BBD7E0371237BBEB9F0A7/"
-            alt="Лона разговаривает с торговцем на городской площади"
-            caption="Торговля и разговоры в городе"
-            sourceLabel="Steam Community"
-            sourceUrl="https://steamcommunity.com/sharedfiles/filedetails/?id=3647346470"
+            src="https://img.itch.zone/aW1nLzc4ODkwMDYucG5n/original/OunRhV.png"
+            alt="Экран основных характеристик Лоны с игровым портретом и параметрами персонажа"
+            caption="Характеристики и состояние Лоны"
+            sourceLabel="itch.io"
+            sourceUrl="https://itch.io/t/1869182/how-to-cook-stuff"
           />
           <GameFigure
             src="https://img.itch.zone/aW1nLzIwMTgyNTMzLnBuZw%3D%3D/original/G7rwvO.png"
-            alt="Зал гильдии и стойка регистратора"
+            alt="Зал гильдии, NPC и стойка регистратора с диалогом"
             caption="Зал гильдии и сдача заданий"
             sourceLabel="itch.io"
             sourceUrl="https://itch.io/t/4645977/saving-hostages-is-to-well-payed"
           />
           <GameFigure
-            src="https://images.steamusercontent.com/ugc/15742963098393308746/F874B7C5F4B472899D855D04561A916F170E4520/"
-            alt="Разговор с жрецом в освещённой свечами часовне"
-            caption="Диалоги, торговля и выборы"
-            sourceLabel="Steam Community"
-            sourceUrl="https://steamcommunity.com/sharedfiles/filedetails/?id=3647346470"
+            src="https://img.itch.zone/aW1nLzc4ODkxNjMucG5n/original/ATxg1c.png"
+            alt="Сражение Лоны с противниками в подземелье"
+            caption="Бой и интерфейс сражения"
+            sourceLabel="itch.io"
+            sourceUrl="https://itch.io/t/1869182/how-to-cook-stuff"
+          />
+          <GameFigure
+            src="https://img.itch.zone/aW1nLzc4ODkxNjEucG5n/original/NnaX6H.png"
+            alt="Окно торговли с оружием, расходниками и снаряжением"
+            caption="Инвентарь, оружие и торговля"
+            sourceLabel="itch.io"
+            sourceUrl="https://itch.io/t/1869182/how-to-cook-stuff"
           />
         </div>
       </section>
