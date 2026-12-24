@@ -6,6 +6,7 @@ import type { Equipment } from "../data/types";
 import { Badge, Chips, EmptyState, SearchField, SectionHeader, SectionSubhead, StatPill } from "../components/ui";
 import { href } from "../lib/router";
 import { GameFigure } from "../components/GameFigure";
+import { WikiText } from "../components/WikiText";
 
 const kindLabels: Record<Equipment["kind"], string> = {
   weapon: "Оружие",
@@ -169,29 +170,29 @@ export function EquipmentView({ focusId }: { focusId?: string }) {
 
               <div className="mt-3 border-l-2 border-ember/30 pl-2.5">
                 <div className="text-[10px] uppercase tracking-[0.16em] text-muted/45">Статы</div>
-                <p className="text-[13px] leading-relaxed text-parchment/85">{item.stats}</p>
+                <p className="text-[13px] leading-relaxed text-parchment/85"><WikiText text={item.stats} /></p>
               </div>
 
-              <p className="mt-2 text-[13px] leading-relaxed text-muted">{item.note}</p>
+              <p className="mt-2 text-[13px] leading-relaxed text-muted"><WikiText text={item.note} /></p>
 
               {info?.desc && (
                 <p className="mt-2 border-l-2 border-gold/25 pl-2.5 text-[12px] italic leading-relaxed text-muted/80">
-                  «{info.desc}»
+                  «<WikiText text={info.desc} />»
                 </p>
               )}
 
               <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-line/60 pt-2 text-[11px] text-muted/70">
                 <span className="inline-flex items-center gap-1">
-                  <Search className="h-3 w-3 text-ember/50" /> {item.where}
+                  <Search className="h-3 w-3 text-ember/50" /> <WikiText text={item.where} />
                 </span>
                 {item.set && (
                   <span className="inline-flex items-center gap-1 text-violet-300/70">
-                    <Sparkles className="h-3 w-3" /> Сет: {item.set}
+                    <Sparkles className="h-3 w-3" /> Сет: <WikiText text={item.set} />
                   </span>
                 )}
                 {item.requirements && (
                   <span className="inline-flex items-center gap-1 text-gold/70">
-                    <Shield className="h-3 w-3" /> {item.requirements}
+                    <Shield className="h-3 w-3" /> <WikiText text={item.requirements} />
                   </span>
                 )}
               </div>
@@ -218,9 +219,9 @@ export function EquipmentView({ focusId }: { focusId?: string }) {
                 </div>
                 <Badge tone={set.rating === "топ" ? "gold" : "neutral"}>{set.rating}</Badge>
               </div>
-              <p className="mt-2 text-[12px] leading-relaxed text-muted">{set.pieces}</p>
+              <p className="mt-2 text-[12px] leading-relaxed text-muted"><WikiText text={set.pieces} /></p>
               <p className="mt-2 border-t border-line/60 pt-2 text-[12px] leading-relaxed text-parchment/80">
-                {set.bonus}
+                <WikiText text={set.bonus} />
               </p>
             </div>
           ))}
