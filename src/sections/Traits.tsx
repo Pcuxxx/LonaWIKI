@@ -3,6 +3,7 @@ import { AlertTriangle, Heart, Search, Sparkles } from "lucide-react";
 import { traits, traitGroups } from "../data/traits";
 import type { Trait } from "../data/types";
 import { Badge, Chips, EmptyState, SectionHeader, StatPill } from "../components/ui";
+import { GameFigure } from "../components/GameFigure";
 
 const groupTones: Record<Trait["group"], "gold" | "ember" | "moss" | "frost" | "violet" | "blood"> = {
   personality: "gold",
@@ -56,6 +57,16 @@ export function TraitsView({ focusId }: { focusId?: string }) {
         <StatPill label="Всего очков к 99 ур." value="99" />
         <StatPill label="Врождённых" value="3" />
         <StatPill label="Обычных" value="22" />
+      </div>
+
+      <div className="mb-5 max-w-xl">
+        <GameFigure
+          src="https://img.itch.zone/aW1nLzc4ODkwMDUucG5n/original/MMP6nn.png"
+          alt="Игровое дерево черт Лоны с описанием черты Tough и доступными очками"
+          caption="Дерево черт и описание выбранной способности"
+          sourceLabel="itch.io"
+          sourceUrl="https://itch.io/t/1869182/how-to-cook-stuff"
+        />
       </div>
 
       <div className="mb-4 border border-line bg-white/[0.015] p-3">
