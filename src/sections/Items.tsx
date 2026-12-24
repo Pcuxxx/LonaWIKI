@@ -5,6 +5,7 @@ import { originalFor, recipesFor } from "../data/original";
 import type { Consumable } from "../data/types";
 import { Badge, Chips, EmptyState, SectionHeader } from "../components/ui";
 import { href } from "../lib/router";
+import { GameFigure } from "../components/GameFigure";
 
 const categoryLabels: Record<Consumable["category"], string> = {
   food: "Еда",
@@ -133,6 +134,18 @@ export function ItemsView({ focusId }: { focusId?: string }) {
           Нажмите на строку: покажем оригинальное описание из игры, а для еды — рецепт в котле.
         </p>
       </div>
+
+      {tab === "consumables" && (
+        <div className="mb-5 max-w-xl">
+          <GameFigure
+            src="https://img.itch.zone/aW1nLzc4ODkwMDAucG5n/original/X8f1YP.png"
+            alt="Внутриигровое меню заметок LonaRPG с разделом Cooking Recipes и списком рецептов"
+            caption="Заметки Лоны: рецепты приготовления"
+            sourceLabel="itch.io"
+            sourceUrl="https://itch.io/t/1869182/how-to-cook-stuff"
+          />
+        </div>
+      )}
 
       {tab === "consumables" ? (
         items.length === 0 ? (
