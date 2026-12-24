@@ -13,16 +13,24 @@ const tabs: Array<{ id: AdultMechanicId; label: string; icon: typeof Gem }> = [
 
 const sourceLinks = [
   {
-    label: "Журнал обновлений LonaRPG RUS",
+    label: "Патчноуты LonaRPG RUS",
+    note: "Названия PiercingEar, PiercingNose и PiercingNoseB; переименование старого состояния и уровни носового пирсинга.",
     url: "https://t.me/s/lonarpg/806",
   },
   {
-    label: "Видео с расположением торговца",
-    url: "https://www.youtube.com/watch?v=7QoJmACAGsQ",
+    label: "Старый реестр state ID",
+    note: "Вторичный список внутренних идентификаторов. Подтверждает наличие флагов в старых данных, но не список доступных процедур.",
+    url: "https://es.scribd.com/document/975727211/Trucos-Lonarpg",
   },
   {
-    label: "Руководство сообщества Steam",
+    label: "Руководство по клинике Элис",
+    note: "Описывает Sterile и Gland removal, но автор указывает, что не обновлял игру после B.0.10.4.1.",
     url: "https://steamcommunity.com/sharedfiles/filedetails/?id=3647346470",
+  },
+  {
+    label: "LonaRPG Booba Mod",
+    note: "Сторонний мод с генетической модификацией груди; требования относятся к старым версиям игры.",
+    url: "https://github.com/Sawapine/LonaRPG_Booba",
   },
 ];
 
@@ -120,11 +128,14 @@ export function AdultMechanicPage({ mechanicId }: { mechanicId: AdultMechanicId 
           Перед процедурой проверяй описание непосредственно в игре.
         </p>
         <div className="flex flex-wrap gap-x-4 gap-y-2">
-          {sourceLinks.map((source) => (
-            <a key={source.url} href={source.url} target="_blank" rel="noopener noreferrer" className="wiki-crosslink">
-              {source.label} ↗
-            </a>
-          ))}
+          <div className="adult-mechanic-source-list">
+            {sourceLinks.map((source) => (
+              <a key={source.url} href={source.url} target="_blank" rel="noopener noreferrer" className="adult-mechanic-source-link">
+                <span className="wiki-crosslink">{source.label} ↗</span>
+                <span>{source.note}</span>
+              </a>
+            ))}
+          </div>
         </div>
       </section>
 
