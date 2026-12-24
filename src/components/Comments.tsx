@@ -176,7 +176,7 @@ function useGiscus(pageId: string): GiscusState {
   const [state, setState] = useState<GiscusState>("checking");
 
   useEffect(() => {
-    const key = "lonawiki:giscus:v3";
+    const key = "lonawiki:giscus:v4";
     try {
       const cached = window.sessionStorage.getItem(key);
       if (cached === "ready" || cached === "off") {
@@ -189,7 +189,7 @@ function useGiscus(pageId: string): GiscusState {
 
     let alive = true;
     const abort = new AbortController();
-    const timer = window.setTimeout(() => abort.abort(), 3500);
+    const timer = window.setTimeout(() => abort.abort(), 6500);
     const url =
       `${GISCUS_API}?repo=${encodeURIComponent(REPO)}` +
       `&term=${encodeURIComponent(`lonawiki:${pageId}`)}` +
@@ -202,10 +202,15 @@ function useGiscus(pageId: string): GiscusState {
       cache: "no-store",
       headers: { Accept: "application/json" },
     })
-      .then((response) => {
-        // 403 — приложение не установлено; 404 — установлено, но ветки ещё нет.
-        if (response.status === 403) return "off" as const;
-        return response.ok || response.status === 404 ? ("ready" as const) : ("off" as const);
+      .then(async (response) => {
+        if (response.status === 403) {
+          const body = await response.text().catch(() => "");
+          // Giscus may return this server-side failure even for valid repositories.
+          return body.toLowerCase().includes("fetch failed") ? ("ready" as const) : ("off" as const);
+        }
+        // 404 means the mapping is valid but a discussion has not been created yet.
+        if (response.ok || response.status === 404 || response.status >= 500) return "ready" as const;
+        return "off" as const;
       })
       .catch(() => null)
       .then((next) => {
@@ -231,7 +236,7 @@ function useGiscus(pageId: string): GiscusState {
   return state;
 }
 
-function GiscusThread({ pageId }: { pageId: string }) {
+function GiscusThread({ pageId, onError }: { pageId: string; onError: () => void }) {
   const host = useRef<HTMLDivElement | null>(null);
   const [embedError, setEmbedError] = useState(false);
 
@@ -258,10 +263,14 @@ function GiscusThread({ pageId }: { pageId: string }) {
     script.onerror = () => {
       window.clearTimeout(timeout);
       setEmbedError(true);
+      onError();
     };
     script.onload = () => {
       timeout = window.setTimeout(() => {
-        if (!node.querySelector("iframe")) setEmbedError(true);
+        if (!node.querySelector("iframe")) {
+          setEmbedError(true);
+          onError();
+        }
       }, 12_000);
     };
 
@@ -288,16 +297,24 @@ function GiscusThread({ pageId }: { pageId: string }) {
       observer.disconnect();
       node.replaceChildren();
     };
-  }, [pageId]);
+  }, [pageId, onError]);
 
   return (
     <div className="mt-3" style={{ colorScheme: "dark" }}>
       <div ref={host} className="giscus min-h-[220px]" />
+      <a
+        href={GITHUB + "/discussions?q=" + encodeURIComponent("lonawiki:" + pageId)}
+        target="_blank"
+        rel="noreferrer noopener"
+        className="mt-2 inline-flex items-center gap-1 text-[9.5px] text-muted/40 hover:text-gold"
+      >
+        Открыть обсуждение этой страницы на GitHub <ArrowUpRight className="h-3 w-3" />
+      </a>
       {embedError && (
         <div className="mt-2 border border-gold/25 bg-gold/[0.04] px-3 py-2 text-[10px] leading-relaxed text-muted/65">
           Виджет обсуждений не ответил. Откройте обсуждение напрямую на{" "}
           <a
-            href={`${GITHUB}/discussions`}
+            href={GITHUB + "/discussions?q=" + encodeURIComponent("lonawiki:" + pageId)}
             target="_blank"
             rel="noreferrer noopener"
             className="text-gold/80 hover:text-gold"
@@ -343,7 +360,17 @@ function GitHubComments({
   providerNotice?: string;
 }) {
   const giscus = useGiscus(pageId);
-  const [items, setItems] = useState<CommentIssue[]>([]);
+  const [giscusFailed, setGiscusFailed] = useState(false);
+  const failGiscus = useCallback(() => {
+    setGiscusFailed(true);
+    try {
+      window.sessionStorage.setItem("lonawiki:giscus:v4", "off");
+    } catch {
+      /* без кэша */
+    }
+  }, []);
+  const giscusActive = giscus === "ready" && !giscusFailed;
+  const [items, setItems = useState<CommentIssue[]>([]);
   const [status, setStatus] = useState<Status>("idle");
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -538,13 +565,13 @@ function GitHubComments({
           >
             Форум ↗
           </a>
-          {giscus !== "ready" && status === "ready" && (
+          {!giscusActive && status === "ready" && (
             <span className="border border-line/60 px-1.5 py-0.5 text-[9px] tabular-nums">
               {items.length} · ответов {totalReplies}
             </span>
           )}
         </div>
-        {giscus !== "ready" && (
+        {!giscusActive && (
           <button
             onClick={refresh}
             disabled={refreshing}
@@ -556,9 +583,9 @@ function GitHubComments({
         )}
       </div>
 
-      {giscus === "ready" && (
+      {giscusActive && (
         <>
-          <GiscusThread pageId={pageId} />
+          <GiscusThread pageId={pageId} onError={failGiscus} />
           <p className="mt-2 text-[9px] leading-relaxed text-muted/30">
             Вход через GitHub. Ветка хранится в Discussions репозитория архива.
           </p>
