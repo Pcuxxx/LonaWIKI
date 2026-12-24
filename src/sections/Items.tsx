@@ -94,7 +94,7 @@ export function ItemsView({ focusId }: { focusId?: string }) {
         </button>
       </div>
 
-      <div className="mb-4 border border-line bg-white/[0.015] p-3">
+      <div className="item-filters mb-4 border-y border-line py-3">
         <div className="relative">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted/50" />
           <input
@@ -138,7 +138,7 @@ export function ItemsView({ focusId }: { focusId?: string }) {
         items.length === 0 ? (
           <EmptyState text="Предметы не найдены." />
         ) : (
-          <div className="overflow-x-auto border border-line">
+          <div className="item-catalog overflow-x-auto border-y border-line">
             <table className="wiki-table min-w-[720px]">
               <thead>
                 <tr>
@@ -195,7 +195,7 @@ export function ItemsView({ focusId }: { focusId?: string }) {
                         </td>
                       </tr>
                       {open && (
-                        <tr className="bg-void/40">
+                        <tr className="item-detail-row bg-void/40">
                           <td colSpan={5} className="!p-0">
                             <div className="grid gap-4 border-l-2 border-ember/40 p-4 md:grid-cols-2">
                               <div>
@@ -279,14 +279,14 @@ export function ItemsView({ focusId }: { focusId?: string }) {
       ) : quests.length === 0 ? (
         <EmptyState text="Квестовые предметы не найдены." />
       ) : (
-        <div className="grid gap-2 sm:grid-cols-2">
+        <div className="quest-item-list">
           {quests.map((item) => {
             const info = originalFor(item.name);
             return (
               <article
                 key={item.id}
                 id={`qi-${item.id}`}
-                className={`card cv-card scroll-mt-24 p-4 ${focusId === item.id ? "border-ember/60" : ""}`}
+                className={`quest-item-row cv-card scroll-mt-24 ${focusId === item.id ? "border-ember/60" : ""}`}
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
