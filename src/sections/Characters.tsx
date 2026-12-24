@@ -52,7 +52,7 @@ export function CharactersView({ focusId }: { focusId?: string }) {
         <StatPill label="Смерть спутника" value="навсегда" />
       </div>
 
-      <div className="mb-4 flex flex-wrap items-center gap-2 border border-line bg-white/[0.015] p-3">
+      <div className="character-filters mb-4 flex flex-wrap items-center gap-2 border-y border-line py-3">
         <div className="relative min-w-[220px] flex-1">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted/50" />
           <input
@@ -77,12 +77,12 @@ export function CharactersView({ focusId }: { focusId?: string }) {
       {list.length === 0 ? (
         <EmptyState text="Персонажи не найдены." />
       ) : (
-        <div className="grid gap-3 md:grid-cols-2">
+        <div className="character-roster">
           {list.map((c) => (
             <article
               key={c.id}
               id={`char-${c.id}`}
-              className={`card scroll-mt-24 p-5 ${focusId === c.id ? "border-ember/60 ring-1 ring-ember/20" : ""}`}
+              className={`character-entry scroll-mt-24 ${focusId === c.id ? "border-ember/60" : ""}`}
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
@@ -122,7 +122,7 @@ export function CharactersView({ focusId }: { focusId?: string }) {
               )}
 
               {c.companion && (
-                <div className="mt-4 border border-violet-400/20 bg-violet-400/[0.04] p-3">
+                <div className="companion-panel mt-4">
                   <div className="mb-2 text-[9px] font-semibold uppercase tracking-[0.2em] text-violet-300/70">
                     Как наёмник
                   </div>
