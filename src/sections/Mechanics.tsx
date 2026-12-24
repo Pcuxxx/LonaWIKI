@@ -1,16 +1,20 @@
 import { useEffect, useState } from "react";
 import { BookOpen, ChevronRight, Compass } from "lucide-react";
 import { mechanics } from "../data/mechanics";
-import { href } from "../lib/router";
+import { href, navigate } from "../lib/router";
 import { SectionHeader } from "../components/ui";
 import { GameFigure } from "../components/GameFigure";
 import { WikiText } from "../components/WikiText";
 
+const visibleMechanics = mechanics.filter(
+  (item) => item.id !== "piercing" && item.id !== "body-modifications",
+);
+
 export function Mechanics({ focusId }: { focusId?: string }) {
-  const [active, setActive] = useState(focusId ?? mechanics[0]?.id ?? "");
+  const [active, setActive] = useState(focusId ?? visibleMechanics[0]?.id ?? "");
 
   useEffect(() => {
-    const nodes = mechanics
+    const nodes = visibleMechanics
       .map((item) => document.getElementById(`mech-${item.id}`))
       .filter((node): node is HTMLElement => Boolean(node));
     if (!("IntersectionObserver" in window) || nodes.length === 0) return;
@@ -28,6 +32,10 @@ export function Mechanics({ focusId }: { focusId?: string }) {
   }, []);
 
   useEffect(() => {
+    if (focusId === "piercing" || focusId === "body-modifications") {
+      navigate(focusId);
+      return;
+    }
     if (!focusId) return;
     setActive(focusId);
     const t = window.setTimeout(() => {
@@ -51,7 +59,7 @@ export function Mechanics({ focusId }: { focusId?: string }) {
         meta={
           <>
             <span className="text-[10px] uppercase tracking-[0.16em] text-muted/50">
-              {mechanics.length} разделов
+              {visibleMechanics.length} разделов
             </span>
             <span className="text-[10px] uppercase tracking-[0.16em] text-blood/70">18+ в разделе «Секс»</span>
           </>
@@ -71,7 +79,7 @@ export function Mechanics({ focusId }: { focusId?: string }) {
               <Compass className="h-3.5 w-3.5 text-ember/60" /> Содержание
             </div>
             <div className="space-y-0.5">
-              {mechanics.map((m) => (
+              {visibleMechanics.map((m) => (
                 <button
                   key={m.id}
                   onClick={() => jump(m.id)}
@@ -90,7 +98,7 @@ export function Mechanics({ focusId }: { focusId?: string }) {
         </nav>
 
         <div className="min-w-0 space-y-5">
-          {mechanics.map((section) => (
+          {visibleMechanics.map((section) => (
             <section
               key={section.id}
               id={`mech-${section.id}`}
