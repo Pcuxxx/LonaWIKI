@@ -55,15 +55,14 @@ export function Mechanics({ focusId }: { focusId?: string }) {
             </span>
             <span className="text-[10px] uppercase tracking-[0.16em] text-blood/70">18+ в разделе «Секс»</span>
           </>
+        }
+      />
       <div className="mechanics-source-note flex flex-wrap items-center gap-x-3 gap-y-1 text-[9px] text-muted/40">
         <span>Источники для новых 18+ записей:</span>
         <a href="https://t.me/s/lonarpg/806" target="_blank" rel="noreferrer noopener" className="wiki-crosslink">журнал обновлений LonaRPG RUS ↗</a>
         <a href="https://www.youtube.com/watch?v=7QoJmACAGsQ" target="_blank" rel="noreferrer noopener" className="wiki-crosslink">расположение торговца ↗</a>
         <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3647346470" target="_blank" rel="noreferrer noopener" className="wiki-crosslink">старое руководство сообщества ↗</a>
       </div>
-
-        }
-      />
 
       <div className="grid gap-6 lg:grid-cols-[220px_1fr]">
         <nav className="hidden lg:block">
