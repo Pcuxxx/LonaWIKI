@@ -1,6 +1,6 @@
 import { ArrowLeft, ArrowRight, BookOpen, FlaskConical, Gem, ShieldAlert } from "lucide-react";
 import { mechanics } from "../data/mechanics";
-import { href, type SectionId } from "../lib/router";
+import { href } from "../lib/router";
 import { Badge, SectionHeader } from "../components/ui";
 import { WikiText } from "../components/WikiText";
 
@@ -142,6 +142,3 @@ export function AdultMechanicPage({ mechanicId }: { mechanicId: AdultMechanicId 
   );
 }
 
-export function DedicatedMechanicLinkTarget(id: AdultMechanicId): SectionId {
-  return id;
-}
