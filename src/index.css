@@ -260,7 +260,27 @@
   box-shadow: none;
 }
 
-.site-sidebar-nav { scrollbar-width: thin; }
+.site-sidebar-nav {
+  scrollbar-width: thin;
+  scrollbar-color: #756d58 #292c25;
+}
+
+.site-sidebar-nav::-webkit-scrollbar {
+  width: 7px;
+}
+
+.site-sidebar-nav::-webkit-scrollbar-track {
+  background: #292c25;
+}
+
+.site-sidebar-nav::-webkit-scrollbar-thumb {
+  background: #756d58;
+  border: 2px solid #292c25;
+}
+
+.site-sidebar-nav::-webkit-scrollbar-thumb:hover {
+  background: #a18b66;
+}
 
 .site-nav-group-title {
   color: #c1b69f;
