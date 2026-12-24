@@ -130,7 +130,13 @@ function cleanText(value: string) {
   return value.replace(/\r\n/g, "\n").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").trim();
 }
 
-export function SupabaseComments({ pageId }: { pageId: string }) {
+export function SupabaseComments({
+  pageId,
+  onLoadError,
+}: {
+  pageId: string;
+  onLoadError?: (reason: unknown) => void;
+}) {
   const [profile, setProfile] = useState<Profile>(() => readProfile());
   const [owned, setOwned] = useState<string[]>(() => readOwn());
   const [rows, setRows] = useState<CommentRow[]>([]);
@@ -158,8 +164,18 @@ export function SupabaseComments({ pageId }: { pageId: string }) {
   const load = useCallback(
     async (silent = false) => {
       if (!silent) setStatus("loading");
+      let timeoutId = 0;
       try {
-        const next = await fetchComments(pageId);
+        // Не оставляем блок комментариев в вечной загрузке при зависшем API.
+        const next = await Promise.race([
+          fetchComments(pageId),
+          new Promise<never>((_, reject) => {
+            timeoutId = window.setTimeout(
+              () => reject(new Error("comments-timeout")),
+              12_000,
+            );
+          }),
+        ]);
         if (!alive.current) return;
         setRows(next);
         setStatus("ready");
@@ -168,9 +184,12 @@ export function SupabaseComments({ pageId }: { pageId: string }) {
         if (!alive.current) return;
         setError(commentErrorMessage(reason));
         setStatus("error");
+        onLoadError?.(reason);
+      } finally {
+        window.clearTimeout(timeoutId);
       }
     },
-    [pageId],
+    [pageId, onLoadError],
   );
 
   useEffect(() => {
