@@ -114,6 +114,7 @@ export const consumables: Consumable[] = [
 ];
 
 export const questItems: QuestItem[] = [
+  { id: "idol-of-the-believer", name: "Idol of the Believer", ru: "Идол верующего", quest: "Зачистка нежити в катакомбах", use: "Уникальная реликвия, которую можно получить через Дружелюбного Скелета, если впервые войти в катакомбы с Коко-ной. Старое руководство описывает широкое гарантированное оглушение без прямого урона; состояние и точные параметры нужно сверить в текущей версии.", missable: true },
   { id: "white-dragon-weed-qi", name: "White Dragon Weed", ru: "Белая драконья трава", quest: "Белая драконья трава", use: "Собрать 3 штуки для знахарки в Ноэре.", missable: false },
   { id: "rat-tail-qi", name: "Rat Tail", ru: "Крысиный хвост", quest: "Крысиные хвосты", use: "Повторяемый сбор для гильдии.", missable: false },
   { id: "broken-curved-sword", name: "Broken Curved Sword", ru: "Сломанный изогнутый меч", quest: "Кузница в лесной пещере", use: "Отдать кузнецу, чтобы получить Shattered Katana.", missable: true },
