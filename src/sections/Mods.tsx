@@ -294,8 +294,12 @@ const FAQ: Faq[] = [
     q: "Где брать другие моды?",
     a: (
       <>
-        Официальные примеры и исходники лежат в репозитории игры на GitGud. Сторонние сборки ищите на профильных
-        форумах и в Discord-сообществах; перед установкой проверяйте код, особенно вызовы{" "}
+        Начните с <a className="wiki-crosslink" href="https://raidgame.ru/mods/categories/119/" target="_blank" rel="noopener noreferrer">каталога LonaRPG на RaidGame</a>.
+        Руководства по созданию и установке есть в{" "}
+        <a className="wiki-crosslink" href="https://lonarpg.miraheze.org/wiki/Modding_Guides" target="_blank" rel="noopener noreferrer">Modding Guides на Miraheze</a>.
+        <a className="wiki-crosslink" href="https://eccma417.itch.io/lonarpg/community" target="_blank" rel="noopener noreferrer">Сообщество игры на itch.io</a>{" "}
+        полезно для новостей и обсуждений; отдельный каталог модов там не гарантирован.
+        Перед установкой проверяйте автора, дату и совместимость, а также содержимое Ruby-файлов, особенно вызовы{" "}
         <code className="text-parchment/85">system</code>, <code className="text-parchment/85">eval</code> и{" "}
         <code className="text-parchment/85">load</code>.
       </>
@@ -463,6 +467,100 @@ export function ModsView() {
             </div>
           ))}
         </div>
+      </section>
+
+      <section id="catalog" className="mt-10 scroll-mt-24">
+        <SectionSubhead title="Где искать моды" aside="внешние каталоги и руководства" />
+        <p className="mb-4 max-w-3xl text-[11.5px] leading-relaxed text-muted/60">
+          Это сторонние площадки и пользовательские проекты, не встроенный магазин игры.
+          Перед установкой сверяй версию LonaRPG, дату публикации, автора и отзывы.
+          Старый мод может запускаться, но ломать сохранение или отдельные карты.
+        </p>
+
+        <div className="mod-source-grid">
+          <a
+            href="https://raidgame.ru/mods/categories/119/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mod-source-card mod-source-primary"
+          >
+            <span className="mod-source-top">
+              <Puzzle className="h-4 w-4" />
+              <span>КАТАЛОГ МОДОВ</span>
+              <ArrowUpRight className="ml-auto h-3.5 w-3.5" />
+            </span>
+            <strong>RaidGame · LonaRPG</strong>
+            <p>Основной найденный каталог: модификации, исправления, утилиты и пользовательские сборки.</p>
+            <span className="mod-source-cta">Открыть каталог ↗</span>
+          </a>
+
+          <a
+            href="https://lonarpg.miraheze.org/wiki/Modding_Guides"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mod-source-card"
+          >
+            <span className="mod-source-top">
+              <BookOpen className="h-4 w-4" />
+              <span>ДОКУМЕНТАЦИЯ</span>
+              <ArrowUpRight className="ml-auto h-3.5 w-3.5" />
+            </span>
+            <strong>Miraheze · Modding Guides</strong>
+            <p>Руководства по структуре модов, установке и устройству скриптов. Это справочник, не витрина загрузок.</p>
+            <span className="mod-source-cta">Читать руководства ↗</span>
+          </a>
+
+          <a
+            href="https://eccma417.itch.io/lonarpg/community"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mod-source-card"
+          >
+            <span className="mod-source-top">
+              <MessagesSquare className="h-4 w-4" />
+              <span>СООБЩЕСТВО ИГРЫ</span>
+              <ArrowUpRight className="ml-auto h-3.5 w-3.5" />
+            </span>
+            <strong>LonaRPG · itch.io</strong>
+            <p>Обсуждения разработчика и игроков, объявления, вопросы и ссылки на сообщества. Не отдельный каталог модов.</p>
+            <span className="mod-source-cta">Открыть сообщество ↗</span>
+          </a>
+
+          <a
+            href="https://github.com/Sawapine/LonaRPG_Booba"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mod-source-card"
+          >
+            <span className="mod-source-top">
+              <Github className="h-4 w-4" />
+              <span>ПРИМЕР OPEN SOURCE</span>
+              <ArrowUpRight className="ml-auto h-3.5 w-3.5" />
+            </span>
+            <strong>LonaRPG Booba Mod</strong>
+            <p>Пример отдельного мода с генетической модификацией тела через магазин Элис. Это не базовая механика игры.</p>
+            <span className="mod-source-cta">Открыть репозиторий ↗</span>
+          </a>
+        </div>
+
+        <div className="mod-examples mt-4">
+          <div className="mod-examples-heading">
+            <span>ПРИМЕРЫ КАРТОЧЕК НА RAIDGAME</span>
+            <a href="https://raidgame.ru/mods/categories/119/" target="_blank" rel="noopener noreferrer">весь каталог ↗</a>
+          </div>
+          <div className="mod-example-links">
+            <a href="https://raidgame.ru/mods/794/" target="_blank" rel="noopener noreferrer">LonaRPG Launcher 1.1.2</a>
+            <a href="https://raidgame.ru/mods/790/" target="_blank" rel="noopener noreferrer">QuickSave Mod 1.0.1</a>
+            <a href="https://raidgame.ru/mods/802/" target="_blank" rel="noopener noreferrer">Fullscreen Patch</a>
+            <a href="https://raidgame.ru/mods/795/" target="_blank" rel="noopener noreferrer">GPU Enhancement Patch</a>
+          </div>
+          <p>Ссылки ведут на карточки отдельных публикаций. Дата, требования и совместимость могут отличаться; проверяй описание на странице мода.</p>
+        </div>
+
+        <Callout tone="warn" title="Проверяй версию и сохранения">
+          Даже если мод лежит в каталоге, это не означает, что он проверен на B.0.10.8.31.
+          Сначала сделай копию UserData/Save, ставь по одному моду и проверяй запуск на отдельном сохранении.
+        </Callout>
       </section>
 
       {/* Устройство загрузчика */}
