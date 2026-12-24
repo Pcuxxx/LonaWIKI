@@ -176,7 +176,7 @@ function useGiscus(pageId: string): GiscusState {
   const [state, setState] = useState<GiscusState>("checking");
 
   useEffect(() => {
-    const key = "lonawiki:giscus:v2";
+    const key = "lonawiki:giscus:v3";
     try {
       const cached = window.sessionStorage.getItem(key);
       if (cached === "ready" || cached === "off") {
@@ -193,7 +193,9 @@ function useGiscus(pageId: string): GiscusState {
     const url =
       `${GISCUS_API}?repo=${encodeURIComponent(REPO)}` +
       `&term=${encodeURIComponent(`lonawiki:${pageId}`)}` +
-      `&category_id=${encodeURIComponent(GISCUS_CATEGORY_ID)}`;
+      `&category=${encodeURIComponent(GISCUS_CATEGORY)}` +
+      `&categoryId=${encodeURIComponent(GISCUS_CATEGORY_ID)}` +
+      `&number=0&strict=0`;
 
     fetch(url, {
       signal: abort.signal,
@@ -231,23 +233,45 @@ function useGiscus(pageId: string): GiscusState {
 
 function GiscusThread({ pageId }: { pageId: string }) {
   const host = useRef<HTMLDivElement | null>(null);
+  const [embedError, setEmbedError] = useState(false);
 
   useEffect(() => {
     const node = host.current;
     if (!node) return;
 
+    setEmbedError(false);
     node.replaceChildren();
     const script = document.createElement("script");
     script.src = "https://giscus.app/client.js";
     script.async = true;
     script.crossOrigin = "anonymous";
+
+    let timeout = 0;
+    const observer = new MutationObserver(() => {
+      if (node.querySelector("iframe")) {
+        window.clearTimeout(timeout);
+        setEmbedError(false);
+      }
+    });
+    observer.observe(node, { childList: true, subtree: true });
+
+    script.onerror = () => {
+      window.clearTimeout(timeout);
+      setEmbedError(true);
+    };
+    script.onload = () => {
+      timeout = window.setTimeout(() => {
+        if (!node.querySelector("iframe")) setEmbedError(true);
+      }, 12_000);
+    };
+
     const attributes: Record<string, string> = {
       "data-repo": REPO,
       "data-repo-id": GISCUS_REPO_ID,
       "data-category": GISCUS_CATEGORY,
       "data-category-id": GISCUS_CATEGORY_ID,
       "data-mapping": "specific",
-      "data-term": `lonawiki:${pageId}`,
+      "data-term": \`lonawiki:\${pageId}\`,
       "data-strict": "0",
       "data-reactions-enabled": "1",
       "data-emit-metadata": "0",
@@ -259,29 +283,64 @@ function GiscusThread({ pageId }: { pageId: string }) {
     for (const [name, value] of Object.entries(attributes)) script.setAttribute(name, value);
     node.appendChild(script);
 
-    return () => node.replaceChildren();
+    return () => {
+      window.clearTimeout(timeout);
+      observer.disconnect();
+      node.replaceChildren();
+    };
   }, [pageId]);
 
   return (
     <div className="mt-3" style={{ colorScheme: "dark" }}>
       <div ref={host} className="giscus min-h-[220px]" />
+      {embedError && (
+        <div className="mt-2 border border-gold/25 bg-gold/[0.04] px-3 py-2 text-[10px] leading-relaxed text-muted/65">
+          Виджет обсуждений не ответил. Откройте обсуждение напрямую на{" "}
+          <a
+            href={\`\${GITHUB}/discussions\`}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="text-gold/80 hover:text-gold"
+          >
+            GitHub Discussions
+          </a>.
+        </div>
+      )}
     </div>
   );
 }
 
 export function PageComments(props: { pageId: string; pageTitle: string }) {
-  // Supabase — основной режим: анонимные комментарии прямо на странице.
-  // Без ключей остаются Giscus (если установлен) и GitHub Issues.
-  if (NATIVE_COMMENTS) return <SupabaseComments pageId={props.pageId} />;
-  return <GitHubComments pageId={props.pageId} pageTitle={props.pageTitle} />;
+  const [nativeUnavailable, setNativeUnavailable] = useState(false);
+  const handleNativeError = useCallback(() => setNativeUnavailable(true), []);
+
+  // Supabase is preferred for anonymous comments. If its endpoint or table is
+  // unavailable, switch to the GitHub-backed fallback instead of dead-ending.
+  if (NATIVE_COMMENTS && !nativeUnavailable) {
+    return <SupabaseComments pageId={props.pageId} onLoadError={handleNativeError} />;
+  }
+
+  return (
+    <GitHubComments
+      pageId={props.pageId}
+      pageTitle={props.pageTitle}
+      providerNotice={
+        nativeUnavailable
+          ? "Основной сервер комментариев не ответил. Включён резервный режим GitHub."
+          : undefined
+      }
+    />
+  );
 }
 
 function GitHubComments({
   pageId,
   pageTitle,
+  providerNotice,
 }: {
   pageId: string;
   pageTitle: string;
+  providerNotice?: string;
 }) {
   const giscus = useGiscus(pageId);
   const [items, setItems] = useState<CommentIssue[]>([]);
@@ -462,10 +521,23 @@ function GitHubComments({
 
   return (
     <div>
+      {providerNotice && (
+        <div className="mb-2 border border-gold/20 bg-gold/[0.035] px-2.5 py-2 text-[9.5px] leading-relaxed text-muted/60">
+          {providerNotice}
+        </div>
+      )}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2 text-[10px] text-muted/45">
           <MessageSquare className="h-3.5 w-3.5 text-gold/60" />
           Комментарии раздела
+          <a
+            href={`${GITHUB}/discussions`}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="ml-1 inline-flex items-center gap-1 text-[9px] text-gold/55 hover:text-gold"
+          >
+            Форум ↗
+          </a>
           {giscus !== "ready" && status === "ready" && (
             <span className="border border-line/60 px-1.5 py-0.5 text-[9px] tabular-nums">
               {items.length} · ответов {totalReplies}
