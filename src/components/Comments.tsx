@@ -370,6 +370,7 @@ function GitHubComments({
     }
   }, []);
   const giscusActive = giscus === "ready" && !giscusFailed;
+  const fallbackActive = giscus === "off" || giscusFailed;
   const [items, setItems] = useState<CommentIssue[]>([]);
   const [status, setStatus] = useState<Status>("idle");
   const [refreshing, setRefreshing] = useState(false);
@@ -461,13 +462,14 @@ function GitHubComments({
   );
 
   useEffect(() => {
+    if (!fallbackActive) return;
     void load();
     return () => {
       controller.current?.abort();
       controller.current = null;
       window.clearInterval(poll.current);
     };
-  }, [load]);
+  }, [load, fallbackActive]);
 
   // После публикации возвращаемся на вкладку — список обновляется сам.
   useEffect(() => {
@@ -565,13 +567,13 @@ function GitHubComments({
           >
             Форум ↗
           </a>
-          {!giscusActive && status === "ready" && (
+          {fallbackActive && status === "ready" && (
             <span className="border border-line/60 px-1.5 py-0.5 text-[9px] tabular-nums">
               {items.length} · ответов {totalReplies}
             </span>
           )}
         </div>
-        {!giscusActive && (
+        {fallbackActive && (
           <button
             onClick={refresh}
             disabled={refreshing}
@@ -583,6 +585,13 @@ function GitHubComments({
         )}
       </div>
 
+      {!giscusActive && !fallbackActive && (
+        <div className="mt-3 flex items-center gap-1.5 border border-line/50 bg-void/20 px-3 py-3 text-[10px] text-muted/40">
+          <Loader2 className="h-3 w-3 animate-spin" />
+          Подключаю обсуждение страницы…
+        </div>
+      )}
+
       {giscusActive && (
         <>
           <GiscusThread pageId={pageId} onError={failGiscus} />
@@ -592,7 +601,7 @@ function GitHubComments({
         </>
       )}
 
-      {!giscusActive && (
+      {fallbackActive && (
         <>
           <div className="mt-3">
             <label className="flex flex-col gap-1">
