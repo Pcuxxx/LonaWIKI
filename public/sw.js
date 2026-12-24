@@ -102,7 +102,7 @@ async function networkFirstNavigation(request) {
     const fallback = await cachedNavigationFallback(cache, request);
     if (fallback) return fallback;
     return new Response(
-      '<!doctype html><html lang="ru"><meta charset="utf-8"><title>Нет сети</title><body style="background:#eee7d8;color:#28271f;font-family:Georgia,serif;padding:40px"><h1>Нет сети</h1><p>Архив не загружен, а сохранённой копии нет. Откройте сайт один раз с интернетом — дальше карта и разделы будут работать офлайн.</p></body></html>',
+      '<!doctype html><html lang="ru"><meta charset="utf-8"><title>Нет сети</title><body style="background:#171512;color:#e9dfcc;font-family:Georgia,serif;padding:40px"><h1>Нет сети</h1><p>Архив не загружен, а сохранённой копии нет. Откройте сайт один раз с интернетом — дальше карта и разделы будут работать офлайн.</p></body></html>',
       { status: 503, headers: { "Content-Type": "text/html; charset=utf-8" } },
     );
   }
