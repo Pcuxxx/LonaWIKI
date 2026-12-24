@@ -1815,3 +1815,356 @@ main > div {
   .adult-mechanic-block-index { width: 1.5rem; height: 1.5rem; font-size: 0.66rem; }
   .adult-mechanic-footer { align-items: flex-start; flex-direction: column; }
 }
+
+
+/* Pcuxx author credit: a small archivist's seal, not a second hero banner. */
+.wiki-author-signature {
+  border-color: rgba(201,166,111,0.2);
+  background: linear-gradient(110deg, rgba(201,166,111,0.055), rgba(255,255,255,0.008));
+  transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+}
+.wiki-author-signature:hover {
+  border-color: rgba(201,166,111,0.42);
+  transform: translateY(-1px);
+}
+
+/* Section-specific icon colors: muted field-guide palette. */
+.site-nav-link .site-nav-icon { transition: color 150ms ease, transform 150ms ease; }
+.site-nav-link:hover .site-nav-icon { transform: translateY(-1px) rotate(-3deg); }
+.site-nav-link[data-section="home"] .site-nav-icon { color: #c3a778; }
+.site-nav-link[data-section="beginners"] .site-nav-icon { color: #9eac87; }
+.site-nav-link[data-section="quests"] .site-nav-icon { color: #c99a68; }
+.site-nav-link[data-section="map"] .site-nav-icon { color: #9bb2a0; }
+.site-nav-link[data-section="locations"] .site-nav-icon { color: #b28e6c; }
+.site-nav-link[data-section="endings"] .site-nav-icon { color: #c6a072; }
+.site-nav-link[data-section="secrets"] .site-nav-icon { color: #a49abd; }
+.site-nav-link[data-section="builds"] .site-nav-icon { color: #c17d65; }
+.site-nav-link[data-section="traits"] .site-nav-icon { color: #b58fa9; }
+.site-nav-link[data-section="equipment"] .site-nav-icon { color: #b4a07a; }
+.site-nav-link[data-section="items"] .site-nav-icon { color: #91a89b; }
+.site-nav-link[data-section="piercing"] .site-nav-icon { color: #c7a2a3; }
+.site-nav-link[data-section="body-modifications"] .site-nav-icon { color: #b3a5b7; }
+.site-nav-link[data-section="characters"] .site-nav-icon { color: #d1a98a; }
+.site-nav-link[data-section="bestiary"] .site-nav-icon { color: #b17f73; }
+.site-nav-link[data-section="mechanics"] .site-nav-icon { color: #9bada7; }
+.site-nav-link[data-section="tracker"] .site-nav-icon { color: #9bab83; }
+.site-nav-link[data-section="tools"] .site-nav-icon { color: #b1a171; }
+.site-nav-link[data-section="mods"] .site-nav-icon { color: #9aaec0; }
+.site-nav-link[data-section="achievements"] .site-nav-icon { color: #cdb06f; }
+.site-nav-link[data-section="community"] .site-nav-icon { color: #a8a0bd; }
+.site-nav-link[data-section="stats"] .site-nav-icon { color: #96ada9; }
+.site-nav-link[data-section="sources"] .site-nav-icon { color: #bca77f; }
+
+/* Tools hub: choose a task first, then open a focused work area. */
+.tools-hub {
+  margin-top: 1.1rem;
+}
+.tools-hub-heading,
+.mod-examples-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.7rem;
+  color: rgba(211,177,126,0.68);
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.tools-hub-heading span:last-child {
+  color: rgba(220,210,190,0.35);
+  letter-spacing: 0.08em;
+  text-transform: none;
+}
+.tools-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.tools-hub-card {
+  display: flex;
+  min-width: 0;
+  min-height: 190px;
+  flex-direction: column;
+  align-items: stretch;
+  border: 1px solid rgba(201,166,111,0.19);
+  background:
+    linear-gradient(135deg, rgba(201,166,111,0.035), transparent 58%),
+    rgba(255,255,255,0.012);
+  padding: clamp(0.9rem, 2vw, 1.15rem);
+  text-align: left;
+  transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+}
+.tools-hub-card:hover {
+  border-color: rgba(201,166,111,0.52);
+  background-color: rgba(201,166,111,0.035);
+  transform: translateY(-2px);
+}
+.tools-hub-card:focus-visible,
+.tools-back-button:focus-visible,
+.mod-source-card:focus-visible {
+  outline: 2px solid rgba(145,185,223,0.75);
+  outline-offset: 3px;
+}
+.tools-hub-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1.1rem;
+}
+.tools-hub-index {
+  color: rgba(201,166,111,0.45);
+  font-family: var(--font-display, serif);
+  font-size: 0.9rem;
+}
+.tools-hub-icon {
+  width: 1.2rem;
+  height: 1.2rem;
+  color: #c9a66f;
+}
+.tools-hub-eyebrow {
+  margin-bottom: 0.3rem;
+  color: rgba(201,166,111,0.62);
+  font-size: 0.56rem;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+.tools-hub-card > strong {
+  color: #e8dcc5;
+  font-family: var(--font-display, serif);
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.2;
+}
+.tools-hub-description {
+  margin-top: 0.5rem;
+  color: rgba(220,210,190,0.6);
+  font-size: 0.7rem;
+  line-height: 1.55;
+}
+.tools-hub-card-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  color: rgba(220,210,190,0.4);
+  font-size: 0.6rem;
+}
+.tools-hub-card-bottom span:last-child { color: #d3b17e; }
+.tools-hub-footnote {
+  margin-top: 0.8rem;
+  color: rgba(220,210,190,0.36);
+  font-size: 0.62rem;
+  line-height: 1.5;
+}
+.tools-active-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin: 0.4rem 0 1.2rem;
+  border-bottom: 1px solid rgba(201,166,111,0.2);
+  padding-bottom: 0.7rem;
+}
+.tools-back-button,
+.tools-active-label {
+  display: inline-flex;
+  min-height: 2.2rem;
+  align-items: center;
+  gap: 0.45rem;
+  color: rgba(220,210,190,0.56);
+  font-size: 0.67rem;
+}
+.tools-back-button {
+  border: 1px solid rgba(201,166,111,0.2);
+  padding: 0.45rem 0.65rem;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+.tools-back-button:hover {
+  border-color: rgba(201,166,111,0.48);
+  color: #e7c68f;
+  background: rgba(201,166,111,0.04);
+}
+.tools-active-label {
+  color: #d3b17e;
+  text-align: right;
+}
+.tools-active-panel { min-width: 0; }
+
+/* Mod-source directory. */
+.mod-source-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+.mod-source-card {
+  display: flex;
+  min-width: 0;
+  min-height: 158px;
+  flex-direction: column;
+  border: 1px solid rgba(201,166,111,0.18);
+  background: rgba(255,255,255,0.012);
+  padding: 0.95rem 1rem;
+  transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease;
+}
+.mod-source-card:hover {
+  border-color: rgba(201,166,111,0.5);
+  background: rgba(201,166,111,0.035);
+  transform: translateY(-2px);
+}
+.mod-source-card.mod-source-primary {
+  border-color: rgba(201,166,111,0.34);
+  background: linear-gradient(125deg, rgba(201,166,111,0.07), rgba(255,255,255,0.012));
+}
+.mod-source-top {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgba(201,166,111,0.72);
+  font-size: 0.55rem;
+  letter-spacing: 0.16em;
+}
+.mod-source-card > strong {
+  margin-top: 0.85rem;
+  color: #e6d8c0;
+  font-family: var(--font-display, serif);
+  font-size: 1.08rem;
+  font-weight: 500;
+}
+.mod-source-card > p {
+  margin-top: 0.35rem;
+  color: rgba(220,210,190,0.58);
+  font-size: 0.68rem;
+  line-height: 1.55;
+}
+.mod-source-cta {
+  margin-top: auto;
+  padding-top: 0.85rem;
+  color: #d3b17e;
+  font-size: 0.65rem;
+}
+.mod-examples {
+  border: 1px solid rgba(201,166,111,0.17);
+  background: rgba(255,255,255,0.01);
+  padding: 0.9rem;
+}
+.mod-examples-heading { margin-bottom: 0.6rem; }
+.mod-examples-heading a {
+  color: #d3b17e;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+.mod-example-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.mod-example-links a {
+  border: 1px solid rgba(201,166,111,0.2);
+  padding: 0.45rem 0.58rem;
+  color: rgba(220,210,190,0.74);
+  font-size: 0.65rem;
+  transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+}
+.mod-example-links a:hover {
+  border-color: rgba(201,166,111,0.52);
+  background: rgba(201,166,111,0.045);
+  color: #eadcc3;
+}
+.mod-examples > p {
+  margin-top: 0.65rem;
+  color: rgba(220,210,190,0.4);
+  font-size: 0.61rem;
+  line-height: 1.5;
+}
+
+/* Evidence notes on the adult mechanics pages. */
+.adult-mechanic-source-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+.adult-mechanic-source-link {
+  display: grid;
+  gap: 0.3rem;
+  border: 1px solid rgba(201,166,111,0.13);
+  padding: 0.55rem 0.65rem;
+}
+.adult-mechanic-source-link > span:last-child {
+  color: rgba(220,210,190,0.42);
+  font-size: 0.59rem;
+  line-height: 1.5;
+}
+
+/* Small, short interactions only. No scroll listeners, parallax or blur. */
+.site-nav-link,
+.adult-mechanic-tab,
+.wiki-crosslink {
+  transition-duration: 150ms;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tools-hub-card,
+  .mod-source-card {
+    animation: archive-rise-in 260ms ease-out both;
+  }
+  .tools-hub-card:nth-child(2),
+  .mod-source-card:nth-child(2) { animation-delay: 35ms; }
+  .tools-hub-card:nth-child(3),
+  .mod-source-card:nth-child(3) { animation-delay: 70ms; }
+  .tools-hub-card:nth-child(4),
+  .mod-source-card:nth-child(4) { animation-delay: 105ms; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tools-hub-card,
+  .mod-source-card,
+  .wiki-author-signature,
+  .site-nav-link .site-nav-icon {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Mobile layouts: keep controls readable and avoid narrow two-column text. */
+.site-main { min-width: 0; }
+.site-content { min-width: 0; overflow-x: clip; }
+.tools-hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 767px) {
+  .site-main {
+    padding-left: clamp(0.75rem, 3.8vw, 1rem);
+    padding-right: clamp(0.75rem, 3.8vw, 1rem);
+    padding-top: 1.4rem;
+  }
+  .site-footer .relative.mx-auto {
+    padding-top: 1.7rem;
+    padding-bottom: 1.7rem;
+  }
+  .tools-hub-grid,
+  .mod-source-grid,
+  .adult-mechanic-source-list {
+    grid-template-columns: 1fr;
+  }
+  .tools-hub-card { min-height: 0; }
+  .tools-hub-card-top { margin-bottom: 0.65rem; }
+  .tools-hub-card-bottom { padding-top: 0.65rem; }
+  .tools-active-bar { align-items: flex-start; }
+  .mod-source-card { min-height: 0; }
+  .adult-mechanic-source-link { padding: 0.7rem; }
+  .adult-mechanic-block { overflow-wrap: anywhere; }
+  .wiki-table { min-width: 540px; }
+  .home-hero-copy { max-width: 100%; }
+  .home-edition { flex-wrap: wrap; }
+  .site-nav-link { min-height: 42px; }
+}
+@media (max-width: 430px) {
+  .tools-hub-heading,
+  .mod-examples-heading { align-items: flex-start; flex-direction: column; }
+  .mod-example-links { display: grid; grid-template-columns: 1fr; }
+  .tools-active-bar { flex-direction: column; }
+  .tools-active-label { text-align: left; }
+  .adult-mechanic-warning { font-size: 0.64rem; }
+  .wiki-author-signature { align-items: flex-start; }
+}
