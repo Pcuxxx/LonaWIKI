@@ -5,6 +5,7 @@ import { Badge, EmptyState, SectionHeader, Spoiler, StatPill } from "../componen
 import { href } from "../lib/router";
 import { CharacterPortrait } from "../components/CharacterPortrait";
 import { characterPortraits } from "../data/character-portraits";
+import { WikiText } from "../components/WikiText";
 
 const factionTones: Record<string, "gold" | "frost" | "moss" | "violet" | "blood" | "neutral"> = {
   "Дружелюбные по умолчанию": "moss",
@@ -105,21 +106,21 @@ export function CharactersView({ focusId }: { focusId?: string }) {
 
               <div className="character-role-meta mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-muted/70">
                 <span className="inline-flex items-center gap-1">
-                  <Sparkles className="h-3 w-3 text-gold/60" /> {c.role}
+                  <Sparkles className="h-3 w-3 text-gold/60" /> <WikiText text={c.role} />
                 </span>
                 <span className="inline-flex items-center gap-1">
-                  <MapPin className="h-3 w-3 text-ember/60" /> {c.location}
+                  <MapPin className="h-3 w-3 text-ember/60" /> <WikiText text={c.location} />
                 </span>
               </div>
 
               <div className="character-main">
-                <p className="character-summary text-[13px] leading-relaxed text-parchment/85">{c.summary}</p>
+                <p className="character-summary text-[13px] leading-relaxed text-parchment/85"><WikiText text={c.summary} /></p>
 
                 {c.quests.length > 0 && (
                   <div className="character-quests mt-3 flex flex-wrap gap-1">
                   {c.quests.map((q) => (
                     <span key={q} className="border border-line px-1.5 py-0.5 text-[10px] text-muted/70">
-                      {q}
+                      <WikiText text={q} />
                     </span>
                   ))}
                 </div>
@@ -135,11 +136,11 @@ export function CharactersView({ focusId }: { focusId?: string }) {
                   <dl className="grid gap-x-3 gap-y-1.5 text-[12px] sm:grid-cols-2">
                     <div>
                       <dt className="text-muted/50">Позиция</dt>
-                      <dd className="text-parchment/85">{c.companion.position}</dd>
+                      <dd className="text-parchment/85"><WikiText text={c.companion.position} /></dd>
                     </div>
                     <div>
                       <dt className="text-muted/50">Стиль</dt>
-                      <dd className="text-parchment/85">{c.companion.style}</dd>
+                      <dd className="text-parchment/85"><WikiText text={c.companion.style} /></dd>
                     </div>
                     <div>
                       <dt className="text-muted/50">Цена</dt>
@@ -151,11 +152,11 @@ export function CharactersView({ focusId }: { focusId?: string }) {
                     </div>
                     <div className="sm:col-span-2">
                       <dt className="text-muted/50">Сильные стороны</dt>
-                      <dd className="text-parchment/85">{c.companion.strengths}</dd>
+                      <dd className="text-parchment/85"><WikiText text={c.companion.strengths} /></dd>
                     </div>
                     <div className="sm:col-span-2">
                       <dt className="text-muted/50">Слабости</dt>
-                      <dd className="text-parchment/85">{c.companion.weaknesses}</dd>
+                      <dd className="text-parchment/85"><WikiText text={c.companion.weaknesses} /></dd>
                     </div>
                     <div className="sm:col-span-2">
                       <dt className="text-muted/50">Вербовка</dt>
@@ -168,7 +169,7 @@ export function CharactersView({ focusId }: { focusId?: string }) {
               {c.spoiler && (
                 <Spoiler className="character-spoiler mt-3" label="Спойлер: судьба персонажа">
                   <p className="border-l-2 border-blood/40 bg-blood/[0.04] p-3 text-[13px] leading-relaxed text-parchment/80">
-                    {c.spoiler}
+                    <WikiText text={c.spoiler} />
                   </p>
                 </Spoiler>
               )}
