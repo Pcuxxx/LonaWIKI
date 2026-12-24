@@ -93,30 +93,18 @@ LoadOrder=0`;
 
 const INFO_JSON = `{
   "id": "lonawiki_beacon",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "name": "LonaWiki Beacon",
-  "description": "F9 — открыть русский архив Ноэра в браузере.",
+  "description": "F9 opens an in-game menu for the Russian LonaRPG wiki.",
   "entry": "001_lonawiki_beacon.rb",
   "requires": { "LonaRPG": [">=", "0.10.8"] },
   "before": [],
   "thumbnail": ""
 }`;
 
-const HOOK_RUBY = `# Простейший хук: не заменяем метод, а оборачиваем его.
-class Scene_Map
-  alias mymod_update update
+const HOOK_RUBY = `# Меню вызывается только по нажатию F9 и только на карте.\nclass Scene_Map\n  alias lonawiki_beacon_original_update update\n\n  def update\n    lonawiki_beacon_original_update\n    return unless Input.trigger?(:F9)\n    return if $game_message && $game_message.visible\n    SceneManager.call(Scene_LonaWikiBeacon)\n  end\nend`;
 
-  def update
-    mymod_update
-    return unless Input.trigger?(:F9)
-    # ваш код
-  end
-end`;
-
-const INPUT_RUBY = `# :F5…:F9, :SHIFT, :CTRL, :ALT, :A…:Z — стандартные имена RGSS3.
-if Input.trigger?(:F9) && !$game_message.visible
-  # действие только в сцене карты и только по нажатию, не по удержанию
-end`;
+const INPUT_RUBY = `# После открытия меню выберите нужный раздел.\n# Только после выбора откроется фиксированный URL в системном браузере.\n# Esc/отмена возвращает в игру, не запуская браузер.`;
 
 const TREE = `LonaRPG/
 ├─ Game.exe
@@ -205,17 +193,17 @@ const FEATURES = [
   {
     icon: Package,
     title: "Один файл",
-    text: "Скрипт не трогает базу данных, карты и сохранения: только перехватывает F9 на карте.",
+    text: "F9 показывает компактный список разделов. Выберите страницу, и она откроется в браузере.",
   },
   {
     icon: Keyboard,
     title: "Горячая клавиша",
-    text: "F9 открывает архив в системном браузере. Работает в оконном и полноэкранном режиме.",
+    text: "Из меню доступны главная, квесты, карта, персонажи, билды, снаряжение и механики.",
   },
   {
     icon: ShieldAlert,
     title: "Без сети из игры",
-    text: "Игра не отправляет статистику и не читает ваши файлы. Открывается обычная ссылка.",
+    text: "Мод не читает сохранения, не меняет базу игры и не отправляет игровые данные.",
   },
 ];
 
@@ -231,13 +219,13 @@ export function ModsView() {
       <SectionHeader
         eyebrow="Расширения"
         title="Моды LonaRPG"
-        description="Как работает загрузчик модов, где лежат папка ModScripts и файл GameMods.ini, чем отличается старый формат от _ModInfo.json и как установить безопасный вики-мод."
+        description="Как устроен ModScripts, как установить мод и как пользоваться LonaWiki Beacon 2.0: меню быстрых переходов открывается прямо из игры."
         meta={
           <>
             <Badge tone="gold">UMM · ModScripts</Badge>
             <Badge tone="neutral">RGSS3</Badge>
             <Badge tone="frost">
-              <Download className="h-3 w-3" /> вики-мод 4 КБ
+              <Download className="h-3 w-3" /> Beacon 2.0.0 · меню F9
             </Badge>
             <span className="text-[10px] uppercase tracking-[0.16em] text-muted/45">сборка {SITE.version}</span>
           </>
@@ -278,7 +266,7 @@ export function ModsView() {
               <Step n={4} title="Перезапустите игру полностью">
                 Не «Загрузить игру» из меню, а закрыть процесс и запустить{" "}
                 <code className="text-parchment/85">Game.exe</code> заново. На карте нажмите{" "}
-                <kbd className="border border-line bg-void px-1.5 py-0.5 text-[10px] text-parchment/85">F9</kbd>.
+                <kbd className="border border-line bg-void px-1.5 py-0.5 text-[10px] text-parchment/85">F9</kbd> и выберите раздел. Браузер откроется только после выбора.
               </Step>
             </ol>
 
@@ -311,10 +299,10 @@ export function ModsView() {
                 Вики-мод для LonaRPG
               </div>
               <p className="mt-1 text-[11px] leading-relaxed text-muted/65">
-                F9 открывает русский архив Ноэра. Один Ruby-файл, без зависимостей и изменения базы игры.
+                F9 открывает внутриигровое меню: главная, квесты, карта, персонажи, билды, снаряжение и механики.
               </p>
               <div className="mt-3 flex flex-wrap gap-1.5 text-[9px] uppercase tracking-[0.1em]">
-                <span className="border border-line/70 px-1.5 py-0.5 text-muted/60">v1.0.0</span>
+                <span className="border border-line/70 px-1.5 py-0.5 text-muted/60">v2.0.0</span>
                 <span className="border border-line/70 px-1.5 py-0.5 text-muted/60">zip</span>
                 <span className="border border-moss/35 bg-moss/[0.07] px-1.5 py-0.5 text-moss/90">F9</span>
               </div>
