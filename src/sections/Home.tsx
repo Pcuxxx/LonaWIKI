@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, MapPin, ScrollText, ShieldAlert, Users } from "lucide-react";
+import { ArrowRight, BookOpen, MapPin, Users } from "lucide-react";
 import { counts, SITE } from "../lib/meta";
 import { href } from "../lib/router";
 import { SectionSubhead } from "../components/ui";
