@@ -8,6 +8,7 @@ import { traits } from "../data/traits";
 import { builds } from "../data/builds";
 import { mechanics } from "../data/mechanics";
 import { href, type SectionId } from "../lib/router";
+import type { ReactNode } from "react";
 
 interface WikiTarget {
   section: SectionId;
@@ -18,7 +19,7 @@ interface WikiTarget {
 const targets = new Map<string, WikiTarget>();
 
 function register(section: SectionId, id: string, label: string, aliases: Array<string | undefined>) {
-  for ( (const alias of aliases) ) {
+  for (const alias of aliases) {
     const value = alias?.trim();
     if (!value || value.length < 3) continue;
     const key = value.toLocaleLowerCase("ru");
@@ -49,7 +50,7 @@ export function WikiText({ text }: { text: string }) {
   if (!text || aliases.length === 0) return text;
 
   WIKI_PATTERN.lastIndex = 0;
-  const output: React.ReactNode[] = [];
+  const output: ReactNode[] = [];
   let cursor = 0;
   let index = 0;
   let match: RegExpExecArray | null;
