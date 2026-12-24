@@ -1,43 +1,98 @@
 from collections import deque
 from io import BytesIO
 from pathlib import Path
+from statistics import median
+from urllib.error import URLError, HTTPError
 from urllib.request import Request, urlopen
 
 from PIL import Image
 
-SOURCE_URL = (
-    "https://ik.imagekit.io/x2dirkim6/images/avatars/characters/"
-    "character_avatar_hRUzyZCx9.webp?tr=w-3840"
-)
+SOURCES = [
+    {
+        "name": "Spellbound Lona portrait",
+        "url": (
+            "https://ik.imagekit.io/x2dirkim6/images/avatars/characters/"
+            "character_avatar_hRUzyZCx9.webp?tr=w-3840"
+        ),
+        "referer": "https://www.tryspellbound.com/app/characters/6835/lona-falldin",
+    },
+    {
+        "name": "LonaRPG pixel portrait shared under #LonaRPG",
+        "url": "https://pbs.twimg.com/media/F-uqIM9WwAA8O81.png",
+        "referer": "https://x.com/",
+    },
+]
+
 OUTPUT = Path("public/images/lona-pixel-portrait.png")
 CREDIT = Path("public/images/lona-pixel-portrait-source.txt")
 
 
-def near_white_background(pixel):
-    red, green, blue, alpha = pixel
-    return (
-        alpha > 0
-        and min(red, green, blue) >= 222
-        and max(red, green, blue) - min(red, green, blue) <= 32
-    )
+def download_source():
+    errors = []
+    for source in SOURCES:
+        request = Request(
+            source["url"],
+            headers={
+                "User-Agent": (
+                    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+                    "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+                ),
+                "Referer": source["referer"],
+                "Accept": "image/avif,image/webp,image/png,image/*,*/*;q=0.8",
+            },
+        )
+        try:
+            with urlopen(request, timeout=40) as response:
+                payload = response.read()
+                if len(payload) < 2048:
+                    raise RuntimeError(f"source is too small ({len(payload)} bytes)")
+                return source, payload
+        except (HTTPError, URLError, TimeoutError, RuntimeError) as error:
+            errors.append(f'{source["name"]}: {error}')
+
+    raise RuntimeError("No Lona portrait source could be downloaded: " + " | ".join(errors))
 
 
-def remove_connected_white(image):
+def background_color_from_corners(image):
     pixels = image.load()
     width, height = image.size
-    alpha = image.getchannel("A")
-    alpha_min, _ = alpha.getextrema()
+    points = [
+        (0, 0), (width - 1, 0), (0, height - 1), (width - 1, height - 1),
+        (width // 2, 0), (width // 2, height - 1),
+        (0, height // 2), (width - 1, height // 2),
+    ]
+    colors = [pixels[x, y][:3] for x, y in points]
+    return tuple(int(median([color[channel] for color in colors])) for channel in range(3))
 
-    # An already-transparent source should stay untouched.
+
+def color_distance(first, second):
+    return sum((first[index] - second[index]) ** 2 for index in range(3)) ** 0.5
+
+
+def remove_connected_background(image):
+    alpha_min, _ = image.getchannel("A").getextrema()
     if alpha_min < 255:
         return image
+
+    width, height = image.size
+    pixels = image.load()
+    background = background_color_from_corners(image)
+
+    def is_background(pixel):
+        if pixel[3] == 0:
+            return True
+        # The source portraits use a flat neutral canvas. Ignore saturated
+        # pixels so cream skin, green eyes and the red cloak are not keyed out.
+        rgb = pixel[:3]
+        neutral = max(rgb) - min(rgb) <= 38
+        return neutral and color_distance(rgb, background) <= 48
 
     visited = bytearray(width * height)
     queue = deque()
 
     def enqueue(x, y):
         index = y * width + x
-        if not visited[index] and near_white_background(pixels[x, y]):
+        if not visited[index] and is_background(pixels[x, y]):
             visited[index] = 1
             queue.append((x, y))
 
@@ -51,18 +106,17 @@ def remove_connected_white(image):
     while queue:
         x, y = queue.popleft()
         red, green, blue, _ = pixels[x, y]
-        light = min(red, green, blue)
+        distance = color_distance((red, green, blue), background)
+        new_alpha = max(0, min(255, int((distance - 5) * (255 / 38))))
 
-        # Remove the white matte softly at its edge, while preserving the
-        # cream skin and tunic because they are not neutral white.
-        new_alpha = max(0, min(255, int((250 - light) * (255 / 28))))
         if new_alpha < 8:
             pixels[x, y] = (red, green, blue, 0)
         else:
-            # Unblend the foreground from a white background to avoid a halo.
             channels = []
-            for channel in (red, green, blue):
-                foreground = int((channel * 255 - 255 * (255 - new_alpha)) / new_alpha)
+            for channel, background_channel in zip((red, green, blue), background):
+                foreground = int(
+                    (channel * 255 - background_channel * (255 - new_alpha)) / new_alpha
+                )
                 channels.append(max(0, min(255, foreground)))
             pixels[x, y] = (*channels, new_alpha)
 
@@ -74,31 +128,16 @@ def remove_connected_white(image):
 
 
 def main():
-    request = Request(
-        SOURCE_URL,
-        headers={
-            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Referer": "https://www.tryspellbound.com/app/characters/6835/lona-falldin",
-            "Origin": "https://www.tryspellbound.com",
-            "Accept": "image/avif,image/webp,image/png,image/*",
-        },
-    )
-    with urlopen(request, timeout=40) as response:
-        payload = response.read()
-        content_type = response.headers.get("Content-Type", "")
-        if not content_type.startswith("image/"):
-            raise RuntimeError(f"Portrait source returned unexpected content type: {content_type}")
-
+    source, payload = download_source()
     image = Image.open(BytesIO(payload)).convert("RGBA")
     if image.width < 128 or image.height < 128:
         raise RuntimeError(f"Portrait source is unexpectedly small: {image.size}")
 
-    image = remove_connected_white(image)
+    image = remove_connected_background(image)
     bounds = image.getchannel("A").getbbox()
     if not bounds:
         raise RuntimeError("Could not isolate Lona from the source image")
 
-    # Retain a small transparent margin so the cloak and braids are not clipped.
     left, top, right, bottom = bounds
     padding = 8
     crop = (
@@ -113,14 +152,15 @@ def main():
     image.save(OUTPUT, format="PNG", optimize=True)
 
     CREDIT.write_text(
-        "Pixel portrait of Lona, sourced from the Lona Falldin character portrait "
-        "published on Spellbound. The same red-cloak, braided-hair portrait is "
-        "visible in LonaRPG community screenshots. The surrounding white matte "
-        "was removed for the wiki layout; the pixel art itself was not redrawn.\n"
-        "Source: " + SOURCE_URL + "\\n",
+        "Pixel portrait of Lona. Source: " + source["name"] + ". "
+        "Only the connected flat background was removed; the character was not redrawn.\n"
+        "Source URL: " + source["url"] + "\n",
         encoding="utf-8",
     )
-    print(f"Prepared Lona pixel portrait: {image.size[0]}x{image.size[1]} -> {OUTPUT}")
+    print(
+        f'Prepared pixel-art Lona portrait from {source["name"]}: '
+        f'{image.size[0]}x{image.size[1]} -> {OUTPUT}'
+    )
 
 
 if __name__ == "__main__":
