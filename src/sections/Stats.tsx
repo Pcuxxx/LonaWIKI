@@ -239,7 +239,6 @@ export function StatsView() {
     };
   }, [store.events, range]);
 
-  const goatCode = import.meta.env.VITE_GOATCOUNTER;
   const lastSeen = stats.last
     ? new Intl.DateTimeFormat("ru-RU", {
         day: "numeric",
