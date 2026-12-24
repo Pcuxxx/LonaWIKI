@@ -53,6 +53,15 @@ jobs:
           test -f dist/sitemap.xml
           test -f dist/map/index.html
           test -f dist/sw.js
+          test -s dist/images/lona-pixel-portrait.png
+          python - <<'PY'
+          from PIL import Image
+          image = Image.open("dist/images/lona-pixel-portrait.png").convert("RGBA")
+          assert image.width >= 128 and image.height >= 128, image.size
+          alpha_min, alpha_max = image.getchannel("A").getextrema()
+          assert alpha_min == 0 and alpha_max == 255, (alpha_min, alpha_max)
+          print("Lona portrait OK:", image.size, "transparent cutout")
+          PY
           test -f dist/data/debug.json
           test -f dist/data/progress.json
           test -f dist/stats/index.html
