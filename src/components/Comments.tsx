@@ -370,7 +370,7 @@ function GitHubComments({
     }
   }, []);
   const giscusActive = giscus === "ready" && !giscusFailed;
-  const [items, setItems = useState<CommentIssue[]>([]);
+  const [items, setItems] = useState<CommentIssue[]>([]);
   const [status, setStatus] = useState<Status>("idle");
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
