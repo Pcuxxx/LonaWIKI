@@ -2168,3 +2168,37 @@ main > div {
   .adult-mechanic-warning { font-size: 0.64rem; }
   .wiki-author-signature { align-items: flex-start; }
 }
+
+/* Keep the mechanics table of contents close to the active article. */
+.mechanics-layout {
+  column-gap: 0.8rem;
+  row-gap: 0;
+  align-items: start;
+}
+.mechanics-layout > nav {
+  min-width: 0;
+  padding-right: 0;
+}
+.mechanics-layout .mechanics-index {
+  width: 100%;
+}
+.mechanics-layout > .min-w-0 {
+  min-width: 0;
+}
+@media (min-width: 1440px) {
+  .mechanics-layout {
+    grid-template-columns: 210px minmax(0, 1fr);
+    column-gap: 1rem;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .mechanics-layout {
+    grid-template-columns: 184px minmax(0, 1fr);
+    column-gap: 0.65rem;
+  }
+}
+@media (max-width: 1023px) {
+  .mechanics-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
