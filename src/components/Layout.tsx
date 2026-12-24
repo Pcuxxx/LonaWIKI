@@ -13,7 +13,7 @@ import {
 import { allSections, navGroups, SITE, sectionLabel } from "../lib/meta";
 import { href, navigate, type Route, type SectionId } from "../lib/router";
 import type { SearchEntry } from "../lib/search";
-import { Badge, Sigil } from "./ui";
+import { Badge } from "./ui";
 import { trackEvent } from "../lib/analytics";
 
 function SidebarLink({
@@ -99,10 +99,10 @@ export function Layout({
               <span className="font-display text-[2rem] font-semibold leading-none">N</span>
             </span>
             <span className="min-w-0">
-              <span className="block truncate font-display text-[18px] leading-none tracking-[0.1em] text-parchment">
+              <span className="block truncate font-display text-[18px] leading-none tracking-[0.04em] text-parchment">
                 LONA<span className="text-gold/90">RPG</span>
               </span>
-              <span className="mt-1 hidden text-[8.5px] uppercase tracking-[0.28em] text-muted/55 sm:block">
+              <span className="mt-1 hidden text-[10px] tracking-[0.08em] text-muted/85 sm:block">
                 {SITE.short}
               </span>
             </span>
@@ -136,9 +136,7 @@ export function Layout({
             >
               <Github className="h-4 w-4" />
             </a>
-            <span className="hidden border border-blood/45 bg-blood/15 px-2 py-1 text-[9.5px] font-semibold tracking-[0.18em] text-[#e09a9a] sm:inline">
-              18+
-            </span>
+            <span className="hidden text-xs font-medium text-[#d48e84] sm:inline">18+</span>
           </div>
         </div>
       </header>
@@ -208,15 +206,12 @@ export function Layout({
 
         <footer className="site-footer relative mt-14 overflow-hidden border-t">
           <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/20 to-transparent" />
-          <div className="pointer-events-none absolute -bottom-16 -right-10 hidden h-56 w-56 text-gold opacity-[0.035] md:block">
-            <Sigil />
-          </div>
-          <div className="relative mx-auto max-w-[1180px] px-4 py-10 sm:px-6 lg:px-10">
+                    <div className="relative mx-auto max-w-[1180px] px-4 py-10 sm:px-6 lg:px-10">
             <div className="flex flex-col gap-7 md:flex-row md:items-start md:justify-between">
               <div className="max-w-xl">
                 <div className="flex items-center gap-3">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-ember/20 bg-ember/[0.04] text-ember/70">
-                    <Sigil className="h-7 w-7" />
+                    <span className="font-display text-[1.8rem] font-semibold leading-none">N</span>
                   </span>
                   <div>
                     <div className="font-display text-lg leading-none text-parchment/85">{SITE.title}</div>
