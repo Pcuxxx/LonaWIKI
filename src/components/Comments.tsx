@@ -558,7 +558,7 @@ function GitHubComments({
           <MessageSquare className="h-3.5 w-3.5 text-gold/60" />
           Комментарии раздела
           <a
-            href={`${GITHUB}/discussions`}
+            href={GITHUB + "/discussions?q=" + encodeURIComponent("lonawiki:" + pageId)}
             target="_blank"
             rel="noreferrer noopener"
             className="ml-1 inline-flex items-center gap-1 text-[9px] text-gold/55 hover:text-gold"
@@ -592,7 +592,7 @@ function GitHubComments({
         </>
       )}
 
-      {giscus !== "ready" && (
+      {!giscusActive && (
         <>
           <div className="mt-3">
             <label className="flex flex-col gap-1">
