@@ -274,7 +274,13 @@ const buildHash = createHash("sha1")
 const swPath = path.join(DIST, "sw.js");
 if (existsSync(swPath)) {
   const sw = await readFile(swPath, "utf8");
-  await writeFile(swPath, sw.replaceAll("__BUILD__", buildHash), "utf8");
+  const criticalAssets = assetNames
+    .filter((name) => /\.(?:js|css)$/.test(name))
+    .map((name) => `./assets/${name}`);
+  const versionedSw = sw
+    .replaceAll("__BUILD__", buildHash)
+    .replace("__PRECACHE_ASSETS__", JSON.stringify(criticalAssets));
+  await writeFile(swPath, versionedSw, "utf8");
 }
 
 await writeFile(
