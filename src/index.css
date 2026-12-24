@@ -1224,3 +1224,71 @@ main > div {
   .character-entry > div:first-child { grid-row: auto; }
   .quest-facts { grid-template-columns: 1fr; }
 }
+
+
+/* Real in-game screenshots: restrained framing, full image visible, source always credited. */
+.game-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.game-figure {
+  overflow: hidden;
+  border: 1px solid rgba(201, 166, 111, 0.2);
+  background: rgba(29, 26, 22, 0.78);
+}
+.game-figure-media {
+  display: grid;
+  min-height: 150px;
+  place-items: center;
+  overflow: hidden;
+  background: #0c0a08;
+}
+.game-figure-media img {
+  display: block;
+  width: 100%;
+  max-height: 310px;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  transition: transform 220ms ease, filter 220ms ease;
+}
+.game-figure-media:hover img {
+  transform: scale(1.015);
+  filter: brightness(1.06);
+}
+.game-figure-caption {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.8rem;
+  border-top: 1px solid rgba(201, 166, 111, 0.16);
+  padding: 0.65rem 0.75rem;
+  color: #d3c7b3;
+  font-size: 0.76rem;
+  line-height: 1.45;
+}
+.game-figure-caption a {
+  flex-shrink: 0;
+  color: #b99565;
+  font-size: 0.66rem;
+  white-space: nowrap;
+}
+.game-figure-caption a:hover { color: #e1c18d; }
+.game-figure-fallback {
+  display: flex;
+  min-height: 150px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 1rem;
+  color: #aa9d87;
+  font-size: 0.8rem;
+  text-align: center;
+}
+.game-figure-fallback a { color: #c9a66f; text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 767px) {
+  .game-gallery { grid-template-columns: 1fr; }
+  .game-figure-media img { max-height: 260px; }
+}
