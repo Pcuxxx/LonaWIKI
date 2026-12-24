@@ -11,7 +11,7 @@
   "display_override": ["standalone", "minimal-ui"],
   "orientation": "any",
   "background_color": "#eee7d8",
-  "theme_color": "#eee7d8",
+  "theme_color": "#f3eddf",
   "categories": ["games", "reference", "books"],
   "icons": [
     {
