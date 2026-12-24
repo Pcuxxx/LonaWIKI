@@ -9,7 +9,7 @@
 
 const BUILD = "__BUILD__";
 const PRECACHE_ASSETS = __PRECACHE_ASSETS__;
-const CACHE_PREFIX = "lonawiki-";
+const CACHE_PREFIX = "lonawiki--20261224r2";
 const VERSION = CACHE_PREFIX + BUILD;
 const SHELL = VERSION + "-shell";
 const ASSETS = VERSION + "-assets";
