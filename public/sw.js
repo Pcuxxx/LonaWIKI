@@ -4,7 +4,7 @@
  * JS/CSS: immutable cache-first, с резервным поиском в кэшах прошлых сборок.
  * Остальная статика: stale-while-revalidate.
  *
- * __BUILD__ и __PRECACHE_ASSETS__ заменяются в scripts/postbuild.mjs.
+ * Значения версии и список ресурсов внедряются после сборки Vite.
  */
 
 const BUILD = "__BUILD__";
