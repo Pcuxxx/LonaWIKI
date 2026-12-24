@@ -3,6 +3,7 @@ import { BookOpen, ChevronRight, Compass } from "lucide-react";
 import { mechanics } from "../data/mechanics";
 import { href } from "../lib/router";
 import { SectionHeader } from "../components/ui";
+import { GameFigure } from "../components/GameFigure";
 
 export function Mechanics({ focusId }: { focusId?: string }) {
   const [active, setActive] = useState(focusId ?? mechanics[0]?.id ?? "");
@@ -75,6 +76,17 @@ export function Mechanics({ focusId }: { focusId?: string }) {
               </div>
               <h2 className="font-display text-2xl text-parchment">{section.title}</h2>
               <p className="mt-2 text-sm leading-relaxed text-muted">{section.lead}</p>
+              {section.id === "controls" && (
+                <div className="mt-4 max-w-xl">
+                  <GameFigure
+                    src="https://cdn.ag.ru/media/screenshots/9f3/9f3b1ad2069cb8542caaec6c7c70a8a1.jpg"
+                    alt="Игровое меню LonaRPG со списком навыков, назначенными кнопками и описанием установки ловушки"
+                    caption="Экран навыков и назначение кнопок"
+                    sourceLabel="AG.ru"
+                    sourceUrl="https://ag.ru/games/lonarpg/screenshots"
+                  />
+                </div>
+              )}
               <div className="mt-5 space-y-5">
                 {section.blocks.map((block) => (
                   <div key={block.title}>
