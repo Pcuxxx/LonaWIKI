@@ -94,17 +94,14 @@ export function Layout({
             <Menu className="h-5 w-5" />
           </button>
 
-          <a href={href("home")} className="group flex min-w-0 items-center gap-3">
-            <span className="site-brand-mark flex h-10 w-10 shrink-0 items-center justify-center transition">
-              <span className="font-display text-[2rem] font-semibold leading-none">N</span>
+          <a href={href("home")} className="site-wordmark group flex min-w-0 items-center gap-3">
+            <span className="site-wordmark-title font-display text-[1.35rem] leading-none tracking-[-0.035em]">
+              LONA<span>RPG</span>
             </span>
-            <span className="min-w-0">
-              <span className="block truncate font-display text-[18px] leading-none tracking-[0.04em] text-parchment">
-                LONA<span className="text-gold/90">RPG</span>
-              </span>
-              <span className="mt-1 hidden text-[10px] tracking-[0.08em] text-muted/85 sm:block">
-                {SITE.short}
-              </span>
+            <span className="site-wordmark-divider hidden h-7 w-px sm:block" />
+            <span className="site-wordmark-caption hidden sm:block">
+              <span>АРХИВ</span>
+              <span>НОЭРА</span>
             </span>
           </a>
 
